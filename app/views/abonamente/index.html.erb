@@ -1,9 +1,10 @@
 <h1 style ="text-align:center;">Abonamente-costuri</h1>
 <h2 style ="text-align:right; vertical-align:top;"><%= link_to "Products", products_path%></h2>
+
 <p>Costuri abonamente lunar</p>
-<br>
-<%= link_to "Adaugare abonament", new_abonamente_path%>
-<div>
+
+<%= link_to "Adaugare abonament", new_abonamentes_path%>
+<div id = "abonamente">
     <% @abonamente.each do |abonament|%>
         <div>
            <%= link_to abonament.name, abonament_path(abonament.id)%>

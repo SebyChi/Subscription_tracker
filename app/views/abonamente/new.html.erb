@@ -1,0 +1,15 @@
+<h1 style =" text-align:center; font-size:30px;"> Adaugati un nou abonament </h1>
+<%= link_to "Back", "/abonamente"%>
+<%= form_with model: @abonament do |form|%>
+    <div>
+        <%= form.label:name%>
+        <%= form.text_field:name%>
+        <br>
+        <%= form.label:cost%>
+        <%= form.text_field:cost%>
+    </div>
+
+    <div>
+        <%= form.submit%>
+    </div>
+<%end%>
