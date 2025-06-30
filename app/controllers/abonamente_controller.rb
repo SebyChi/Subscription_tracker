@@ -8,7 +8,7 @@ class AbonamenteController < ApplicationController
     @abonament = Abonamente.find(params[:id])
   end
 
-  def new 
+  def new
     @abonament = ::Abonamente.new
   end
 
@@ -17,12 +17,11 @@ class AbonamenteController < ApplicationController
     if @abonament.save
       redirect_to @abonament
     else
-      render :new, status: :unprocessable_entity 
+      render :new, status: :unprocessable_entity
     end
   end
   private
     def abonament_params
-      params.expect(abonament:[:name, :cost])
+      params.expect(abonament: [ :name, :cost ])
     end
-
 end

@@ -18,8 +18,8 @@ class ProductsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
-  private 
+  private
     def product_params
-      params.expect(product:[:name])
+      params.expect(product: [ :name ])
     end
 end

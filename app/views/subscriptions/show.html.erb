@@ -1,5 +1,5 @@
 <body>
-    <%= link_to "Back" , subscriptions_path%>
+    <%= link_to "Back", subscriptions_path%>
     <%= link_to "Edit", edit_subscription_path(@subscription)%>
     <%= button_to "Sterge abonament", subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
     <h1><%= @subscription.name%></h1>

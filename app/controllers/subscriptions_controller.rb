@@ -1,5 +1,4 @@
 class SubscriptionsController < ApplicationController
-
   before_action :set_subscription, only: %i[ show edit update destroy ]
 
   def index
@@ -7,7 +6,7 @@ class SubscriptionsController < ApplicationController
     @sum = Subscription.sum(:cost)
   end
 
-  def show   
+  def show
   end
 
   def new
@@ -23,7 +22,7 @@ class SubscriptionsController < ApplicationController
     end
   end
 
-  def edit   
+  def edit
   end
 
   def update
@@ -39,14 +38,14 @@ class SubscriptionsController < ApplicationController
     redirect_to subscriptions_path
   end
 
-  
+
   private
 
-    def set_subscription 
+    def set_subscription
       @subscription = Subscription.find(params[:id])
     end
 
     def subscription_params
       params.require(:subscription).permit(:name, :cost)
     end
-  end
+end
