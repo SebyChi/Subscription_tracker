@@ -1,0 +1,12 @@
+<h1 style = "text-align:center;">Create new product</h1>
+<%= link_to "Back", products_path%>
+<%= form_with model: @product do |form| %>
+    <div>
+        <%= form.label:name%>
+        <%=form.text_field:name%>
+    </div>
+
+    <div>
+        <%= form.submit%>
+    </div>
+ <%end%>
