@@ -1,10 +1,91 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline; /* aligns text nicely even if sizes differ */
+  margin-bottom: 1.5rem;
+}
+
+.header-row h2,
+.header-row h3 {
+  margin: 0; /* remove default spacing */
+}
+h1, h2, h3 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+
+a {
+  color: #ECF0F1;
+  text-decoration: none;
+}
+body {
+  background-color: #2C3E50;
+  color: #ECF0F1;  /* You can set text color here too */
+  font-family: 'Montserrat', sans-serif; /* Also set font here */
+
+ /* margin: 0;  */     
+  min-height: 100vh; 
+  font-size: 1rem; /* or 16px */
+  line-height: 1.6;
+}
+label {
+  color: #ECF0F1;       
+  font-weight: 600;     
+  display: inline-block;       
+  margin-bottom: 0.25rem;
+}
+
+/* Style input fields */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  background-color: #34495E; 
+  color: #ECF0F1;            
+  border: 1px solid #7F8C8D; 
+  border-radius: 4px;
+  padding: 6px 8px;           /* smaller padding */
+  width: auto;                /* don’t fill full width */
+  max-width: 250px;           /* limit max width */
+  box-sizing: border-box;    
+  font-size: 0.85rem;         /* smaller font */
+  transition: border-color 0.3s ease;
+}
+
+/* Change border color on focus */
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #1ABC9C;  
+  outline: none;
+  background-color: #2C3E50; 
+}
+
+/* Style buttons */
+input[type="submit"],
+button {
+  background-color: #1ABC9C; 
+  color: #ECF0F1;
+  border: none;
+  padding: 6px 12px;          /* smaller padding */
+  font-weight: 600;
+  font-size: 0.85rem;         /* smaller font */
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  min-width: 80px;            /* keep minimum size */
+  width: auto;                /* shrink to fit content */
+}
+
+input[type="submit"]:hover,
+button:hover {
+  background-color: #16A085; 
+}
+
+a:hover {
+  text-decoration: underline;
+}

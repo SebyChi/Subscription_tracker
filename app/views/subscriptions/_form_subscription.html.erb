@@ -2,9 +2,12 @@
     <div>
     <%= form.label :name%>
     <%= form.text_field :name%>
-    
+    <br>
     <%= form.label :cost%>
     <%= form.text_field :cost%>
+    <br>
+    <%= form.label :expires_on, "Data expirarii"%>
+    <%= form.date_select :expires_on%>
     </div>
 
     <div>
