@@ -1,0 +1,14 @@
+<%= form_with model: subscription do |form|%>
+    <div>
+    <%= form.label :name%>
+    <%= form.text_field :name%>
+    
+    <%= form.label :cost%>
+    <%= form.text_field :cost%>
+    </div>
+
+    <div>
+    <%= form.submit%>
+    </div>
+
+<%end%>

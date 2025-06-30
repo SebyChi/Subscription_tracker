@@ -1,15 +1,4 @@
 <body>
-    <%= form_with model:@subscription do |form |%>
-    <div>
-        <%= form.label:name%>
-        <%= form.text_field:name%>
-        <br>
-        <%= form.label:cost%>
-        <%= form.text_field:cost%>
-    </div>
-
-    <div>
-        <%= form.submit%>
-    </div>
-    <%end%>
+    <%= link_to "Cancel", subscriptions_path%>
+    <%= render "form_subscription", subscription: @subscription%>
 </body>

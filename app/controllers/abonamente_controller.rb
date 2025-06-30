@@ -1,6 +1,7 @@
 class AbonamenteController < ApplicationController
   def index
     @abonamente = Abonamente.all
+    @total = Abonamente.sum(:cost)
   end
 
   def show
@@ -19,7 +20,6 @@ class AbonamenteController < ApplicationController
       render :new, status: :unprocessable_entity 
     end
   end
-  
   private
     def abonament_params
       params.expect(abonament:[:name, :cost])

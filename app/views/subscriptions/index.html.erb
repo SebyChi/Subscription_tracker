@@ -1,10 +1,15 @@
+
 <body style = "background-color:#2C3E50; color:#ECF0F1; font-family:"Montserrat";">
    <%= link_to "Produse", products_path%>
    <br>
-   <%=link_to "Adaugati un nou abonament", new_subscriptions_path%>
+   <%=link_to "Adaugati un nou abonament", new_subscription_path%>
    <% @subscriptions.each do |subscription|%>
      <div>
         <%= link_to subscription.name, subscription_path(subscription.id)%>
       </div>
+      <div id = "Calcul">
+         
+      </div>
    <%end%>
+  Costurile lunare pe abonamente sunt de : <%=@sum%> lei.
 </body>

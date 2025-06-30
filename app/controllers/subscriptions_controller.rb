@@ -1,10 +1,13 @@
 class SubscriptionsController < ApplicationController
+
+  before_action :set_subscription, only: %i[ show edit update destroy ]
+
   def index
     @subscriptions = Subscription.all
-  
+    @sum = Subscription.sum(:cost)
   end
-  def show
-    @subscription = Subscription.find(params[:id])
+
+  def show   
   end
 
   def new
@@ -19,8 +22,31 @@ class SubscriptionsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
-  private
-    def subscription_params
-      params.expect(subscription:[:name, :cost])
+
+  def edit   
+  end
+
+  def update
+    if @subscription.update(subscription_params)
+      redirect_to @subscription
+    else
+      render :edit, status: :unprocessable_entity
     end
-end
+  end
+
+   def destroy
+    @subscription.destroy
+    redirect_to subscriptions_path
+  end
+
+  
+  private
+
+    def set_subscription 
+      @subscription = Subscription.find(params[:id])
+    end
+
+    def subscription_params
+      params.require(:subscription).permit(:name, :cost)
+    end
+  end
