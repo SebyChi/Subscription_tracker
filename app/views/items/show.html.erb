@@ -1,0 +1,9 @@
+<body>
+    <h1><%= @item.name%></h1>
+    <%= button_to "Back" ,items_path, method: :get, class: "back-button"%>
+    <% if authenticated?%>
+        <%= button_to "Edit", edit_item_path(@item), method: :get%>
+        <%= button_to "Sterge bun", item_path(@item), method: :delete, data: {turbo_confirm: "Sunteti sigur?"}%>
+    <%end%>
+    
+</body>

@@ -4,7 +4,11 @@
   align-items: baseline; /* aligns text nicely even if sizes differ */
   margin-bottom: 1.5rem;
 }
-
+.back-button {
+  position: absolute;
+  top: 1rem;    
+  right: 1rem; 
+}
 .header-row h2,
 .header-row h3 {
   margin: 0; /* remove default spacing */
@@ -88,4 +92,10 @@ button:hover {
 
 a:hover {
   text-decoration: underline;
+}
+
+.top-buttons {
+  display: flex;
+  gap: 1rem;            
+  padding: 1rem;      
 }

@@ -1,0 +1,21 @@
+<%= form_with model: item do |form| %>
+    <body>
+        <div>
+        <%= form.label :name%>
+        <%= form.text_field :name%>
+        <br>
+        <%= form.label :value%>
+        <%= form.number_field :value%>
+        <br>
+        <%= form.label :amount%>
+        <%= form.number_field :amount%>
+        </div>
+
+        <div>
+        <%= form.submit "Salveaza modificarile"%>
+        </div>
+
+    </body>
+
+    <%end%>
+

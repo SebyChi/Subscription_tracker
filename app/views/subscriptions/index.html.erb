@@ -1,13 +1,22 @@
-<div>
+<body>
+
   <h1 style= "text-align:center;">Abonamente</h1>
+
   <div class="header-row">
-  <h><%= link_to "Adaugati un nou abonament", new_subscription_path if authenticated?%></h>
-  <h> <%=button_to "Login" , new_session_path, method: :get unless authenticated?%></h>
+  <% if authenticated?%>
+    <%= button_to "Adaugati un nou abonament", new_subscription_path, method: :get%>
+  <% else %>
+    <%=button_to "Login" , new_session_path, method: :get%>
+  <%end%>
+  <%= button_to "Bunuri", items_path, method: :get%>
   </div>
+
   <% @subscriptions.each do |subscription| %>
-    <div>
+    <div id = "Individual">
       <%= link_to subscription.name, subscription_path(subscription.id) %>
     </div>
   <% end %>
+
   Costurile lunare pe abonamente sunt de: <%= @sum %> lei.
-</div>
+
+</body>
