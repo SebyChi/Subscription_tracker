@@ -1,0 +1,5 @@
+ <%= form_with model: [subscription, Subscriber.new] do |form| %>
+    <%= form.email_field :email, placeholder: "you@example.com", required: true %>
+    <%= form.submit "Submit" %>
+  <% end %>
+

@@ -1,0 +1,12 @@
+<body>
+<div>
+    <h1 style = "text-align:center;">Bunuri</h1>
+    <h><%= link_to "Adaugati bun", new_item_path if authenticated%></h>
+    <h><%= link_to "Login", new_session_path, method: :get unless authenticated%></h>
+</div>
+<% @item.each do |item|%>
+    <div>
+        <%= link_to item.name, item_path(item.id)%>
+    </div>
+<%end%>
+</body>

@@ -24,15 +24,17 @@
     <%= javascript_importmap_tags %>
 
     <body>
+    <div class="notice"><%= notice %></div>
     <nav>
       <%= link_to "Home", root_path %>
       <%= button_to "Log out", session_path, method: :delete if authenticated? %>
-     
+       
     </nav>
-
+     
     <main>
       <%= yield %>
     </main>
+
 
   </body>
   </head>

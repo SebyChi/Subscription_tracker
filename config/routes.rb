@@ -3,7 +3,10 @@ Rails.application.routes.draw do
   resources :passwords, param: :token
   resources :products
   resources :abonamentes
-  resources :subscriptions
+  resources :items
+  resources :subscriptions do
+    resources :subscribers, only: [ :create ]
+  end
 
   root "subscriptions#index"
 

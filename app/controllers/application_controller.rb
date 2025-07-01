@@ -8,7 +8,6 @@ class ApplicationController < ActionController::Base
   private
 
   def current_user
-    # Your logic here to find user from session or token
     @current_user ||= User.find(session[:user_id]) if session[:user_id]
   end
 
