@@ -1,6 +1,8 @@
 class SubscriptionsController < ApplicationController
   before_action :set_subscription, only: %i[ show edit update destroy ]
 
+  allow_unauthenticated_access only: %i[index show]
+
   def index
     @subscriptions = Subscription.all
     @sum = Subscription.sum(:cost)
@@ -32,6 +34,9 @@ class SubscriptionsController < ApplicationController
       render :edit, status: :unprocessable_entity
     end
   end
+
+
+
 
    def destroy
     @subscription.destroy

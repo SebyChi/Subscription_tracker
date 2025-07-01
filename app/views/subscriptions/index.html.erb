@@ -1,8 +1,8 @@
 <div>
   <h1 style= "text-align:center;">Abonamente</h1>
   <div class="header-row">
-  <h3><%= link_to "Adaugati un nou abonament", new_subscription_path %></h3>
-  <h2><%= link_to "Produse", products_path %></h2>
+  <h><%= link_to "Adaugati un nou abonament", new_subscription_path if authenticated?%></h>
+  <h> <%=button_to "Login" , new_session_path, method: :get unless authenticated?%></h>
   </div>
   <% @subscriptions.each do |subscription| %>
     <div>
