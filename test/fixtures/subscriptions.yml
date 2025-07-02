@@ -3,6 +3,7 @@
 one:
   name: MyString
   cost: 1.5
+  expires_on: Date.today + 3.days
 
 two:
   name: MyString
