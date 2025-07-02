@@ -1,6 +1,8 @@
 class SubscriptionMailer < ApplicationMailer
+  include Rails.application.routes.url_helpers
   def is_expiring
     @subscription = params[:subscription]
-    mail to: params[:subscriber].email
+    @user = params[:user]
+    mail to: params[:user].email_address
   end
 end

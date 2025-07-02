@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_01_122327) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_02_064600) do
   create_table "abonamentes", force: :cascade do |t|
     t.string "name"
     t.float "cost"
@@ -64,11 +64,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_01_122327) do
   end
 
   create_table "subscribers", force: :cascade do |t|
+    t.integer "user_id", null: false
     t.integer "subscription_id", null: false
-    t.string "email"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["subscription_id"], name: "index_subscribers_on_subscription_id"
+    t.index ["user_id"], name: "index_subscribers_on_user_id"
   end
 
   create_table "subscriptions", force: :cascade do |t|
@@ -99,4 +100,5 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_01_122327) do
 
   add_foreign_key "sessions", "users"
   add_foreign_key "subscribers", "subscriptions"
+  add_foreign_key "subscribers", "users"
 end

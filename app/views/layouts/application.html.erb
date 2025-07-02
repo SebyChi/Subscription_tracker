@@ -24,7 +24,13 @@
     <%= javascript_importmap_tags %>
 
     <body>
+    <% if notice %>
     <div class="notice"><%= notice %></div>
+    <% end %>
+
+    <% if alert %>
+    <div class="alert"><%= alert %></div>
+    <% end %>
     <nav class = "top-buttons" >
       <%= button_to "Home", root_path, method: :get %>
       <%= button_to "Log out", session_path, method: :delete if authenticated? %>
