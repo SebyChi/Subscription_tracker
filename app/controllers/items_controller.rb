@@ -4,6 +4,7 @@ class ItemsController < ApplicationController
   before_action :set_item, only: %i[ show edit update destroy ]
   def index
     @items = Item.all
+    @sum = Item.sum("value * amount")
   end
   def new
     @item = Item.new

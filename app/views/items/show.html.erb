@@ -1,5 +1,7 @@
 <body>
+  <%cache @item do%>
     <h1><%= @item.name%></h1>
+  <%end%>
     <%= button_to "Back" ,items_path, method: :get, class: "back-button"%>
     <% if authenticated?%>
         <%= button_to "Edit", edit_item_path(@item), method: :get%>

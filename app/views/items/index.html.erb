@@ -1,5 +1,5 @@
 <body>
-<h1 style = "text-align:center;">Bunuri</h1>
+    <h1 style = "text-align:center;">Bunuri</h1>
 
 <div class = "header-row">
 <% if authenticated? %>
@@ -14,4 +14,6 @@
             <%= link_to item.name, item_path(item.id)%>
         <%end%>
     </div>
+
+    Valoarea bunurilor este de <%= @sum%> lei
 </body>

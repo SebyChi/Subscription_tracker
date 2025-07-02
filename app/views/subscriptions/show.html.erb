@@ -1,5 +1,7 @@
 <body>
+ <%cache @subscription do%>
     <h1><%= @subscription.name%></h1>
+ <%end%>
     <%= button_to "Back", subscriptions_path, method: :get, class: "back-button"%>
     <% if authenticated?%>
         <%= button_to "Edit", edit_subscription_path(@subscription), method: :get%>
