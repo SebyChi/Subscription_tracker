@@ -2,8 +2,8 @@
     <div class = "search-bar">
         <%= search_form_for @q, url: items_path, method: :get do |form|%>
         <div>
-            <%= form.label :name_or_serial_number_or_cateogry_cont, "Search items"%>
-            <%= form.search_field :name_or_serial_number_or_category_cont, placeholder: "Search by name, location or serial number"%>
+            <%= form.label :name_or_serial_number_or_category_cont, "Search items"%>
+            <%= form.search_field :name_or_serial_number_or_category_cont, placeholder: "Search by name, category or serial number"%>
         </div>
 
         <div>

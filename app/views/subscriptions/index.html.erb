@@ -2,7 +2,7 @@
    <div class = "search-bar">
     <%= search_form_for @q, url: subscriptions_path, method: :get do |form|%>
       <div>
-        <%= form.label :name_or_category_cont, "Search"%>
+        <%= form.label :name_or_category_cont, "Search items"%>
         <%= form.search_field :name_or_category_cont, placeholder: "Search"%>
       </div>
 
@@ -13,22 +13,36 @@
    </div>
  <% end %>
 
-
  <h1 style= "text-align:center;">Abonamente</h1>
 
-  <div class="header-row">
+<div class="header-row">
   <% if authenticated?%>
     <%= button_to "Adaugati un nou abonament", new_subscription_path, method: :get%>
   <% else %>
     <%=button_to "Login" , new_session_path, method: :get%>
   <%end%>
-  <%= button_to "Bunuri", items_path, method: :get%>
+    <%= button_to "Bunuri", items_path, method: :get%>
+</div>
+
+  <div id = "Table">
+    <table>
+      <thead>
+        <tr>
+          <th>Nume</th>
+          <th>Pret</th>
+          <th>Categorie</th>
+          <th>Data scadenta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @subscriptions.each do |subscription|%>
+        <tr>
+          <td><%= link_to subscription.name, subscription_path(subscription.id)%></td>
+          <td><%= subscription.cost%></td>
+          <td><%= subscription.name%>
+          <td><%= subscription.expires_on%></td>
+        </tr>
+        <%end%>
+      </tbody>
+    </table>
   </div>
-
-  <% @subscriptions.each do |subscription| %>
-    <div id = "Individual">
-      <%= link_to subscription.name, subscription_path(subscription.id) %>
-    </div>
-  <% end %>
-
-  Costurile lunare pe abonamente sunt de: <%= @sum %> lei.

@@ -130,3 +130,51 @@ a:hover {
   gap: 1rem;            
   padding: 1rem;      
 }
+#Table {
+  overflow-x: auto;
+  margin-top: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+#Table table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #34495E; /* match input bg */
+  color: #ECF0F1; /* text color */
+  font-size: 0.9rem;
+}
+
+#Table th,
+#Table td {
+  border: 1px solid #7F8C8D; /* same as input borders */
+  padding: 10px 12px;
+  text-align: left;
+}
+
+#Table th {
+  background-color: #1ABC9C; /* teal header background */
+  color: #2C3E50; /* dark text on header */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#Table tr:nth-child(even) {
+  background-color: #2C3E50; 
+}
+
+#Table tr:hover {
+  background-color: #16A085; 
+  cursor: pointer;
+  color: #ECF0F1;
+}
+
+#Table a {
+  color: #ECF0F1; /* teal links */
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#Table a:hover {
+  text-decoration: underline;
+}
