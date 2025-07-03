@@ -7,6 +7,11 @@
         </div>
 
         <div>
+        <%= label_tag :category, "Filter by Category"%>
+        <%= select_tag :category, options_for_select(@categories.unshift("All Categories"), params[:category]), include_blank: false%>
+        </div>
+
+        <div>
             <%= form.submit "Search"%>
         </div>
         <%end%>  
@@ -29,7 +34,7 @@
         <thead>
             <tr>
                 <th>Name</th>
-                <th>Serial</th>
+                <th>Serial number</th>
                 <th>Category</th>
             </tr>
         </thead>

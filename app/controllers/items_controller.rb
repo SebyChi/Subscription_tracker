@@ -8,6 +8,7 @@ class ItemsController < ApplicationController
     @sum = Item.sum("value * amount")
     @q = Item.ransack(params[:q])
     @items = @q.result(distinct: true).order(:name)
+    @categories = Item.distinct.pluck(:category).compact
   end
   def show
   end

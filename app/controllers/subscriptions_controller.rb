@@ -8,6 +8,7 @@ class SubscriptionsController < ApplicationController
     @sum = Subscription.sum(:cost)
     @q = Subscription.ransack(params[:q])
     @subscriptions = @q.result(distinct: true).order(:name)
+    @categories = Subscription.distinct.pluck(:category).compact
   end
 
   def show
