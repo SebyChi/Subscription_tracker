@@ -1,4 +1,4 @@
-<body>
+<div>
   <%cache @item do%>
     <h1><%= @item.name%></h1>
   <%end%>
@@ -6,6 +6,5 @@
     <% if authenticated?%>
         <%= button_to "Edit", edit_item_path(@item), method: :get%>
         <%= button_to "Sterge bun", item_path(@item), method: :delete, data: {turbo_confirm: "Sunteti sigur?"}%>
-    <%end%>
-    
-</body>
+    <%end%>   
+</div>

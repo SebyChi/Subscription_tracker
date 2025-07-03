@@ -31,11 +31,11 @@
     <% if alert %>
     <div class="alert"><%= alert %></div>
     <% end %>
-    <nav class = "top-buttons" >
+     <nav class = "top-buttons" >
       <%= button_to "Home", root_path, method: :get %>
-      <%= button_to "Log out", session_path, method: :delete if authenticated? %>
-       
-    </nav>
+      <%= button_to "Log out", session_path, method: :delete if authenticated? %>    
+      <%= yield :header_right %>
+     </nav>
      
     <main>
       <%= yield %>

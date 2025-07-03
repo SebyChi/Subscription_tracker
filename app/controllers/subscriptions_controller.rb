@@ -6,6 +6,8 @@ class SubscriptionsController < ApplicationController
   def index
     @subscriptions = Subscription.all
     @sum = Subscription.sum(:cost)
+    @q = Subscription.ransack(params[:q])
+    @subscriptions = @q.result(distinct: true).order(:name)
   end
 
   def show
@@ -34,9 +36,6 @@ class SubscriptionsController < ApplicationController
       render :edit, status: :unprocessable_entity
     end
   end
-
-
-
 
    def destroy
     @subscription.destroy

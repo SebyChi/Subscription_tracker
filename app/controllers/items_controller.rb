@@ -2,9 +2,14 @@ class ItemsController < ApplicationController
   allow_unauthenticated_access only: %i[index show]
 
   before_action :set_item, only: %i[ show edit update destroy ]
+
   def index
     @items = Item.all
     @sum = Item.sum("value * amount")
+    @q = Item.ransack(params[:q])
+    @items = @q.result(distinct: true).order(:name)
+  end
+  def show
   end
   def new
     @item = Item.new
@@ -40,6 +45,6 @@ class ItemsController < ApplicationController
   end
 
   def item_params
-    params.require(:item).permit(:name, :value, :amount)
+    params.require(:item).permit(:name, :value, :serial_number, :category, :purchased_on)
   end
 end

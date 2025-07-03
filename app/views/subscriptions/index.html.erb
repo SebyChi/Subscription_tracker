@@ -1,6 +1,20 @@
-<body>
+ <%= content_for :header_right do %>
+   <div class = "search-bar">
+    <%= search_form_for @q, url: subscriptions_path, method: :get do |form|%>
+      <div>
+        <%= form.label :name_or_category_cont, "Search"%>
+        <%= form.search_field :name_or_category_cont, placeholder: "Search"%>
+      </div>
 
-  <h1 style= "text-align:center;">Abonamente</h1>
+      <div>
+        <%= form.submit "Search"%>
+      </div>
+    <%end%>
+   </div>
+ <% end %>
+
+
+ <h1 style= "text-align:center;">Abonamente</h1>
 
   <div class="header-row">
   <% if authenticated?%>
@@ -18,5 +32,3 @@
   <% end %>
 
   Costurile lunare pe abonamente sunt de: <%= @sum %> lei.
-
-</body>

@@ -9,6 +9,14 @@ class Subscription < ApplicationRecord
 
     has_paper_trail
 
+    def self.ransackable_attributes(auth_object = nil)
+        [ "name", "cost", "expires_on", "category" ]
+    end
+
+    def self.ransackable_associations(auth_object = nil)
+        [ "versions" ]
+    end
+
 
     def self.subscription_expiring
          where("expires_on <= ?", Date.today + 5).find_each do |subscription|

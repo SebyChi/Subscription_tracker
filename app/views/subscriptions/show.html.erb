@@ -1,4 +1,4 @@
-<body>
+<div>
  <%cache @subscription do%>
     <h1><%= @subscription.name%></h1>
  <%end%>
@@ -6,8 +6,6 @@
     <% if authenticated?%>
         <%= button_to "Edit", edit_subscription_path(@subscription), method: :get%>
         <%= button_to "Sterge abonament", subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
-    <% end %>
-    
-    
+    <% end %>   
     <%=render "form_notice", subscription: @subscription %>
-</body>
+ </div>

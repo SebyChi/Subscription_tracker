@@ -1,8 +1,40 @@
 .header-row {
-  display: flex;
+   text-align: center;
+    display: flex;
+  justify-content: center;
   justify-content: space-between;
   align-items: baseline; /* aligns text nicely even if sizes differ */
   margin-bottom: 1.5rem;
+}
+.search-bar {
+  margin-left: auto;   /* push to the right */
+  display: flex;
+  align-items: right;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.search-bar input[type="text"],
+.search-bar input[type="search"] {
+  max-width: 200px;
+  padding: 6px 8px;
+  font-size: 0.85rem;
+}
+
+.search-bar input[type="submit"] {
+  background-color: #1ABC9C;
+  color: #ECF0F1;
+  border: none;
+  padding: 6px 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-bar input[type="submit"]:hover {
+  background-color: #16A085;
 }
 .back-button {
   position: absolute;
@@ -75,16 +107,15 @@ button {
   background-color: #1ABC9C; 
   color: #ECF0F1;
   border: none;
-  padding: 6px 12px;          /* smaller padding */
+  padding: 10px 16px;          /* bigger padding */
   font-weight: 600;
-  font-size: 0.85rem;         /* smaller font */
+  font-size: 1rem;             /* bigger font */
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  min-width: 80px;            /* keep minimum size */
-  width: auto;                /* shrink to fit content */
+  min-width: 100px;            /* bigger min width */
+  width: auto;
 }
-
 input[type="submit"]:hover,
 button:hover {
   background-color: #16A085; 
