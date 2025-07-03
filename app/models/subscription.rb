@@ -2,6 +2,7 @@ class Subscription < ApplicationRecord
     validates :name, presence: true
     validates :cost, presence: true
     validates :expires_on, presence: true
+    validates :plan_type, presence: true
 
 
     has_many :subscribers, dependent: :destroy
@@ -22,6 +23,23 @@ class Subscription < ApplicationRecord
          where("expires_on <= ?", Date.today + 5).find_each do |subscription|
             subscription.notify_users
          end
+    end
+
+    def self.renew_subscription
+      where("expires_on = ?", Date.today).find_each do |subscription|
+            subscription.renew!
+      end
+    end
+
+    def renew!
+        if plan_type == "weekly"
+            update!(expires_on: expires_on + 1.week)
+        elsif plan_type == "monthly"
+            update!(expires_on: expires_on + 1.month)
+        elsif plan_type == "yearly"
+            update!(expires_on: expires_on+ 1.year)
+
+        end
     end
 
     def notify_users

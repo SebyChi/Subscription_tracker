@@ -32,7 +32,8 @@
     <div class="alert"><%= alert %></div>
     <% end %>
      <nav class = "top-buttons" >
-      <%= button_to "Home", root_path, method: :get %>
+      <%= button_to "Home", items_path, method: :get if request.path.starts_with?("/items")%>
+      <%= button_to "Home", subscriptions_path, method: :get if request.path.starts_with?("/subscriptions")%>
       <%= button_to "Log out", session_path, method: :delete if authenticated? %>    
       <%= yield :header_right %>
      </nav>

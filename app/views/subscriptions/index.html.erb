@@ -32,6 +32,7 @@
           <th>Pret</th>
           <th>Categorie</th>
           <th>Data scadenta</th>
+          <th>Recurent</th>
         </tr>
       </thead>
       <tbody>
@@ -41,8 +42,13 @@
           <td><%= subscription.cost%></td>
           <td><%= subscription.name%>
           <td><%= subscription.expires_on%></td>
+          <td><%= subscription.plan_type%></td>
         </tr>
         <%end%>
       </tbody>
     </table>
+  </div>
+  <br>
+  <div id = "Total">
+    <p>Costul total al abonamentelor este de <%= @sum%> lei</p>
   </div>

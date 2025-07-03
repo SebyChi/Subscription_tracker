@@ -8,6 +8,9 @@
     <br>
     <%= form.label :expires_on, "Data expirarii"%>
     <%= form.date_select :expires_on%>
+    <br>
+    <%= form.label :plan_type%>
+    <%= form.select :plan_type, options_for_select([["Weekly", "weekly"], ["Monthly", "monthly"], ["Yearly", "yearly"]], @subscription.plan_type)%>
     </div>
 
     <div>

@@ -13,6 +13,7 @@ class SubscriptionsController < ApplicationController
   def show
   end
 
+
   def new
     @subscription = Subscription.new
   end
@@ -50,6 +51,6 @@ class SubscriptionsController < ApplicationController
     end
 
     def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on)
+      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type)
     end
 end
