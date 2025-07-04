@@ -10,6 +10,10 @@
         <%= label_tag :category, "Filter by Category"%>
         <%= select_tag :category, options_for_select(@categories.unshift("All Categories"), params[:category]), include_blank: false%>
         </div>
+        
+        <div>
+
+        </div>
 
         <div>
             <%= form.submit "Search"%>

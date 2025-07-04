@@ -6,6 +6,13 @@
   align-items: baseline; /* aligns text nicely even if sizes differ */
   margin-bottom: 1.5rem;
 }
+.edit-delete-button{
+
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+}
 .search-bar {
   margin-left: auto;   /* push to the right */
   display: flex;
@@ -13,7 +20,13 @@
   justify-content: flex-end;
   gap: 0.5rem;
 }
+.edit-create-form{
 
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
+
+}
 .search-bar input[type="text"],
 .search-bar input[type="search"] {
   max-width: 200px;

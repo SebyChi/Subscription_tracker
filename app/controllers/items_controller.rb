@@ -5,11 +5,12 @@ class ItemsController < ApplicationController
 
   def index
     @items = Item.all
-    @sum = Item.sum("value * amount")
+    @sum = Item.sum(:value)
     @q = Item.ransack(params[:q])
     @items = @q.result(distinct: true).order(:name)
     @categories = Item.distinct.pluck(:category).compact
   end
+
   def show
   end
   def new

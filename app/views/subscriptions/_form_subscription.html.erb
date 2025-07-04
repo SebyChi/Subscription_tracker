@@ -1,14 +1,13 @@
 <%= form_with model: subscription do |form|%>
-    <div>
-    <%= form.label :name%>
+    <div class = "edit-create-form">
+    <%= form.label :name, "Nume"%>
     <%= form.text_field :name%>
-    <br>
-    <%= form.label :cost%>
+    <%= form.label :cost, "Pret"%>
     <%= form.text_field :cost%>
-    <br>
+    <%= form.label :category, "Categorie"%>
+    <%= form.text_field :category%>
     <%= form.label :expires_on, "Data expirarii"%>
     <%= form.date_select :expires_on%>
-    <br>
     <%= form.label :plan_type%>
     <%= form.select :plan_type, options_for_select([["Weekly", "weekly"], ["Monthly", "monthly"], ["Yearly", "yearly"]], @subscription.plan_type)%>
     </div>

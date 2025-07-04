@@ -1,10 +1,19 @@
 <div>
   <%cache @item do%>
-    <h1><%= @item.name%></h1>
+    <h1><%= @item.name%>-<%= @item.serial_number%></h1>
   <%end%>
+  <div id = "Informatii">
+    <p>Produsul a fost cumparat pe data de <%= @item.purchased_on%>.</p>
+    <p>Pretul produsului a fost <%= @item.value%> lei.</p>
+  </div>
+  <div id = "Buttons">
     <%= button_to "Back" ,items_path, method: :get, class: "back-button"%>
-    <% if authenticated?%>
-        <%= button_to "Edit", edit_item_path(@item), method: :get%>
-        <%= button_to "Sterge bun", item_path(@item), method: :delete, data: {turbo_confirm: "Sunteti sigur?"}%>
-    <%end%>   
+    <div class = "top-buttons">
+    <%if authenticated?%>
+      <%= button_to "Edit", edit_item_path(@item), method: :get%>
+      <%= button_to "Sterge", item_path(@item), method: :delete, form: { data: {turbo_confirm: "Sunteti sigur?"}}%>
+    <%end%>
+    </div>
+    </div>
+    
 </div>
