@@ -1,6 +1,9 @@
 class Item < ApplicationRecord
     validates :name, presence: true
     validates :value, presence: true
+    validates :purchased_on, presence: true
+    validates :category, presence: true
+    validates :serial_number, presence: true
     has_paper_trail
 
   def self.ransackable_attributes(auth_object = nil)

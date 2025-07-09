@@ -3,6 +3,7 @@ class Subscription < ApplicationRecord
     validates :cost, presence: true
     validates :expires_on, presence: true
     validates :plan_type, presence: true
+    validates :category, presence: true
 
 
     has_many :subscribers, dependent: :destroy
@@ -11,7 +12,7 @@ class Subscription < ApplicationRecord
     has_paper_trail
 
     def self.ransackable_attributes(auth_object = nil)
-        [ "name", "cost", "expires_on", "category" ]
+        [ "name", "cost", "expires_on", "category", "plan_type" ]
     end
 
     def self.ransackable_associations(auth_object = nil)

@@ -5,10 +5,15 @@ class SubscriptionsController < ApplicationController
 
   def index
     @subscriptions = Subscription.all
-    @sum = Subscription.sum(:cost)
     @q = Subscription.ransack(params[:q])
-    @subscriptions = @q.result(distinct: true).order(:name)
     @categories = Subscription.distinct.pluck(:category).compact
+    @subscriptions = @q.result(distinct: true).order(:name)
+
+    if params[:category].present? && params[:category] != "All Categories"
+      @subscriptions = @subscriptions.where(category: params[:category])
+    end
+
+    @sum = Subscription.sum(:cost)
   end
 
   def show

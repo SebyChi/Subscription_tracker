@@ -9,6 +9,10 @@ class ItemsController < ApplicationController
     @q = Item.ransack(params[:q])
     @items = @q.result(distinct: true).order(:name)
     @categories = Item.distinct.pluck(:category).compact
+
+    if params[:category].present? && params[:category] != "All Categories"
+      @items = @items.where(category: params[:category])
+    end
   end
 
   def show
