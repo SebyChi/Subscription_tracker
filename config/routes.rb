@@ -8,6 +8,12 @@ Rails.application.routes.draw do
     resources :subscribers, only: [ :create ]
   end
 
+  resources :subscribers, only: [ :create ] do
+      collection do
+        post :subscriber_all
+      end
+    end
+
   root "subscriptions#index"
 
   get "up" => "rails/health#show", as: :rails_health_check

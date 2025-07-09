@@ -17,7 +17,9 @@
  <% end %>
 
  <h1 style= "text-align:center;">Abonamente</h1>
-
+ <div class = "header-row">
+  <%= button_to "Subscribe to all", subscriber_all_subscribers_path, method: :post, form: { data: { turbo_confirm: 'Are you sure you want to subscribe to ALL inventory items?' } } %>
+</div>
 <div class="header-row">
   <% if authenticated?%>
     <%= button_to "Adaugati un nou abonament", new_subscription_path, method: :get%>
