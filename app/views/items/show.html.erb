@@ -11,7 +11,7 @@
     <div class = "top-buttons">
     <%if authenticated?%>
       <%= button_to "Edit", edit_item_path(@item), method: :get%>
-      <%= button_to "Sterge", item_path(@item), method: :delete, form: { data: {turbo_confirm: "Sunteti sigur?"}}%>
+      <%= button_to "Sterge", item_path(@item), method: :delete, data: { turbo_confirm: "Sunteți sigur?" } %>
     <%end%>
     </div>
     </div>
