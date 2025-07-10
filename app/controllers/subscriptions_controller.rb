@@ -25,6 +25,7 @@ class SubscriptionsController < ApplicationController
 
   def create
     @subscription = Subscription.new(subscription_params)
+    Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
     if @subscription.save
       redirect_to @subscription
     else
@@ -36,6 +37,7 @@ class SubscriptionsController < ApplicationController
   end
 
   def update
+    Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
     if @subscription.update(subscription_params)
       redirect_to @subscription
     else

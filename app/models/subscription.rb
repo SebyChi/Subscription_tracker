@@ -19,6 +19,10 @@ class Subscription < ApplicationRecord
         end
     end
 
+    def self.calculate_base_cost (preferred_currency, subscription)
+        subscription.base_cost = CurrencyConverter.convert(subscription.cost, subscription.currency, preferred_currency)
+    end
+
     def self.ransackable_attributes(auth_object = nil)
         [ "name", "cost", "expires_on", "category", "plan_type", "currency" ]
     end
@@ -55,11 +59,11 @@ class Subscription < ApplicationRecord
         monthly_costs = subscriptions.map do |sub|
         case sub.plan_type
         when "weekly"
-            sub.base_cost * 4.35
+            sub.base_cost.to_f * 4.35
         when "yearly"
-            sub.base_cost / 12
+            sub.base_cost.to_f / 12
         when "monthly"
-            sub.base_cost
+            sub.base_cost.to_f
         else
             0
         end
