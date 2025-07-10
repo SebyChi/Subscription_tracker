@@ -45,7 +45,7 @@
                 <td><%= link_to item.name, item_path(item.id)%></td>
                 <td><%= item.serial_number%></td>
                 <td><%= item.category%></td>
-                <td><%= item.value%></td>
+                <td><%= item.base_cost%> <%= current_user.preferred_currency%></td>
             </tr>
             <%end%>
         </tbody>
@@ -53,5 +53,5 @@
 </div>
 <br>
 <div id = "Total">
-    <p>Costul total al bunurilor este de <%= @sum%> euro</p>
+    <p>Costul total al bunurilor este de <%= @sum%> <%= current_user.preferred_currency%></p>
 </div>

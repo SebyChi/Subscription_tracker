@@ -6,10 +6,17 @@ class Item < ApplicationRecord
     validates :serial_number, presence: true
     has_paper_trail
 
-  before_save :set_base_cost
 
-  def set_base_cost
-      self.base_cost = CurrencyConverter.convert(self.value, "RON", "EUR")
+  def self.set_base_cost(preferred_currency, items)
+      items.each do |item|
+        item.base_cost = CurrencyConverter.convert(item.value, "RON", preferred_currency)
+        item.save!
+      end
+  end
+
+  def self.calculate_base_cost(preferred_currency, item)
+      item.base_cost = CurrencyConverter.convert(item.value, "RON", preferred_currency)
+      item.save!
   end
 
   def self.ransackable_attributes(auth_object = nil)

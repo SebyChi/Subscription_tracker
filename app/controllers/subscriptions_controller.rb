@@ -13,7 +13,6 @@ class SubscriptionsController < ApplicationController
     if params[:category].present? && params[:category] != "All Categories"
       @subscriptions = @subscriptions.where(category: params[:category])
     end
-
     @sum = Subscription.monthly_subscription(@subscriptions)
   end
 
@@ -26,6 +25,7 @@ class SubscriptionsController < ApplicationController
 
   def create
     @subscription = Subscription.new(subscription_params)
+    Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
     if @subscription.save
       redirect_to @subscription
     else
@@ -38,6 +38,7 @@ class SubscriptionsController < ApplicationController
 
   def update
     if @subscription.update(subscription_params)
+      Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
       redirect_to @subscription
     else
       render :edit, status: :unprocessable_entity
@@ -56,6 +57,6 @@ class SubscriptionsController < ApplicationController
     end
 
     def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency)
+      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :featured_image)
     end
 end

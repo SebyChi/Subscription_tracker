@@ -14,6 +14,8 @@ Rails.application.routes.draw do
       end
     end
 
+    patch "/preferred_currency", to: "users#update_currency", as: :preferred_currency
+
   root "subscriptions#index"
 
   get "up" => "rails/health#show", as: :rails_health_check

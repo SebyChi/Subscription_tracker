@@ -4,13 +4,15 @@
  <%end%>
  <div id = "Informatii">
    <% if @subscription.plan_type == "weekly"%>
-      <p>Pretul abonamentului este de <%= @subscription.cost%> lei pe saptamana.</p>
+      <p>Pretul abonamentului este de <%= @subscription.base_cost%> <%= current_user.preferred_currency%> pe saptamana.</p>
    <% elsif @subscription.plan_type == "monthly"%>
-      <p>Pretul abonamentului este de <%= @subscription.cost%> lei pe luna.</p>
+      <p>Pretul abonamentului este de <%= @subscription.base_cost%> <%= current_user.preferred_currency%> pe luna.</p>
    <% elsif @subscription.plan_type =="yearly"%>
-      <p>Pretul abonamentului este de <%= @subscription.cost%> lei pe an.</p>
+      <p>Pretul abonamentului este de <%= @subscription.base_cost%> <%= current_user.preferred_currency%> pe an.</p>
    <%end%>
       <p>Data scadenta a abonamentului este <%= @subscription.expires_on%>.</p>
+
+      <%#= image_tag @subscription.featured_image if @subscription.featured_image.attached? %>
  </div>
  <div id = "Interact">
     <%= button_to "Back", subscriptions_path, method: :get, class: "back-button"%>

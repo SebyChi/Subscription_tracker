@@ -9,13 +9,22 @@ class Subscription < ApplicationRecord
     has_many :subscribers, dependent: :destroy
     has_many :users, through: :subscribers
 
+    has_one_attached :featured_image
+
     has_paper_trail
 
-      before_save :set_base_cost
 
-    def set_base_cost
-      self.base_cost = CurrencyConverter.convert(self.cost, self.currency, "EUR")
-     end
+    def self.set_base_cost (preferred_currency, subscriptions)
+        subscriptions.each do |sub|
+            sub.base_cost = CurrencyConverter.convert(sub.cost, sub.currency, preferred_currency)
+            sub.save!
+        end
+    end
+
+    def self.calculate_base_cost (preferred_currency, subscription)
+        subscription.base_cost = CurrencyConverter.convert(subscription.cost, subscription.currency, preferred_currency)
+        subscription.save!
+    end
 
     def self.ransackable_attributes(auth_object = nil)
         [ "name", "cost", "expires_on", "category", "plan_type", "currency" ]
@@ -53,11 +62,11 @@ class Subscription < ApplicationRecord
         monthly_costs = subscriptions.map do |sub|
         case sub.plan_type
         when "weekly"
-            sub.base_cost * 4.35
+            sub.base_cost.to_f * 4.35
         when "yearly"
-            sub.base_cost / 12
+            sub.base_cost.to_f / 12
         when "monthly"
-            sub.base_cost
+            sub.base_cost.to_f
         else
             0
         end
@@ -65,7 +74,7 @@ class Subscription < ApplicationRecord
 
       return 0 if monthly_costs.empty?
 
-      monthly_costs.sum
+      monthly_costs.sum.round(2)
   end
 
 
