@@ -21,6 +21,8 @@ gem "audited"
 
 gem "paper_trail"
 
+gem "httparty"
+
 gem "ransack"
 
 gem "whenever", require: false
@@ -69,3 +71,5 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem "dotenv-rails", "~> 3.1"

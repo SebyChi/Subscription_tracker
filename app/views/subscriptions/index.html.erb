@@ -53,7 +53,7 @@
           <% elsif subscription.plan_type == "yearly"%>
             <td><%= subscription.cost%> <%= subscription.currency%> / an</td>
           <%end%>
-          <td><%= subscription.base_cost%> euro</td>
+          <td><%= subscription.base_cost%> <%= current_user.preferred_currency%></td>
         </tr>
         <%end%>
       </tbody>
@@ -61,5 +61,5 @@
   </div>
   <br>
   <div id = "Total">
-    <p>Costul total al abonamentelor este de <%= @sum%> euro pe luna</p>
+    <p>Costul total al abonamentelor este de <%= @sum%> <%= current_user.preferred_currency%> pe luna</p>
   </div>

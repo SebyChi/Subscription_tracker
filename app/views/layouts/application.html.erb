@@ -32,7 +32,7 @@
       <% if current_user%> 
         <%= form_with model: current_user, url: preferred_currency_path, method: :patch do |form|%>  
             <%=form.label :preferred_currency%>
-            <%=form.select :preferred_currency, options_for_select([["EUR", "eur"], ["USD", "usd"], ["GBP", "gbp"], ["RON", "ron"]], current_user.preferred_currency), {}, {onchange: "this.form.submit()"} %>
+            <%=form.select :preferred_currency, options_for_select([["EUR", "eur"], ["USD", "usd"], ["GBP", "gbp"], ["RON", "ron"]], current_user.preferred_currency), {}, {onchange: "this.form.submit()"}%>
         <%end%>
       <%end%> 
       <%= yield :header_right %>

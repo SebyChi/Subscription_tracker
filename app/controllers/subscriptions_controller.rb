@@ -13,7 +13,6 @@ class SubscriptionsController < ApplicationController
     if params[:category].present? && params[:category] != "All Categories"
       @subscriptions = @subscriptions.where(category: params[:category])
     end
-
     @sum = Subscription.monthly_subscription(@subscriptions)
   end
 

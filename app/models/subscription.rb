@@ -11,11 +11,13 @@ class Subscription < ApplicationRecord
 
     has_paper_trail
 
-      before_save :set_base_cost
 
-    def set_base_cost
-      self.base_cost = CurrencyConverter.convert(self.cost, self.currency, "EUR")
-     end
+    def self.set_base_cost (preferred_currency, subscriptions)
+        subscriptions.each do |sub|
+            sub.base_cost = CurrencyConverter.convert(sub.cost, sub.currency, preferred_currency)
+            sub.save!
+        end
+    end
 
     def self.ransackable_attributes(auth_object = nil)
         [ "name", "cost", "expires_on", "category", "plan_type", "currency" ]
