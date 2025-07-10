@@ -34,20 +34,26 @@
       <thead>
         <tr>
           <th>Nume</th>
-          <th>Pret</th>
           <th>Categorie</th>
           <th>Data scadenta</th>
-          <th>Recurent</th>
+          <th>Pret</th>
+          <th>Pret standardizat</th>
         </tr>
       </thead>
       <tbody>
         <% @subscriptions.each do |subscription|%>
         <tr>
           <td><%= link_to subscription.name, subscription_path(subscription.id)%></td>
-          <td><%= subscription.cost%></td>
           <td><%= subscription.category%>
           <td><%= subscription.expires_on%></td>
-          <td><%= subscription.plan_type%></td>
+          <% if subscription.plan_type == "weekly"%>
+            <td><%= subscription.cost%> <%= subscription.currency%> / saptamana</td>
+          <% elsif subscription.plan_type == "monthly" %>
+            <td><%= subscription.cost%> <%= subscription.currency%> / luna</td>
+          <% elsif subscription.plan_type == "yearly"%>
+            <td><%= subscription.cost%> <%= subscription.currency%> / an</td>
+          <%end%>
+          <td><%= subscription.base_cost%> euro</td>
         </tr>
         <%end%>
       </tbody>
@@ -55,5 +61,5 @@
   </div>
   <br>
   <div id = "Total">
-    <p>Costul total al abonamentelor este de <%= @sum%> lei</p>
+    <p>Costul total al abonamentelor este de <%= @sum%> euro pe luna</p>
   </div>

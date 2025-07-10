@@ -19,16 +19,11 @@
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+
   </head>
 
   <body>
-    <% if notice %>
-      <div class="notice"><%= notice %></div>
-    <% end %>
-
-    <% if alert %>
-      <div class="alert"><%= alert %></div>
-    <% end %>
+   
 
     <nav class="top-buttons">
       <%= button_to "Home", items_path, method: :get if request.path.starts_with?("/items") %>
@@ -37,6 +32,15 @@
       <%= yield :header_right %>
     </nav>
 
+    <div id = "Anunturi">
+         <% if notice %>
+            <div class="flash notice" id="flash-notice"><%= notice %></div>
+          <% end %>
+
+          <% if alert %>
+            <div class="flash alert" id="flash-alert"><%= alert %></div>
+          <% end %>
+    </div>
     <main>
       <%= yield %>
     </main>

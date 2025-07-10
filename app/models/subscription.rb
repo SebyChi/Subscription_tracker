@@ -4,15 +4,21 @@ class Subscription < ApplicationRecord
     validates :expires_on, presence: true
     validates :plan_type, presence: true
     validates :category, presence: true
-
+    validates :currency, presence: true
 
     has_many :subscribers, dependent: :destroy
     has_many :users, through: :subscribers
 
     has_paper_trail
 
+      before_save :set_base_cost
+
+    def set_base_cost
+      self.base_cost = CurrencyConverter.convert(self.cost, self.currency, "EUR")
+     end
+
     def self.ransackable_attributes(auth_object = nil)
-        [ "name", "cost", "expires_on", "category", "plan_type" ]
+        [ "name", "cost", "expires_on", "category", "plan_type", "currency" ]
     end
 
     def self.ransackable_associations(auth_object = nil)
@@ -42,6 +48,27 @@ class Subscription < ApplicationRecord
 
         end
     end
+
+    def self.monthly_subscription (subscriptions)
+        monthly_costs = subscriptions.map do |sub|
+        case sub.plan_type
+        when "weekly"
+            sub.base_cost * 4.35
+        when "yearly"
+            sub.base_cost / 12
+        when "monthly"
+            sub.base_cost
+        else
+            0
+        end
+    end
+
+      return 0 if monthly_costs.empty?
+
+      monthly_costs.sum
+  end
+
+
 
     def notify_users
         users.find_each do |user|

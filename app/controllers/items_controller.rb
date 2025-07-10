@@ -5,7 +5,7 @@ class ItemsController < ApplicationController
 
   def index
     @items = Item.all
-    @sum = Item.sum(:value)
+    @sum = Item.sum(:base_cost)
     @q = Item.ransack(params[:q])
     @items = @q.result(distinct: true).order(:name)
     @categories = Item.distinct.pluck(:category).compact

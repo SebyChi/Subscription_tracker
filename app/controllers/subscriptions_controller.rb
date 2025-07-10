@@ -3,6 +3,7 @@ class SubscriptionsController < ApplicationController
 
   allow_unauthenticated_access only: %i[index show]
 
+
   def index
     @subscriptions = Subscription.all
     @q = Subscription.ransack(params[:q])
@@ -13,12 +14,11 @@ class SubscriptionsController < ApplicationController
       @subscriptions = @subscriptions.where(category: params[:category])
     end
 
-    @sum = Subscription.sum(:cost)
+    @sum = Subscription.monthly_subscription(@subscriptions)
   end
 
   def show
   end
-
 
   def new
     @subscription = Subscription.new
@@ -49,7 +49,6 @@ class SubscriptionsController < ApplicationController
     redirect_to subscriptions_path
   end
 
-
   private
 
     def set_subscription
@@ -57,6 +56,6 @@ class SubscriptionsController < ApplicationController
     end
 
     def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category)
+      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency)
     end
 end

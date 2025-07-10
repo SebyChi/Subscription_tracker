@@ -36,6 +36,7 @@
                 <th>Name</th>
                 <th>Serial number</th>
                 <th>Category</th>
+                <th>Pret</th>
             </tr>
         </thead>
         <tbody>
@@ -44,6 +45,7 @@
                 <td><%= link_to item.name, item_path(item.id)%></td>
                 <td><%= item.serial_number%></td>
                 <td><%= item.category%></td>
+                <td><%= item.value%></td>
             </tr>
             <%end%>
         </tbody>
@@ -51,5 +53,5 @@
 </div>
 <br>
 <div id = "Total">
-    <p>Costul total al bunurilor este de <%= @sum%> lei</p>
+    <p>Costul total al bunurilor este de <%= @sum%> euro</p>
 </div>
