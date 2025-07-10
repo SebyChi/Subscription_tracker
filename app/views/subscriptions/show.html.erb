@@ -11,6 +11,8 @@
       <p>Pretul abonamentului este de <%= @subscription.base_cost%> <%= current_user.preferred_currency%> pe an.</p>
    <%end%>
       <p>Data scadenta a abonamentului este <%= @subscription.expires_on%>.</p>
+
+      <%#= image_tag @subscription.featured_image if @subscription.featured_image.attached? %>
  </div>
  <div id = "Interact">
     <%= button_to "Back", subscriptions_path, method: :get, class: "back-button"%>

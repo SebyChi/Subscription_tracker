@@ -5,15 +5,16 @@
     <%= form.label :cost, "Pret"%>
     <%= form.text_field :cost%>
     <%= form.label :currency%>
-    <%= form.select :currency, options_for_select([["RON", "ron"], ["EUR", "eur"], ["USD", "usd"], ["GBP", "gbp"]], @subscription.currency)%>
+    <%= form.select :currency, options_for_select(subscription_currency)%>
     <%= form.label :category, "Categorie"%>
-    <%= form.text_field :category%>
+    <%= form.select :category, options_for_select(subscription_category)%>
     <%= form.label :expires_on, "Data expirarii"%>
     <%= form.date_select :expires_on%>
     <%= form.label :plan_type%>
-    <%= form.select :plan_type, options_for_select([["Weekly", "weekly"], ["Monthly", "monthly"], ["Yearly", "yearly"]], @subscription.plan_type)%>
+    <%= form.select :plan_type, options_for_select(subscription_type)%>
+    <%#= form.label :featured_image, style: "display: block"%>
+    <%#= form.file_field :featured_image, accept: "image/*"%>
     </div>
-
     <div>
     <%= form.submit "Salveaza"%>
     </div>

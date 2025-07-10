@@ -5,7 +5,7 @@ class ItemsController < ApplicationController
 
   def index
     @items = Item.all
-    @sum = Item.sum(:base_cost)
+    @sum = Item.sum(:base_cost).round(2)
     @q = Item.ransack(params[:q])
     @items = @q.result(distinct: true).order(:name)
     @categories = Item.distinct.pluck(:category).compact
@@ -23,6 +23,7 @@ class ItemsController < ApplicationController
 
   def create
     @item = Item.new(item_params)
+    Item.calculate_base_cost(current_user.preferred_currency, @item)
     if @item.save
       redirect_to @item
     else
@@ -32,6 +33,7 @@ class ItemsController < ApplicationController
     def edit
     end
   def update
+    Item.calculate_base_cost(current_user.preferred_currency, @item)
     if @item.update(item_params)
       redirect_to @item
     else

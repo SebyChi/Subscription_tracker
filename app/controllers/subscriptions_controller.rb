@@ -37,8 +37,8 @@ class SubscriptionsController < ApplicationController
   end
 
   def update
-    Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
     if @subscription.update(subscription_params)
+      Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
       redirect_to @subscription
     else
       render :edit, status: :unprocessable_entity
@@ -57,6 +57,6 @@ class SubscriptionsController < ApplicationController
     end
 
     def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency)
+      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :featured_image)
     end
 end

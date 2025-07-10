@@ -9,6 +9,8 @@ class Subscription < ApplicationRecord
     has_many :subscribers, dependent: :destroy
     has_many :users, through: :subscribers
 
+    has_one_attached :featured_image
+
     has_paper_trail
 
 
@@ -21,6 +23,7 @@ class Subscription < ApplicationRecord
 
     def self.calculate_base_cost (preferred_currency, subscription)
         subscription.base_cost = CurrencyConverter.convert(subscription.cost, subscription.currency, preferred_currency)
+        subscription.save!
     end
 
     def self.ransackable_attributes(auth_object = nil)
@@ -71,7 +74,7 @@ class Subscription < ApplicationRecord
 
       return 0 if monthly_costs.empty?
 
-      monthly_costs.sum
+      monthly_costs.sum.round(2)
   end
 
 
