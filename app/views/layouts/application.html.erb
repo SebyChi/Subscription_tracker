@@ -28,9 +28,17 @@
     <nav class="top-buttons">
       <%= button_to "Home", items_path, method: :get if request.path.starts_with?("/items") %>
       <%= button_to "Home", subscriptions_path, method: :get if request.path.starts_with?("/subscriptions") %>
-      <%= button_to "Log out", session_path, method: :delete if authenticated? %>    
+      <%= button_to "Log out", session_path, method: :delete if authenticated? %>
+      <% if current_user%> 
+        <%= form_with model: current_user, url: preferred_currency_path, method: :patch do |form|%>  
+            <%=form.label :preferred_currency%>
+            <%=form.select :preferred_currency, options_for_select([["EUR", "eur"], ["USD", "usd"], ["GBP", "gbp"], ["RON", "ron"]], current_user.preferred_currency), {}, {onchange: "this.form.submit()"} %>
+        <%end%>
+      <%end%> 
       <%= yield :header_right %>
     </nav>
+
+    
 
     <div id = "Anunturi">
          <% if notice %>
