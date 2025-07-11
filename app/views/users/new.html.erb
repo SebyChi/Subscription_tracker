@@ -1,0 +1,11 @@
+<%= form_with model: @user do |form| %>
+    <div class = "edit-create-form">
+        <%= form.label :email_address%>
+        <%= form.email_field :email_address%>
+        <%= form.label :password%>
+        <%= form.password_field :password%>
+    </div>
+    <div>
+        <%= form.submit "Sign Up"%>
+    </div>
+<%end%>

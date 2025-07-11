@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   get "/menu", to: "sessions#menu", as: :menu
   resources :passwords, param: :token
   resources :users, only: [ :create, :new ]
+  get "/signup", to: "users#new", as: :signup
   # get "/session_index", to: "sessions#index"
   resources :products
   resources :abonamentes
