@@ -1,9 +1,6 @@
 class SubscriptionsController < ApplicationController
   before_action :set_subscription, only: %i[ show edit update destroy ]
 
-  allow_unauthenticated_access only: %i[index show]
-
-
   def index
     @subscriptions = Subscription.all
     @q = Subscription.ransack(params[:q])

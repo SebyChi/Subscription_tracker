@@ -1,5 +1,4 @@
 class SubscribersController < ApplicationController
-    allow_unauthenticated_access
     before_action :set_subscription, except: [ :subscriber_all ]
 
     def create
