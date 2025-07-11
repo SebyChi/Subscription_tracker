@@ -1,6 +1,17 @@
 class SessionsController < ApplicationController
-  allow_unauthenticated_access only: %i[ new create ]
+  allow_unauthenticated_access only: %i[ new create index menu ]
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_url, alert: "Try again later." }
+
+  def index
+    if authenticated?
+      redirect_to subscriptions_path
+    else
+      redirect_to menu_path
+    end
+  end
+
+  def menu
+  end
 
   def new
   end
@@ -17,6 +28,6 @@ class SessionsController < ApplicationController
 
   def destroy
     terminate_session
-    redirect_to new_session_path
+    redirect_to menu_path
   end
 end

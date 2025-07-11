@@ -1,3 +1,4 @@
+
 <%= content_for :header_right do %>
   <div class="search-bar">
     <%= search_form_for @q, url: subscriptions_path, method: :get do |form| %>
@@ -53,7 +54,7 @@
           <% elsif subscription.plan_type == "yearly"%>
             <td><%= subscription.cost%> <%= subscription.currency%> / an</td>
           <%end%>
-          <td><%= subscription.base_cost%> <%= current_user.preferred_currency%></td>
+          <td><%= subscription.base_cost%> <%= current_user&.preferred_currency || "N/A"%></td>
         </tr>
         <%end%>
       </tbody>
