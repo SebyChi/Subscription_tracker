@@ -1,42 +1,74 @@
-.header-row {
-   text-align: center;
-    display: flex;
-  justify-content: center;
-  justify-content: space-between;
-  align-items: baseline; /* aligns text nicely even if sizes differ */
-  margin-bottom: 1.5rem;
+:root {
+  --primary-bg: #1E1E2F;
+  --secondary-bg: #2A2E45;
+  --highlight: #00D1B2;
+  --text-light: #F5F7FA;
+  --border-color: #4C566A;
 }
-.edit-delete-button{
 
+body {
+  background-color: var(--primary-bg);
+  color: var(--text-light);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--highlight);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-light);
+}
+
+.header-row h2,
+.header-row h3 {
+  margin: 0;
+}
+
+.header-row {
+  text-align: center;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-
+  margin-bottom: 1.5rem;
 }
-.search-bar {
-  margin-left: auto;   /* push to the right */
+
+.edit-delete-button {
   display: flex;
-  align-items: right;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.search-bar {
+  margin-left: auto;
+  display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
 }
-.edit-create-form{
 
-  padding: 1rem;
-  display: flex;
-  gap: 1rem;
-
-}
 .search-bar input[type="text"],
 .search-bar input[type="search"] {
   max-width: 200px;
   padding: 6px 8px;
   font-size: 0.85rem;
+  background-color: var(--secondary-bg);
+  color: var(--text-light);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
 }
 
 .search-bar input[type="submit"] {
-  background-color: #1ABC9C;
-  color: #ECF0F1;
+  background-color: var(--highlight);
+  color: var(--primary-bg);
   border: none;
   padding: 6px 12px;
   font-weight: 600;
@@ -45,104 +77,82 @@
   cursor: pointer;
   transition: background-color 0.3s ease;
 }
-
 .search-bar input[type="submit"]:hover {
-  background-color: #16A085;
+  background-color: #00B89C;
 }
+
 .back-button {
   position: absolute;
-  top: 1rem;    
-  right: 1rem; 
-}
-.header-row h2,
-.header-row h3 {
-  margin: 0; /* remove default spacing */
-}
-h1, h2, h3 {
-  font-weight: 700;
-  margin-bottom: 1rem;
+  top: 1rem;
+  right: 1rem;
 }
 
-
-a {
-  color: #ECF0F1;
-  text-decoration: none;
+.edit-create-form {
+  padding: 1rem;
+  display: flex;
+  gap: 1rem;
 }
-body {
-  background-color: #2C3E50;
-  color: #ECF0F1;  /* You can set text color here too */
-  font-family: 'Montserrat', sans-serif; /* Also set font here */
 
- /* margin: 0;  */     
-  min-height: 100vh; 
-  font-size: 1rem; /* or 16px */
-  line-height: 1.6;
-}
 label {
-  color: #ECF0F1;       
-  font-weight: 600;     
-  display: inline-block;       
+  color: var(--text-light);
+  font-weight: 600;
+  display: inline-block;
   margin-bottom: 0.25rem;
 }
 
-/* Style input fields */
 input[type="text"],
 input[type="number"],
 input[type="date"],
 select,
 textarea {
-  background-color: #34495E; 
-  color: #ECF0F1;            
-  border: 1px solid #7F8C8D; 
+  background-color: var(--secondary-bg);
+  color: var(--text-light);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  padding: 6px 8px;           /* smaller padding */
-  width: auto;                /* don’t fill full width */
-  max-width: 250px;           /* limit max width */
-  box-sizing: border-box;    
-  font-size: 0.85rem;         /* smaller font */
+  padding: 6px 8px;
+  width: auto;
+  max-width: 250px;
+  box-sizing: border-box;
+  font-size: 0.85rem;
   transition: border-color 0.3s ease;
 }
 
-/* Change border color on focus */
 input[type="text"]:focus,
 input[type="number"]:focus,
 input[type="date"]:focus,
 select:focus,
 textarea:focus {
-  border-color: #1ABC9C;  
+  border-color: var(--highlight);
   outline: none;
-  background-color: #2C3E50; 
+  background-color: var(--primary-bg);
 }
 
-/* Style buttons */
+/* Buttons */
 input[type="submit"],
 button {
-  background-color: #1ABC9C; 
-  color: #ECF0F1;
+  background-color: var(--highlight);
+  color: var(--primary-bg);
   border: none;
-  padding: 10px 16px;          /* bigger padding */
+  padding: 10px 16px;
   font-weight: 600;
-  font-size: 1rem;             /* bigger font */
+  font-size: 1rem;
   border-radius: 4px;
   cursor: pointer;
   transition: background-color 0.3s ease;
-  min-width: 100px;            /* bigger min width */
+  min-width: 100px;
   width: auto;
 }
 input[type="submit"]:hover,
 button:hover {
-  background-color: #16A085; 
-}
-
-a:hover {
-  text-decoration: underline;
+  background-color: #00B89C;
 }
 
 .top-buttons {
   display: flex;
-  gap: 1rem;            
-  padding: 1rem;      
+  gap: 1rem;
+  padding: 1rem;
 }
+
 #Table {
   overflow-x: auto;
   margin-top: 20px;
@@ -152,42 +162,79 @@ a:hover {
 #Table table {
   width: 100%;
   border-collapse: collapse;
-  background-color: #34495E; /* match input bg */
-  color: #ECF0F1; /* text color */
+  background-color: var(--secondary-bg);
+  color: var(--text-light);
   font-size: 0.9rem;
 }
 
 #Table th,
 #Table td {
-  border: 1px solid #7F8C8D; /* same as input borders */
+  border: 1px solid var(--border-color);
   padding: 10px 12px;
   text-align: left;
 }
 
 #Table th {
-  background-color: #1ABC9C; /* teal header background */
-  color: #2C3E50; /* dark text on header */
+  background-color: var(--highlight);
+  color: var(--primary-bg);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 #Table tr:nth-child(even) {
-  background-color: #2C3E50; 
+  background-color: var(--primary-bg);
 }
 
 #Table tr:hover {
-  background-color: #16A085; 
+  background-color: #00B89C;
   cursor: pointer;
-  color: #ECF0F1;
+  color: var(--text-light);
 }
 
 #Table a {
-  color: #ECF0F1; /* teal links */
+  color: var(--text-light);
   text-decoration: none;
   font-weight: 600;
 }
-
 #Table a:hover {
   text-decoration: underline;
+}
+
+.top-corner-icon {
+  position: fixed;
+  top: 1rem;       /* space from top */
+  left: 1rem;     /* space from right */
+  width: 100px;    /* size of the container */
+  height: 100px;
+  cursor: default; /* no pointer cursor */
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  
+}
+
+.top-corner-icon img {
+  width: 100px;    /* image size */
+  height: 100px;
+  border-radius: 8px; /* slightly rounded edges */
+}
+.auth-menu {
+
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  gap:2rem;
+
+}
+.auth-menu button{
+
+  width: 300px;
+  height: 50px;
+  padding: 12px 24px;
+  font-size: 1.2rem;
+
 }
