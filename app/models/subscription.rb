@@ -54,7 +54,6 @@ class Subscription < ApplicationRecord
             update!(expires_on: expires_on + 1.month)
         elsif plan_type == "yearly"
             update!(expires_on: expires_on+ 1.year)
-
         end
     end
 
@@ -71,13 +70,9 @@ class Subscription < ApplicationRecord
             0
         end
     end
-
       return 0 if monthly_costs.empty?
-
       monthly_costs.sum.round(2)
   end
-
-
 
     def notify_users
         users.find_each do |user|

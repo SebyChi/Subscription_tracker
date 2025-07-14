@@ -42,18 +42,18 @@ class SubscriptionsController < ApplicationController
     end
   end
 
-   def destroy
+  def destroy
     @subscription.destroy
     redirect_to subscriptions_path
   end
 
   private
 
-    def set_subscription
-      @subscription = Subscription.find(params[:id])
-    end
+  def set_subscription
+    @subscription = Subscription.find(params[:id])
+  end
 
-    def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :featured_image)
-    end
+  def subscription_params
+    params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :featured_image)
+  end
 end

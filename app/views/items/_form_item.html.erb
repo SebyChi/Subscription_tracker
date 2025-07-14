@@ -1,20 +1,19 @@
 <div>
 <%= form_with model: item do |form| %>
-        <div class = "edit-create-form">
-            <%= form.label :name, "Nume"%>
-            <%= form.text_field :name%>
-            <%= form.label :value, "Pret"%>
-            <%= form.number_field :value%>
-            <%= form.label :category, "Categorie"%>
-            <%= form.select :category, options_for_select(item_category)%>
-            <%= form.label :serial_number, "SKU"%>
-            <%= form.number_field :serial_number%>
-            <%= form.label :purchased_on, "Achizitionat la data"%>
-            <%= form.date_select :purchased_on%>
-        </div>
-
-        <div>
-        <%= form.submit "Salveaza "%>
-        </div>
-    <%end%>
+    <div class = "edit-create-form">
+        <%= form.label :name, "Nume"%>
+        <%= form.text_field :name%>
+        <%= form.label :value, "Pret"%>
+        <%= form.number_field :value%>
+        <%= form.label :category, "Categorie"%>
+        <%= form.select :category, options_for_select(item_category)%>
+        <%= form.label :serial_number, "SKU"%>
+        <%= form.number_field :serial_number%>
+        <%= form.label :purchased_on, "Achizitionat la data"%>
+        <%= form.date_select :purchased_on%>
+    </div>
+    <div>
+    <%= form.submit "Salveaza "%>
+    </div>
+<%end%>
 </div>

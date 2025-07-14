@@ -6,7 +6,9 @@
   <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
   <%= form.submit "Sign in" %>
 <% end %>
+
 <br>
+
 <%= button_to "Back", main_path, method: :get, class: "back-button"%>
 
 <%= link_to "Forgot password?", new_password_path %>

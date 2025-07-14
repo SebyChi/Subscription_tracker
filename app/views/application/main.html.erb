@@ -1,10 +1,10 @@
 <div class="top-corner-icon" id="main-menu-icon">
-  <%#= image_tag "chatgpt_image.png", alt: "Menu Icon" %>
+  <%= image_tag "chatgpt_image.png", alt: "Menu Icon", class: "icon" %>
 </div>
 <h1 style = "text-align:center;">Inventory <br> manager</h1>
 
 <div class = "auth-menu">
-<%=button_to "Login" , new_session_path, method: :get%>
+<%=button_to "Login" , dashboard_path, method: :get%>
 <%=button_to "Create account", signup_path, method: :get, data: { turbo: false}%>
 </div>
 

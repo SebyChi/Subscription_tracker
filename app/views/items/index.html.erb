@@ -26,11 +26,11 @@
     <%else%>
         <%= button_to "Login", new_session_path, method: :get%>
     <%end%>
-        <%= button_to "Abonamente", subscriptions_path, method: :get%>
 </div>
 
 <div id ="Table">
     <table>
+
         <thead>
             <tr>
                 <th>Name</th>
@@ -39,6 +39,7 @@
                 <th>Pret</th>
             </tr>
         </thead>
+
         <tbody>
             <%@items.each do |item|%>
             <tr>
@@ -49,9 +50,12 @@
             </tr>
             <%end%>
         </tbody>
+
     </table> 
 </div>
+
 <br>
+
 <div id = "Total">
     <p>Costul total al bunurilor este de <%= @sum%> <%= current_user.preferred_currency%></p>
 </div>

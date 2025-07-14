@@ -18,20 +18,22 @@
 <% end %>
 
  <h1 style= "text-align:center;">Abonamente</h1>
+
  <div class = "header-row">
   <%= button_to "Subscribe to all", subscriber_all_subscribers_path, method: :post, data: { turbo_confirm: "Are you sure you want to subscribe to ALL inventory items?" }%>
 </div>
+
 <div class="header-row">
   <% if authenticated?%>
     <%= button_to "Adaugati un nou abonament", new_subscription_path, method: :get%>
   <% else %>
     <%=button_to "Login" , new_session_path, method: :get%>
   <%end%>
-    <%= button_to "Bunuri", items_path, method: :get%>
 </div>
 
   <div id = "Table">
     <table>
+    
       <thead>
         <tr>
           <th>Nume</th>
@@ -41,6 +43,7 @@
           <th>Pret standardizat</th>
         </tr>
       </thead>
+
       <tbody>
         <% @subscriptions.each do |subscription|%>
         <tr>
@@ -58,9 +61,12 @@
         </tr>
         <%end%>
       </tbody>
+
     </table>
   </div>
+
   <br>
+
   <div id = "Total">
     <p>Costul total al abonamentelor este de <%= @sum%> <%= current_user.preferred_currency%> pe luna</p>
   </div>

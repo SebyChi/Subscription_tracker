@@ -18,6 +18,7 @@ Rails.application.routes.draw do
   get "/session_index", to: "sessions#index", as: :session_index
   get "/signup", to: "users#new", as: :signup
   patch "/preferred_currency", to: "users#update_currency", as: :preferred_currency
+  get "/dashboard", to: "dashboard#show", as: :dashboard
   get "/welcome", to: "application#welcome", as: :welcome
   delete "/session_destroy", to: "sessions#destroy"
 

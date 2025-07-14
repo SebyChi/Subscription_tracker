@@ -12,11 +12,8 @@
     <%= form.date_select :expires_on%>
     <%= form.label :plan_type%>
     <%= form.select :plan_type, options_for_select(subscription_type)%>
-    <%#= form.label :featured_image, style: "display: block"%>
-    <%#= form.file_field :featured_image, accept: "image/*"%>
     </div>
     <div>
     <%= form.submit "Salveaza"%>
     </div>
-
 <%end%>

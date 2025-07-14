@@ -1,0 +1,8 @@
+<nav class = "sidebar">
+    <ul>
+        <li><%= image_tag "chatgpt_image.png", alt: "Menu Icon", class: "icon"%> </li>
+        <li><%= link_to "Items", items_path %></li>
+        <li><%= link_to "Subscriptions", subscriptions_path %></li>
+        <li><%= link_to "Logout", "/session_destroy", method: :delete %></li>
+    </ul>
+</nav>
