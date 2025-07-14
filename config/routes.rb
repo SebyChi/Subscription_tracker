@@ -20,7 +20,8 @@ Rails.application.routes.draw do
   patch "/preferred_currency", to: "users#update_currency", as: :preferred_currency
   get "/dashboard", to: "dashboard#show", as: :dashboard
   get "/welcome", to: "application#welcome", as: :welcome
-  delete "/session_destroy", to: "sessions#destroy"
+  delete "/session_destroy", to: "sessions#destroy", as: :destroy_session
+
 
   resources :subscribers, only: [ :create ] do
       collection do

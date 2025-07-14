@@ -46,8 +46,8 @@
 
       <tbody>
         <% @subscriptions.each do |subscription|%>
-        <tr>
-          <td><%= link_to subscription.name, subscription_path(subscription.id)%></td>
+        <tr onclick="location.href='<%=subscription_path(subscription.id)%>'">
+          <td><%=subscription.name%></td>
           <td><%= subscription.category%>
           <td><%= subscription.expires_on%></td>
           <% if subscription.plan_type == "weekly"%>

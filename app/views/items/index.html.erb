@@ -42,8 +42,8 @@
 
         <tbody>
             <%@items.each do |item|%>
-            <tr>
-                <td><%= link_to item.name, item_path(item.id)%></td>
+            <tr onclick="location.href='<%=item_path(item.id)%>'">
+                <td><%= item.name%></td>
                 <td><%= item.serial_number%></td>
                 <td><%= item.category%></td>
                 <td><%= item.base_cost%> <%= current_user.preferred_currency%></td>
