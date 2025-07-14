@@ -275,6 +275,33 @@ button:hover {
   text-decoration: none;
   outline: none;
 }
+.button-group{
+  display: flex;
+  gap: 1rem; 
+  justify-content: flex-end; 
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+.link-hover {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.5rem 0.75rem;
+  display: inline-block;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+  background-color: transparent; /* optional default */
+  border: none; /* optional for consistency with buttons */
+  text-decoration: none;
+}
+
+.link-hover:hover {
+  background-color: var(--highlight);
+  color: var(--primary-bg);
+  text-decoration: none;
+  outline: none;
+}
 .main-content {
   margin-left: 250px; /* same width as sidebar */
   padding: 2rem;

@@ -21,6 +21,7 @@ Rails.application.routes.draw do
   get "/dashboard", to: "dashboard#show", as: :dashboard
   get "/welcome", to: "application#welcome", as: :welcome
   delete "/session_destroy", to: "sessions#destroy", as: :destroy_session
+  get "/settings", to: "dashboard#setting", as: :settings
 
 
   resources :subscribers, only: [ :create ] do

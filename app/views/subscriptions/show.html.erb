@@ -11,18 +11,15 @@
          <p>Pretul abonamentului este de <%= @subscription.base_cost%> <%= current_user.preferred_currency%> pe an.</p>
       <%end%>
          <p>Data scadenta a abonamentului este <%= @subscription.expires_on%>.</p>
-
-         <%#= image_tag @subscription.featured_image if @subscription.featured_image.attached? %>
    </div>
    <div id = "Interact">
-      <%= button_to "Back", subscriptions_path, method: :get, class: "back-button"%>
-      <% if authenticated?%>
-         <div class = "top-buttons">
-         <%= button_to "Edit", edit_subscription_path(@subscription), method: :get%>
+      <div class = "button-group">
+         <%= link_to "‹ Back", subscriptions_path, class: "link-hover"%>
+         <%= link_to "Edit", subscription_path(@subscription), class: "link-hover"%>
+      </div>
+      <div class = "top-buttons">
          <%= button_to "Sterge abonament", subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
          <%=render "form_notice", subscription: @subscription %>
-         </div>
-      <% end %>   
-      
+      </div> 
    </div>
 </div>
