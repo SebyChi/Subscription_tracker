@@ -1,22 +1,13 @@
 class SessionsController < ApplicationController
-  allow_unauthenticated_access only: %i[ new create destroy ]
-  before_action :redirect_if_authenticated, only: [:new, :create]
+  skip_before_action :require_authentication, only: [ :new, :create ]
   rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_url, alert: "Try again later." }
-
-  def index
-    if authenticated?
-      redirect_to subscriptions_path
-    else
-      redirect_to menu_path
-    end
-  end
 
   def new
   end
 
-  def create
+   def create
     if user = User.authenticate_by(params.permit(:email_address, :password))
-      session[:user_id] = user.id
+     session[:user_id] = user.id
       start_new_session_for(user)
       redirect_to after_authentication_url
     else
@@ -26,7 +17,7 @@ class SessionsController < ApplicationController
 
   def destroy
     terminate_session
-    redirect_to menu_path
+    redirect_to main_path
   end
 
   def redirect_if_authenticated

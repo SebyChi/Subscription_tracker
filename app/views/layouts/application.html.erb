@@ -28,7 +28,7 @@
     <nav class="top-buttons">
       <%= button_to "Home", items_path, method: :get if request.path.starts_with?("/items") %>
       <%= button_to "Home", subscriptions_path, method: :get if request.path.starts_with?("/subscriptions") %>
-      <%= button_to "Log out", session_path, method: :delete if authenticated? %>
+      <%= button_to "Log out","/session_destroy", method: :delete if authenticated? %>
       <% if authenticated?%> 
         <%= form_with model: current_user, url: preferred_currency_path, method: :patch do |form|%>  
             <%=form.label :preferred_currency%>

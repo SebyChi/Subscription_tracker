@@ -16,9 +16,10 @@ Rails.application.routes.draw do
   end
 
   get "/session_index", to: "sessions#index", as: :session_index
-  get "/menu", to: "sessions#menu", as: :menu
   get "/signup", to: "users#new", as: :signup
   patch "/preferred_currency", to: "users#update_currency", as: :preferred_currency
+  get "/welcome", to: "application#welcome", as: :welcome
+  delete "/session_destroy", to: "sessions#destroy"
 
   resources :subscribers, only: [ :create ] do
       collection do
@@ -26,8 +27,8 @@ Rails.application.routes.draw do
     end
   end
 
-  get "/dashboard", to: "application#dashboard", as: :dashboard
-  root "application#dashboard"
+  get "/main", to: "application#main", as: :main
+  root "application#welcome"
 
   get "up" => "rails/health#show", as: :rails_health_check
 end
