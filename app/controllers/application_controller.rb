@@ -1,7 +1,6 @@
 class ApplicationController < ActionController::Base
   include Authentication
-
-  allow_unauthenticated_access only: [ :main ]
+  skip_before_action :require_authentication, only: [ :main, :welcome ]
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -16,6 +15,9 @@ class ApplicationController < ActionController::Base
     end
   end
 
+  def main
+  end
+
 
   private
 
@@ -23,7 +25,8 @@ class ApplicationController < ActionController::Base
     @current_user ||= User.find_by(id: session[:user_id])
   end
 
-  def user_for_paper_trail
-    current_user ? current_user.email_address : "Anonymous"
+  def current_user
+    return @current_user if defined?(@current_user)
+    @current_user = Current.session&.user
   end
 end

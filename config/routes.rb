@@ -22,6 +22,7 @@ Rails.application.routes.draw do
   get "/welcome", to: "application#welcome", as: :welcome
   delete "/session_destroy", to: "sessions#destroy", as: :destroy_session
   get "/settings", to: "dashboard#setting", as: :settings
+  get "/main", to: "application#main", as: :main
 
 
   resources :subscribers, only: [ :create ] do
@@ -31,7 +32,7 @@ Rails.application.routes.draw do
     end
   end
 
-  get "/main", to: "application#main", as: :main
+
   root "application#welcome"
 
   get "up" => "rails/health#show", as: :rails_health_check
