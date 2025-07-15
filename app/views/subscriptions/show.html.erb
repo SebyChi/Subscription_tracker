@@ -19,7 +19,11 @@
       </div>
       <div class = "top-buttons">
          <%= button_to "Sterge abonament", subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
-         <%=render "form_notice", subscription: @subscription %>
+         <% unless @subscription.subscribers.exists?(user_id: current_user.id) %>
+            <%=render "form_notice", subscription: @subscription %>
+         <% else %>
+            <%= button_to "Unsubscribe", subscription_subscriber_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?"} %>
+         <%end%>
       </div> 
    </div>
 </div>

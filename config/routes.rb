@@ -3,7 +3,7 @@ Rails.application.routes.draw do
 
   resources :passwords, param: :token
 
-  resources :users, only: [ :create, :new ]
+  resources :users, only: [ :create, :new, :edit, :update ]
 
   resources :products
 
@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   resources :items
 
   resources :subscriptions do
-    resources :subscribers, only: [ :create ]
+    resources :subscribers, only: [ :create, :destroy ]
   end
 
   get "/session_index", to: "sessions#index", as: :session_index
