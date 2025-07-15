@@ -9,6 +9,7 @@
   opacity: 1;
   transition: opacity 0.6s; 
 }
+
 body {
   background-color: var(--primary-bg);
   color: var(--text-light);
@@ -103,6 +104,8 @@ label {
 input[type="text"],
 input[type="number"],
 input[type="date"],
+input[type="email"],
+input[type="password"],
 select,
 textarea {
   background-color: var(--secondary-bg);
@@ -204,6 +207,14 @@ button:hover {
   display: block;
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
+.icon-small{
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  display: inline-block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  vertical-align: middle; 
+}
 .image-button {
   background: none;
   border: none;
@@ -294,8 +305,8 @@ button:hover {
   display: inline-block;
   border-radius: 4px;
   transition: background-color 0.3s ease;
-  background-color: transparent; /* optional default */
-  border: none; /* optional for consistency with buttons */
+  background-color: transparent; 
+  border: none; 
   text-decoration: none;
 }
 
@@ -306,7 +317,7 @@ button:hover {
   outline: none;
 }
 .main-content {
-  margin-left: 250px; /* same width as sidebar */
+  margin-left: 250px;
   padding: 2rem;
   box-sizing: border-box;
   min-height: 100vh;
@@ -316,16 +327,16 @@ button:hover {
 .dashboard-page {
   display: flex;
   flex-direction: column;
-  align-items: center;        /* center horizontally */
-  justify-content: center;    /* center vertically if needed */
-  padding-top: 4rem;          /* push down from the top */
+  align-items: center;       
+  justify-content: center;    
+  padding-top: 4rem;         
 }
 
 .stat-cards {
   display: flex;
   gap: 2rem;
   flex-wrap: wrap;
-  justify-content: center;    /* center card row */
+  justify-content: center;   
   margin-top: 2rem;
   width: 100%;
   max-width: 900px;
@@ -340,19 +351,19 @@ button:hover {
   flex: 1 1 250px;
   text-align: center;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  border: 2px solid transparent;       /* outline effect base */
+  border: 2px solid transparent;      
   transition: 
     transform 0.3s ease, 
     box-shadow 0.3s ease, 
     border-color 0.3s ease, 
     background-color 0.3s ease;
-  position: relative;                   /* for possible pseudo-elements */
+  position: relative;                  
 }
 
 .stat-cards .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 0 15px 4px var(--highlight); /* glowing shadow */
-  border-color: var(--highlight);            /* colored outline on hover */
-  background-color: #37415e;                   /* slightly lighter background on hover */
+  box-shadow: 0 0 15px 4px var(--highlight); 
+  border-color: var(--highlight);           
+  background-color: #37415e;                 
 }
 
