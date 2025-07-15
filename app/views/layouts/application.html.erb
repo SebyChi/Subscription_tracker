@@ -25,7 +25,7 @@
   <body>
    
 
-  <% unless ["dashboard", "sessions", "users"].include?(controller_name) %>
+  <% unless ([ "sessions", "users"].include?(controller_name) || (controller_name == "dashboard" && action_name == "show")) %>
     <%= render "shared/top_buttons" %>
   <% end %>
 

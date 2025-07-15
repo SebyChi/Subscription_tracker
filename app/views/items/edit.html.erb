@@ -1,2 +1,4 @@
-    <%= button_to "Cancel", item_path(@item), method: :get, class: "back-button"%>
+    <div class = "button-group">
+        <%= link_to 'Cancel', item_path(@item), class:"link-hover" %>
+    </div>
     <%= render "form_item", item: @item%>

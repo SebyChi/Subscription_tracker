@@ -2,11 +2,5 @@
       <%=button_to dashboard_path, method: :get, class: "image-button" do%>
         <%= image_tag "chatgpt_image.png", alt: "Menu Icon", class: "icon"%> 
       <%end%> 
-      <% if authenticated?%> 
-        <%= form_with model: current_user, url: preferred_currency_path, method: :patch do |form|%>  
-            <%=form.label :preferred_currency%>
-            <%=form.select :preferred_currency, options_for_select([["EUR", "eur"], ["USD", "usd"], ["GBP", "gbp"], ["RON", "ron"]], current_user.preferred_currency), {}, {onchange: "this.form.submit()"}%>
-        <%end%>
-      <%end%> 
       <%= yield :header_right %>
     </nav>

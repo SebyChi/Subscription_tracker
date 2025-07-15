@@ -41,6 +41,7 @@
           <th>Data scadenta</th>
           <th>Pret</th>
           <th>Pret standardizat</th>
+          <th>Subscribed</th>
         </tr>
       </thead>
 
@@ -50,14 +51,11 @@
           <td><%=subscription.name%></td>
           <td><%= subscription.category%>
           <td><%= subscription.expires_on%></td>
-          <% if subscription.plan_type == "weekly"%>
-            <td><%= subscription.cost%> <%= subscription.currency%> / saptamana</td>
-          <% elsif subscription.plan_type == "monthly" %>
-            <td><%= subscription.cost%> <%= subscription.currency%> / luna</td>
-          <% elsif subscription.plan_type == "yearly"%>
-            <td><%= subscription.cost%> <%= subscription.currency%> / an</td>
-          <%end%>
+          <td>
+              <%="#{subscription.cost} #{subscription.currency} / " +(subscription.plan_type == "weekly" ? "saptamana" :subscription.plan_type == "monthly" ? "luna" :subscription.plan_type == "yearly" ? "an" : "") %>
+          </td>
           <td><%= subscription.base_cost%> <%= current_user&.preferred_currency || "N/A"%></td>
+          <td><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
         </tr>
         <%end%>
       </tbody>

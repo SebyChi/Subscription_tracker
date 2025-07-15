@@ -27,6 +27,7 @@ Rails.application.routes.draw do
   resources :subscribers, only: [ :create ] do
       collection do
         post :subscriber_all
+        post :unsubscribe_all
     end
   end
 
