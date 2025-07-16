@@ -18,3 +18,26 @@
     </div>
     </div> 
 </div>
+
+<h2>Lista ultime 20 modificari</h2>
+
+<div id = "Table">
+  <table>
+    <thead>
+      <tr>
+        <th>User</th>
+        <th>Data</th>
+        <th>Modificare</th>
+      </tr>
+    </thead>
+    <tbody>
+      <%@item.versions.order("created_at DESC").limit(20).each do |version|%>
+        <tr>
+          <td><%= version.whodunnit%></td>
+          <td><%= version.created_at%></td>
+          <td><%= version.event%></td>
+        </tr>
+      <%end%>
+    </tbody>
+  </table>
+</div>

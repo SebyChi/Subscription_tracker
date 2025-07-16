@@ -21,6 +21,10 @@ class ApplicationController < ActionController::Base
 
   private
 
+  def user_for_paper_trail
+    current_user&.email_address || "Unknown user"
+  end
+
   def current_user
     return @current_user if defined?(@current_user)
     @current_user = Current.session&.user
