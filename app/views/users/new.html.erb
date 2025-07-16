@@ -4,8 +4,12 @@
         <%= form.email_field :email_address%>
         <%= form.label :password%>
         <%= form.password_field :password%>
+        <%= form.label :user_name%>
+        <%= form.text_field :user_name%>
     </div>
     <div>
         <%= form.submit "Sign Up"%>
     </div>
 <%end%>
+
+<%= button_to "Back", main_path, method: :get, class: "back-button"%>

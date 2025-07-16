@@ -21,16 +21,12 @@
 <h1 style = "text-align:center;">Bunuri</h1>
 
 <div class = "header-row">
-    <% if authenticated? %>
-        <%= button_to "Adaugati un nou bun", new_item_path, method: :get%>
-    <%else%>
-        <%= button_to "Login", new_session_path, method: :get%>
-    <%end%>
-        <%= button_to "Abonamente", subscriptions_path, method: :get%>
+        <%= link_to "Adaugati un nou bun", new_item_path, class: "link-hover"%>
 </div>
 
 <div id ="Table">
     <table>
+
         <thead>
             <tr>
                 <th>Name</th>
@@ -39,19 +35,17 @@
                 <th>Pret</th>
             </tr>
         </thead>
+
         <tbody>
             <%@items.each do |item|%>
-            <tr>
-                <td><%= link_to item.name, item_path(item.id)%></td>
+            <tr onclick="location.href='<%=item_path(item.id)%>'">
+                <td><%= item.name%></td>
                 <td><%= item.serial_number%></td>
                 <td><%= item.category%></td>
                 <td><%= item.base_cost%> <%= current_user.preferred_currency%></td>
             </tr>
             <%end%>
         </tbody>
+
     </table> 
-</div>
-<br>
-<div id = "Total">
-    <p>Costul total al bunurilor este de <%= @sum%> <%= current_user.preferred_currency%></p>
 </div>

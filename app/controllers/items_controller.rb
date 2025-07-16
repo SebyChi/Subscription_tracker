@@ -1,6 +1,4 @@
 class ItemsController < ApplicationController
-  allow_unauthenticated_access only: %i[index show]
-
   before_action :set_item, only: %i[ show edit update destroy ]
 
   def index
@@ -17,6 +15,7 @@ class ItemsController < ApplicationController
 
   def show
   end
+
   def new
     @item = Item.new
   end
@@ -30,8 +29,10 @@ class ItemsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
-    def edit
-    end
+
+  def edit
+  end
+
   def update
     Item.calculate_base_cost(current_user.preferred_currency, @item)
     if @item.update(item_params)

@@ -1,29 +1,39 @@
 Rails.application.routes.draw do
   resource :session
-  get "/session_index", to: "sessions#index", as: :session_index
-  get "/menu", to: "sessions#menu", as: :menu
+
   resources :passwords, param: :token
-  resources :users, only: [ :create, :new ]
-  get "/signup", to: "users#new", as: :signup
-  # get "/session_index", to: "sessions#index"
+
+  resources :users, only: [ :create, :new, :edit, :update ]
+
   resources :products
+
   resources :abonamentes
+
   resources :items
+
   resources :subscriptions do
-    resources :subscribers, only: [ :create ]
+    resources :subscribers, only: [ :create, :destroy ]
   end
+
+  get "/session_index", to: "sessions#index", as: :session_index
+  get "/signup", to: "users#new", as: :signup
+  patch "/preferred_currency", to: "users#update_currency", as: :preferred_currency
+  get "/dashboard", to: "dashboard#show", as: :dashboard
+  get "/welcome", to: "application#welcome", as: :welcome
+  delete "/session_destroy", to: "sessions#destroy", as: :destroy_session
+  get "/settings", to: "dashboard#setting", as: :settings
+  get "/main", to: "application#main", as: :main
+
 
   resources :subscribers, only: [ :create ] do
       collection do
         post :subscriber_all
-      end
+        post :unsubscribe_all
     end
+  end
 
-    patch "/preferred_currency", to: "users#update_currency", as: :preferred_currency
 
-
-    root "sessions#index"
-
+  root "application#welcome"
 
   get "up" => "rails/health#show", as: :rails_health_check
 end
