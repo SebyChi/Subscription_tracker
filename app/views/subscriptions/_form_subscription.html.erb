@@ -1,3 +1,7 @@
+<div class = "button-group">
+    <%= link_to "Cancel", subscriptions_path, class: "link-hover"%>
+</div>
+
 <%= form_with model: subscription do |form|%>
     <div class = "edit-create-form">
     <%= form.label :name, "Nume"%>

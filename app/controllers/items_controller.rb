@@ -2,7 +2,6 @@ class ItemsController < ApplicationController
   before_action :set_item, only: %i[ show edit update destroy audit ]
 
   def index
-    @items = Item.all
     @sum = Item.sum(:base_cost).round(2)
     @q = Item.ransack(params[:q])
     @items = @q.result(distinct: true).order(:name)

@@ -1,1 +1,8 @@
-<p><%= link_to @subscription.name, subscription_url(@subscription)%> va expira in curand</p>
+<!DOCTYPE  html>
+<head>
+</head>
+<body>
+    <h1>Buna <%= current_user.user_name %>,</h1>
+    <p>Abonamentul tău la <%= @subscription.name %> va expira pe data de <%= @subscription.expiration_date.strftime("%d %B %Y") %>.</p>
+</body>
+<html>

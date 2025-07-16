@@ -2,7 +2,6 @@ class SubscriptionsController < ApplicationController
   before_action :set_subscription, only: %i[ show edit update destroy audit ]
 
   def index
-    @subscriptions = Subscription.all
     @q = Subscription.ransack(params[:q])
     @categories = Subscription.distinct.pluck(:category).compact
     @subscriptions = @q.result(distinct: true).order(:name)

@@ -8,7 +8,7 @@
       </div>
       <div>
         <%= label_tag :category, "Filter by Category" %>
-        <%= select_tag :category, options_for_select(@categories.unshift("All Categories"), params[:category]), include_blank: false %>
+        <%= select_tag :category, options_for_select(@categories.unshift("All Categories").map { |c| [c.humanize, c] }, params[:category]), include_blank: false %>
       </div>
       <div>
         <%= form.submit "Search" %>
@@ -41,12 +41,14 @@
         <% @subscriptions.each do |subscription|%>
         <tr onclick="location.href='<%=subscription_path(subscription.id)%>'">
           <td><%=subscription.name%></td>
-          <td><%= subscription.category%>
+          <td><%= subscription.category.humanize%>
           <td><%= subscription.expires_on%></td>
           <td>
               <%="#{subscription.cost} #{subscription.currency} / " +(subscription.plan_type == "weekly" ? "saptamana" :subscription.plan_type == "monthly" ? "luna" :subscription.plan_type == "yearly" ? "an" : "") %>
           </td>
-          <td><%= subscription.base_cost%> <%= current_user&.preferred_currency || "N/A"%></td>
+          <td>
+              <%= "#{subscription.base_cost} #{current_user.preferred_currency} / " +(subscription.plan_type == "weekly" ? "saptamana" :subscription.plan_type == "monthly" ? "luna" :subscription.plan_type == "yearly" ? "an" : "") %>
+          </td>
           <td><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
         </tr>
         <%end%>
