@@ -19,25 +19,29 @@
     </div> 
 </div>
 
-<h2>Lista ultime 20 modificari</h2>
+<h2>Lista ultime 10 modificari</h2>
 
 <div id = "Table">
   <table>
     <thead>
       <tr>
-        <th>User</th>
+        <th>Nume utilizator</th>
+        <th>Email utilizator</th>
         <th>Data</th>
         <th>Modificare</th>
       </tr>
     </thead>
     <tbody>
-      <%@item.versions.order("created_at DESC").limit(20).each do |version|%>
+      <%@item.versions.order("created_at DESC").limit(10).each do |version|%>
         <tr>
+          <td><%= User.find_by(email_address: version.whodunnit)&.user_name%></td>
           <td><%= version.whodunnit%></td>
-          <td><%= version.created_at%></td>
+          <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
           <td><%= version.event%></td>
         </tr>
       <%end%>
     </tbody>
   </table>
 </div>
+<br>
+<%= link_to "Vezi toate", item_audit_path(@item), class: "link-hover"%>

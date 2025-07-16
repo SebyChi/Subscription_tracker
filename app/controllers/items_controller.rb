@@ -1,5 +1,5 @@
 class ItemsController < ApplicationController
-  before_action :set_item, only: %i[ show edit update destroy ]
+  before_action :set_item, only: %i[ show edit update destroy audit ]
 
   def index
     @items = Item.all
@@ -20,9 +20,12 @@ class ItemsController < ApplicationController
     @item = Item.new
   end
 
+  def audit
+  end
+
   def create
     @item = Item.new(item_params)
-    Item.calculate_base_cost(current_user.preferred_currency, @item)
+    @item.base_cost = Item.calculate_base_cost(current_user.preferred_currency, @item)
     if @item.save
       redirect_to @item
     else
@@ -34,11 +37,13 @@ class ItemsController < ApplicationController
   end
 
   def update
-    Item.calculate_base_cost(current_user.preferred_currency, @item)
-    if @item.update(item_params)
+    @item.assign_attributes(item_params)
+    @item.base_cost = Item.calculate_base_cost(current_user.preferred_currency, @item)
+
+    if @item.save
       redirect_to @item
     else
-      render :new, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 

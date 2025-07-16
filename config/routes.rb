@@ -23,6 +23,8 @@ Rails.application.routes.draw do
   delete "/session_destroy", to: "sessions#destroy", as: :destroy_session
   get "/settings", to: "dashboard#setting", as: :settings
   get "/main", to: "application#main", as: :main
+  get "/item/:id/version", to: "items#audit", as: :item_audit
+  get "/subscription/:id/version", to: "subscriptions#audit", as: :subscription_audit
 
 
   resources :subscribers, only: [ :create ] do

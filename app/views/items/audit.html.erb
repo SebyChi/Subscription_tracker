@@ -1,0 +1,29 @@
+<h1 style = "text-align:center;">Lista de modificari pentru <%= @item.name%></h1>
+
+<div class = "button-group">
+    <%= link_to '‹ Back', :back, class: "link-hover"%>
+</div>
+
+<div id = "Table">
+    <table>
+        <thead>
+            <tr>
+                <th>Nume utilizator</th>
+                <th>Email utilizator</th>
+                <th>Data</th>
+                <th>Modificare</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% @item.versions.order("created_at DESC").each do |version|%>
+                <tr>
+                    <td><%= User.find_by(email_address: version.whodunnit)&.user_name%></td>
+                    <td><%= version.whodunnit%></td>
+                    <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
+                    <td><%= version.event%></td>
+                </tr>
+            <%end%>
+        </tbody>
+    </table>
+</div>
