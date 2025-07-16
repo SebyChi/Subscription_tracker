@@ -34,8 +34,9 @@ class SubscriptionsController < ApplicationController
   end
 
   def update
-    if @subscription.update(subscription_params)
-      Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
+    @subscription.assign_attributes(subscription_params)
+    @subscription.base_cost = Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
+    if @subscription.save
       redirect_to @subscription
     else
       render :edit, status: :unprocessable_entity
