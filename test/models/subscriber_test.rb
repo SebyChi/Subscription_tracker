@@ -6,7 +6,7 @@ class SubscriberTest < ActiveSupport::TestCase
       email_address: "user@example.com",
       user_name: "UserTest",
       password: "securepassword",
-      password_Confirmation: "securepassword"
+      password_confirmation: "securepassword"
     )
     @subscription = Subscription.create!(
       name: "Netflix",
