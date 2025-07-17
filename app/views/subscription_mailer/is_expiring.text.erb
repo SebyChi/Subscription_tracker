@@ -1,2 +1,2 @@
-Buna  <%= current_user.user_name%> ,
-Abonamentul tău la <%= @subscription.name %> va expira pe data de <%= @subscription.expiration_date.strftime("%d %B %Y") %>.
+Buna  <%= @user.user_name%> ,
+Abonamentul tău la <%= @subscription.name %> va expira pe data de <%= @subscription.expires_on.strftime("%d %B %Y") %>.

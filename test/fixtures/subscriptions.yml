@@ -1,10 +1,7 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  name: MyString
-  cost: 1.5
-  expires_on: Date.today + 3.days
-
-two:
-  name: MyString
-  cost: 1.5
+  name: "Netflix"
+  cost: 9.99
+  expires_on: <%= Date.today + 3 %>
+  plan_type: "monthly"
+  category: "entertainment"
+  currency: "USD"

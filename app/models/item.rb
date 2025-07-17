@@ -8,13 +8,6 @@ class Item < ApplicationRecord
   has_paper_trail
 
 
-  def self.set_base_cost(preferred_currency, items)
-      items.each do |item|
-        item.base_cost = CurrencyConverter.convert(item.value, "RON", preferred_currency)
-        item.save!
-      end
-  end
-
   def self.calculate_base_cost(preferred_currency, item)
       item.base_cost = CurrencyConverter.convert(item.value, "RON", preferred_currency)
   end
@@ -23,7 +16,7 @@ class Item < ApplicationRecord
     [ "amount", "category", "created_at", "id", "name", "purchased_on", "serial_number", "updated_at", "value" ]
   end
 
-   def self.ransackable_associations(auth_object = nil)
+  def self.ransackable_associations(auth_object = nil)
     [ "versions" ]
   end
 end

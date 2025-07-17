@@ -14,13 +14,6 @@ class Subscription < ApplicationRecord
     has_paper_trail
 
 
-    def self.set_base_cost (preferred_currency, subscriptions)
-        subscriptions.each do |sub|
-            sub.base_cost = CurrencyConverter.convert(sub.cost, sub.currency, preferred_currency)
-            sub.save!
-        end
-    end
-
     def self.calculate_base_cost (preferred_currency, subscription)
         subscription.base_cost = CurrencyConverter.convert(subscription.cost, subscription.currency, preferred_currency)
     end
