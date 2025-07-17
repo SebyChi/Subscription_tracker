@@ -52,10 +52,9 @@ class SubscriptionTest < ActiveSupport::TestCase
     test "calculate_base_cost converts cost to preferred currency" do
         preferred_currency = "EUR"
         @subscription.cost = 190
-        CurrencyConverter.stub(:convert, 40) do
-            Subscription.calculate_base_cost(preferred_currency, @subscription)
-        end
-        assert_equal 40, @subscription.base_cost
+        test_rates = { "EUR" => 0.21 }
+        Subscription.calculate_base_cost(preferred_currency, @subscription, rates: test_rates)
+        assert_equal 39.9, @subscription.base_cost
     end
 
     test "ransackable attributes" do

@@ -14,8 +14,8 @@ class Subscription < ApplicationRecord
     has_paper_trail
 
 
-    def self.calculate_base_cost (preferred_currency, subscription)
-        subscription.base_cost = CurrencyConverter.convert(subscription.cost, subscription.currency, preferred_currency)
+    def self.calculate_base_cost (preferred_currency, subscription, rates: nil)
+        subscription.base_cost = CurrencyConverter.convert(subscription.cost, subscription.currency, preferred_currency, rates: rates)
     end
 
     def self.ransackable_attributes(auth_object = nil)
