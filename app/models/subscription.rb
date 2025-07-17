@@ -67,8 +67,8 @@ class Subscription < ApplicationRecord
   end
 
     def notify_users
-        users.find_each do |user|
+      users.find_each do |user|
         SubscriptionMailer.with(subscription: self, user: user).is_expiring.deliver_later
-        end
+      end
     end
 end

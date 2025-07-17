@@ -1,6 +1,6 @@
   <%content_for :header_right do%>
     <div class = "search-bar">
-        <%= search_form_for @q, url: items_path, method: :get do |form|%>
+        <%= search_form_for @query, url: items_path, method: :get do |form|%>
         <div>
             <%= form.label :name_or_serial_number_or_category_cont, "Search items"%>
             <%= form.search_field :name_or_serial_number_or_category_cont, placeholder: "Search by name, category or serial number"%>
@@ -14,10 +14,10 @@
         <div>
             <%= form.submit "Search"%>
         </div>
-        <%end%>  
+        <%end%>
     </div>
   <%end%>
-    
+
 <h1 style = "text-align:center;">Bunuri</h1>
 
 <div class = "header-row">
@@ -47,5 +47,5 @@
             <%end%>
         </tbody>
 
-    </table> 
+    </table>
 </div>

@@ -7,9 +7,8 @@ class Item < ApplicationRecord
 
   has_paper_trail
 
-
-  def self.calculate_base_cost(preferred_currency, item)
-      item.base_cost = CurrencyConverter.convert(item.value, "RON", preferred_currency)
+  def self.calculate_base_cost(preferred_currency, item, rates: nil)
+    item.base_cost = CurrencyConverter.convert(item.value, "RON", preferred_currency, rates: rates)
   end
 
   def self.ransackable_attributes(auth_object = nil)

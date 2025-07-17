@@ -3,8 +3,8 @@ class ItemsController < ApplicationController
 
   def index
     @sum = Item.sum(:base_cost).round(2)
-    @q = Item.ransack(params[:q])
-    @items = @q.result(distinct: true).order(:name)
+    @query = Item.ransack(params[:q])
+    @items = @query.result(distinct: true).order(:name)
     @categories = Item.distinct.pluck(:category).compact
 
     if params[:category].present? && params[:category] != "All Categories"

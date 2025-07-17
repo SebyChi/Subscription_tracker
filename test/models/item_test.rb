@@ -36,21 +36,21 @@ class ItemTest < ActiveSupport::TestCase
     test "is invalid without serial_number" do
         @item.serial_number = nil
         assert_not @item.valid?
+        assert_includes @item.errors[:serial_number], "can't be blank"
     end
 
     test "calculate_base_cost converts value to preferred currency" do
-        preferred_currency = "EUR"
-        @item.value = 190
-        CurrencyConverter.stub(:convert, 40) do
-            Item.calculate_base_cost(preferred_currency, @item)
-        end
-        assert_equal 40, @item.base_cost
+      preferred_currency = "EUR"
+      @item.value = 190
+      test_rates = { "EUR" => 0.21 }
+      Item.calculate_base_cost(preferred_currency, @item, rates: test_rates)
+      assert_equal 39.9, @item.base_cost
     end
 
     test "ransackable attributes" do
         expected_attributes = [
-            "amount", "category", "created_at", "id",
-        "name", "purchased_on", "serial_number", "updated_at", "value"
+            "amount", "category", "created_at", "id", "name",
+            "purchased_on", "serial_number", "updated_at", "value"
     ]
         assert_equal expected_attributes, Item.ransackable_attributes
     end
