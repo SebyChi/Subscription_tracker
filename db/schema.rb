@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_16_080044) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_17_110630) do
   create_table "abonamentes", force: :cascade do |t|
     t.string "name"
     t.float "cost"
@@ -74,7 +74,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_16_080044) do
     t.decimal "value", precision: 10, scale: 2
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "serial_number"
+    t.string "serial_number"
     t.string "category"
     t.date "purchased_on"
     t.decimal "base_cost", precision: 10, scale: 2
