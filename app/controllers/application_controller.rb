@@ -9,7 +9,7 @@ class ApplicationController < ActionController::Base
 
   def welcome
     if current_user
-      redirect_to subscriptions_path
+      redirect_to dashboard_path
     else
       redirect_to main_path
     end
