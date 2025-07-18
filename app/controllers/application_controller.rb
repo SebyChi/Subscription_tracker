@@ -18,7 +18,6 @@ class ApplicationController < ActionController::Base
   def main
   end
 
-
   private
 
   def user_for_paper_trail
