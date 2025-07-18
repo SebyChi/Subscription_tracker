@@ -18,7 +18,7 @@ class SubscribersController < ApplicationController
             end
             redirect_to settings_path, notice: "Te-ai abonat"
         else
-            redirect_to subscriptions_path, alert: "Failed"
+            redirect_to new_session_path, alert: "Failed"
         end
     end
 
@@ -27,7 +27,7 @@ class SubscribersController < ApplicationController
             current_user.subscribers.destroy_all
             redirect_to settings_path, notice: "Te-ai dezabonat"
         else
-            redirect_to root_path, alert: "Failed"
+            redirect_to new_session_path, alert: "Failed"
         end
     end
 
@@ -38,7 +38,7 @@ class SubscribersController < ApplicationController
             subscriber.destroy
             redirect_to subscription_path(subscription)
         else
-            rediret_to root_path, alert: "Failed"
+            redirect_to new_session_path, alert: "Failed"
         end
     end
 
