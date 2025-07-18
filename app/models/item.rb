@@ -1,6 +1,6 @@
 class Item < ApplicationRecord
   validates :name, presence: true
-  validates :value, presence: true
+  validates :value, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :purchased_on, presence: true
   validates :category, presence: true
   validates :serial_number, presence: true

@@ -19,9 +19,6 @@ class ItemsController < ApplicationController
     @item = Item.new
   end
 
-  def audit
-  end
-
   def create
     @item = Item.new(item_params)
     @item.base_cost = Item.calculate_base_cost(current_user.preferred_currency, @item)
