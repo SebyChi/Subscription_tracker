@@ -1,6 +1,6 @@
 class Subscription < ApplicationRecord
     validates :name, presence: true
-    validates :cost, presence: true
+    validates :cost, presence: true, numericality: { greater_than_or_equal_to: 0 }
     validates :expires_on, presence: true
     validates :plan_type, presence: true
     validates :category, presence: true

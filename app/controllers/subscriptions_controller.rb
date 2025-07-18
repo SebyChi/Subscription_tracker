@@ -9,7 +9,6 @@ class SubscriptionsController < ApplicationController
     if params[:category].present? && params[:category] != "All Categories"
       @subscriptions = @subscriptions.where(category: params[:category])
     end
-    @sum = Subscription.monthly_subscription(@subscriptions)
   end
 
   def show
@@ -54,6 +53,6 @@ class SubscriptionsController < ApplicationController
   end
 
   def subscription_params
-    params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :featured_image)
+    params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency)
   end
 end
