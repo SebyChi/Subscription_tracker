@@ -11,4 +11,8 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 6 }, if: -> { password.present? }
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+
+  def admin?
+    role == "admin"
+  end
 end

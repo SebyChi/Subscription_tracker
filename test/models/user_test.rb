@@ -7,8 +7,17 @@ class UserTest < ActiveSupport::TestCase
       user_name: "TestUser",
       password: "securepassword",
       password_confirmation: "securepassword",
-      preferred_currency: "RON"
+      preferred_currency: "RON",
+      role: "admin"
       )
+    @user2 = User.new(
+      email_address: "test_#{SecureRandom.hex(4)}@example.com",
+      user_name: "TestUser2",
+      password: "securepassword2",
+      password_confirmation: "securepassword2",
+      preferred_currency: "RON",
+      role: "staff"
+    )
   end
 
   test "is valid with attributes" do
@@ -72,5 +81,14 @@ class UserTest < ActiveSupport::TestCase
     )
 
     assert_includes @user.sessions, session
+  end
+
+  test "validates admin" do
+    assert @user.admin?
+  end
+
+  test "doesnt validate admin" do
+    @user.role = "staff"
+    assert_not @user.admin?
   end
 end

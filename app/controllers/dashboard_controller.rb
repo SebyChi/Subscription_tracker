@@ -9,4 +9,8 @@ class DashboardController < ApplicationController
 
     def setting
     end
+
+    def management
+      @users = User.all
+    end
 end

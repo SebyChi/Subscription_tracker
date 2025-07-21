@@ -59,4 +59,21 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
 
     assert_match "Settings", response.body
   end
+
+  test "should take user to management" do
+    get user_management_path
+    assert_response :success
+  end
+
+  test "management has all users" do
+    user1 = User.create!(user_name: "Test1", email_address: "test1@example.com",
+      role: "staff", password: "456789", password_confirmation: "456789")
+    user2 = User.create!(user_name: "Test2", email_address: "test2@example.com",
+      role: "admin", password: "123456", password_confirmation: "123456")
+
+    get user_management_path
+
+    assert_includes assigns(:users), user1
+    assert_includes assigns(:users), user2
+  end
 end

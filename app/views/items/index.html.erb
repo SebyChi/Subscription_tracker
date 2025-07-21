@@ -25,27 +25,27 @@
 </div>
 
 <div id ="Table">
-    <table>
+  <table>
 
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th>Serial number</th>
-                <th>Category</th>
-                <th>Pret</th>
-            </tr>
-        </thead>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Serial number</th>
+        <th>Category</th>
+        <th>Pret</th>
+      </tr>
+    </thead>
 
-        <tbody>
-            <%@items.each do |item|%>
-            <tr onclick="location.href='<%=item_path(item.id)%>'">
-                <td><%= item.name%></td>
-                <td><%= item.serial_number%></td>
-                <td><%= item.category.humanize%></td>
-                <td><%= item.base_cost%> <%= current_user.preferred_currency%></td>
-            </tr>
-            <%end%>
-        </tbody>
+    <tbody>
+      <%@items.each do |item|%>
+      <tr onclick="location.href='<%=item_path(item.id)%>'">
+        <td><%= item.name%></td>
+        <td><%= item.serial_number%></td>
+        <td><%= item.category.humanize%></td>
+        <td><%= item.base_cost%> <%= current_user.preferred_currency%></td>
+      </tr>
+      <%end%>
+    </tbody>
 
-    </table>
+  </table>
 </div>

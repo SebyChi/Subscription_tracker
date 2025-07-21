@@ -1,0 +1,24 @@
+<div id = "Table" class = "table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Role</th>
+        <th>Currency</th>
+      </tr>
+    </thead>
+    <tbody>
+    <%@users.each do |user|%>
+      <tr>
+        <td><%= user.user_name%></td>
+        <td><%= user.email_address%></td>
+        <td>Unknown</td>
+        <td><%= user.role%></td>
+        <td><%= user.preferred_currency&.humanize || "N/A"%></td>
+      </tr>
+    <%end%>
+    </tbody>
+  </table>
+</div>

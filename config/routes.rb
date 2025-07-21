@@ -25,6 +25,7 @@ Rails.application.routes.draw do
   get "/main", to: "application#main", as: :main
   get "/item/:id/version", to: "items#audit", as: :item_audit
   get "/subscription/:id/version", to: "subscriptions#audit", as: :subscription_audit
+  get "/user_management", to: "dashboard#management", as: :user_management
 
 
   resources :subscribers, only: [ :create ] do
