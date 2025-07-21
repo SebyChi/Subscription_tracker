@@ -4,7 +4,7 @@ require "rails/test_help"
 require "minitest/autorun"
 require "minitest/mock"
 require "mocha/minitest"
-require "webmock/minitest"
+require "webmock"
 
 WebMock.disable_net_connect!(allow_localhost: true)
 

@@ -72,6 +72,7 @@ group :test do
   gem "selenium-webdriver"
   gem "mocha"
   gem "rails-controller-testing"
+  gem "webmock"
 end
 
 gem "dotenv-rails", "~> 3.1"
