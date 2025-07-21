@@ -38,7 +38,6 @@ class UsersController < ApplicationController
         if current_user.update(user_params)
             redirect_to settings_path, notice: "Updated"
         else
-            redirect_to settings_path, alert: "No"
             render :edit, status: :unprocessable_entity
         end
     end
@@ -46,6 +45,6 @@ class UsersController < ApplicationController
     private
 
     def user_params
-        params.require(:user).permit(:email_address, :password, :user_name)
+        params.require(:user).permit(:email_address, :password, :user_name, :preferred_currency)
     end
 end
