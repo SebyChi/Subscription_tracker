@@ -9,7 +9,7 @@ class CurrencyApiClient
     cache_key = "exchange_rates_#{base_currency.upcase}"
 
     Rails.cache.fetch(cache_key, expires_in: 6.hours) do
-      api_key = Rails.application.credentials[:exchange_api_key]
+      api_key = Rails.application.credentials[:exchange_api_key] || ENV["EXCHANGE_API_KEY"]
       response = get("/#{api_key}/latest/#{base_currency}")
 
       Rails.logger.debug("Request URL: #{base_uri}/#{api_key}/latest/#{base_currency}")

@@ -88,3 +88,5 @@ jobs:
           name: screenshots
           path: ${{ github.workspace }}/tmp/screenshots
           if-no-files-found: ignore
+env:
+  EXCHANGE_API_KEY: ${{ secrets.EXCHANGE_API_KEY }}
