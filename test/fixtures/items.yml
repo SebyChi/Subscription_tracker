@@ -5,3 +5,10 @@ one:
   category: "furniture"
   purchased_on: <%= Date.today%>
 
+two:
+  name: "Scaun"
+  value: 40
+  serial_number: "546"
+  category: "furniture"
+  purchased_on: <%= Date.today%>
+

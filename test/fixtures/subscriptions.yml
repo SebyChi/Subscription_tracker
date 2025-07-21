@@ -5,3 +5,11 @@ one:
   plan_type: "monthly"
   category: "entertainment"
   currency: "USD"
+
+two:
+  name: "HBO"
+  cost: 20
+  expires_on: <%= Date.today + 5 %>
+  plan_type: "monthly"
+  category: "entertainment"
+  currency: "USD"
