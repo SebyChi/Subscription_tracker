@@ -1,7 +1,76 @@
 require "test_helper"
 
 class UserTest < ActiveSupport::TestCase
-  # test "the truth" do
-  #   assert true
-  # end
+  def setup
+    @user = User.new(
+      email_address: "test@example.com",
+      user_name: "TestUser",
+      password: "securepassword",
+      password_confirmation: "securepassword",
+      preferred_currency: "RON"
+      )
+  end
+
+  test "is valid with attributes" do
+      assert @user.valid?
+  end
+
+  test "is invalid without email_address" do
+    @user.email_address = nil
+    assert_not @user.valid?
+  end
+
+  test "is invalid without user_name" do
+    @user.user_name = nil
+    assert_not @user.valid?
+  end
+
+  test "email address is normalized" do
+    assert_equal "test@example.com", @user.email_address
+  end
+
+  test "password must be present" do
+    @user.password = @user.password_confirmation = ""
+    assert_not @user.valid?
+  end
+
+  test "password and confirmation must match" do
+    @user.password_confirmation = "wrong"
+    assert_not @user.valid?
+  end
+
+  test "password must have minimum length" do
+    @user.password = @user.password_confirmation = "123"
+    assert_not @user.valid?
+  end
+
+  test "has many subscriptions through subscribers" do
+    @user.email_address = "unique_#{SecureRandom.hex(4)}@example.com"
+    @user.save!
+
+    subscription = Subscription.create!(
+      name: "Netflix",
+      cost: 30,
+      expires_on: Date.today + 30,
+      plan_type: "monthly",
+      category: "entertainment",
+      currency: "EUR"
+    )
+
+    @user.subscriptions << subscription
+    assert_includes @user.subscriptions, subscription
+  end
+
+  test "has many sessions" do
+    @user.email_address = "unique_#{SecureRandom.hex(4)}@example.com"
+    @user.save!
+
+    session = Session.create!(
+      user: @user,
+      ip_address: "127.0.0.1",
+      user_agent: "RSpec/1.0"
+    )
+
+    assert_includes @user.sessions, session
+  end
 end

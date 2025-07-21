@@ -1,11 +1,14 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  name: MyString
-  amount: 1
-  value: 1
+one: 
+  name: Masa
+  value: 50
+  serial_number: "1234"
+  category: "furniture"
+  purchased_on: <%= Date.today%>
 
 two:
-  name: MyString
-  amount: 1
-  value: 1
+  name: "Scaun"
+  value: 40
+  serial_number: "546"
+  category: "furniture"
+  purchased_on: <%= Date.today%>
+

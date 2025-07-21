@@ -1,6 +1,25 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
+require "minitest/autorun"
+require "minitest/mock"
+require "mocha/minitest"
+require "webmock"
+
+WebMock.disable_net_connect!(allow_localhost: true)
+
+WebMock.stub_request(:get, %r{v6\.exchangerate-api\.com})
+       .to_return(
+         status: 200,
+         body: {
+           conversion_rates: {
+             "USD" => 1.0,
+             "EUR" => 0.85
+           }
+         }.to_json,
+         headers: { "Content-Type" => "application/json" }
+       )
+
 
 module ActiveSupport
   class TestCase

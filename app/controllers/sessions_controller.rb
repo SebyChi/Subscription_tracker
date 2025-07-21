@@ -1,5 +1,6 @@
 class SessionsController < ApplicationController
     skip_before_action :require_authentication, only: [ :new, :create ]
+    before_action :redirect_if_authenticated, only: [ :create, :new ]
     rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_url, alert: "Try again later." }
 
     def new
@@ -28,6 +29,6 @@ class SessionsController < ApplicationController
     end
 
     def user_params
-      params.permit(:email, :password)
+      params.permit(:email_address, :password)
     end
 end

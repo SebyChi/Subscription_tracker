@@ -2,14 +2,13 @@ class SubscriptionsController < ApplicationController
   before_action :set_subscription, only: %i[ show edit update destroy audit ]
 
   def index
-    @q = Subscription.ransack(params[:q])
+    @query = Subscription.ransack(params[:q])
     @categories = Subscription.distinct.pluck(:category).compact
-    @subscriptions = @q.result(distinct: true).order(:name)
+    @subscriptions = @query.result(distinct: true).order(:name)
 
     if params[:category].present? && params[:category] != "All Categories"
       @subscriptions = @subscriptions.where(category: params[:category])
     end
-    @sum = Subscription.monthly_subscription(@subscriptions)
   end
 
   def show
@@ -54,6 +53,6 @@ class SubscriptionsController < ApplicationController
   end
 
   def subscription_params
-    params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :featured_image)
+    params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency)
   end
 end
