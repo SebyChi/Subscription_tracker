@@ -18,7 +18,22 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
       password_confirmation: "securepassword",
       preferred_currency: "USD"
     )
-
+    @valid_params = {
+      subscription: {
+        name: "Netflix update",
+        cost: 20,
+        category: "entertainment",
+        expires_on: Date.today + 30,
+        plan_type: "monthly",
+        currency: "USD"
+      }
+    }
+    @invalid_params = {
+      subscription: {
+        name: "",
+        cost: 20
+      }
+    }
     post session_path, params: {
       email_address: @user.email_address,
       password: "securepassword"
@@ -57,19 +72,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create a new subscription with valid params" do
-    valid_params = {
-      subscription: {
-        name: "Netflix",
-        cost: 20,
-        category: "entertainment",
-        expires_on: Date.today + 30,
-        plan_type: "monthly",
-        currency: "USD"
-      }
-    }
-
     assert_difference("Subscription.count", 1) do
-      post subscriptions_path, params: valid_params
+      post subscriptions_path, params: @valid_params
     end
 
     assert_redirected_to subscription_path(Subscription.last)
@@ -82,15 +86,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "should not create subscription with invalid params" do
     Subscription.stubs(:calculate_base_cost).returns(true)
 
-    invalid_params = {
-      subscription: {
-        name: "",
-        cost: 20
-      }
-    }
-
     assert_no_difference("Subscription.count") do
-      post subscriptions_path, params: invalid_params
+      post subscriptions_path, params: @invalid_params
     end
 
     assert_response :unprocessable_entity
@@ -108,18 +105,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "should update with valid params" do
     Subscription.stubs(:calculate_base_cost).returns(true)
 
-    valid_params = {
-      subscription: {
-        name: "Netflix update",
-        cost: 20,
-        category: "entertainment",
-        expires_on: Date.today + 30,
-        plan_type: "monthly",
-        currency: "USD"
-      }
-    }
-
-    patch subscription_path(@subscription), params: valid_params
+    patch subscription_path(@subscription), params: @valid_params
 
     assert_redirected_to subscription_path(@subscription)
 
@@ -131,14 +117,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "should not update with invalid params" do
     Subscription.stubs(:calculate_base_cost).returns(true)
 
-    invalid_params = {
-      subscription: {
-        name: "N#",
-        cost: "ab"
-      }
-    }
-
-    patch subscription_path(@subscription), params: invalid_params
+    patch subscription_path(@subscription), params: @invalid_params
 
     assert_response :unprocessable_entity
     assert_select "form"

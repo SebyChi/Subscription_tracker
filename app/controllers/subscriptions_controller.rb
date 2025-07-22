@@ -4,23 +4,17 @@ class SubscriptionsController < ApplicationController
   def index
     @query = Subscription.ransack(params[:q])
     @categories = Subscription.distinct.pluck(:category).compact
-    @subscriptions = @query.result(distinct: true).order(:name)
-
-    if params[:category].present? && params[:category] != "All Categories"
-      @subscriptions = @subscriptions.where(category: params[:category])
-    end
+    @subscriptions = filtered_subscriptions(@query.result(distinct: true))
   end
 
-  def show
-  end
-
-  def new
-    @subscription = Subscription.new
-  end
+  def show; end
+  def edit; end
+  def new; @subscription = Subscription.new; end
 
   def create
     @subscription = Subscription.new(subscription_params)
-    Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
+    assign_base_cost
+
     if @subscription.save
       redirect_to @subscription
     else
@@ -28,12 +22,9 @@ class SubscriptionsController < ApplicationController
     end
   end
 
-  def edit
-  end
-
   def update
     @subscription.assign_attributes(subscription_params)
-    @subscription.base_cost = Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
+    assign_base_cost
     if @subscription.save
       redirect_to @subscription
     else
@@ -54,5 +45,15 @@ class SubscriptionsController < ApplicationController
 
   def subscription_params
     params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency)
+  end
+
+  def assign_base_cost
+    @subscription.base_cost = Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
+  end
+
+  def filtered_subscriptions(subscriptions)
+    return subscriptions unless params[:category].present? && params[:category] != "All Categories"
+
+    subscriptions.where(category: params[:category])
   end
 end
