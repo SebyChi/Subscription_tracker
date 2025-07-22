@@ -16,8 +16,8 @@
         <td><%= user.user_name%></td>
         <td><%= user.email_address%></td>
         <td>Unknown</td>
-        <td><%= user.role%></td>
-        <td><%= user.preferred_currency&.humanize || "N/A"%></td>
+        <td><%= user.role&.humanize%></td>
+        <td><%= user.preferred_currency&.upcase || "N/A"%></td>
         <td>
           <%= link_to "Edit", edit_user_path(user)%> / 
           <%= link_to "Delete", user_path(user), method: :delete, data: { confirm: " Are you sure ? "} %>

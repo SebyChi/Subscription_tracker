@@ -3,7 +3,11 @@ Rails.application.routes.draw do
   get "/session_index", to: "sessions#index", as: :session_index
   delete "/session_destroy", to: "sessions#destroy", as: :destroy_session
 
-  resources :users, only: [ :create, :new, :edit, :update, :destroy ]
+  resources :users, only: [ :create, :new, :edit, :update, :destroy ] do
+    member do
+      get :change, to: "users#change_user", as: :change
+    end
+  end
   get "/signup", to: "users#new", as: :signup
   patch "/preferred_currency", to: "users#update_currency", as: :preferred_currency
 
@@ -23,12 +27,12 @@ resources :subscriptions do
   resources :subscribers, only: [ :create, :destroy ]
 end
 
-  resources :subscribers, only: [ :create ] do
-    collection do
-      post :subscriber_all
-      post :unsubscribe_all
-    end
+resources :subscribers, only: [ :create ] do
+  collection do
+    post :subscriber_all
+    post :unsubscribe_all
   end
+end
 
   get "/dashboard", to: "dashboard#show", as: :dashboard
   get "/settings", to: "dashboard#setting", as: :settings
