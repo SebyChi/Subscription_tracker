@@ -15,4 +15,8 @@ class User < ApplicationRecord
   def admin?
     role == "admin"
   end
+
+  after_initialize do
+    self.preferred_currency ||= "RON"
+  end
 end

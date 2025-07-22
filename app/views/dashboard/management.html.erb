@@ -7,6 +7,7 @@
         <th>Status</th>
         <th>Role</th>
         <th>Currency</th>
+        <th>Action</th>
       </tr>
     </thead>
     <tbody>
@@ -17,6 +18,10 @@
         <td>Unknown</td>
         <td><%= user.role%></td>
         <td><%= user.preferred_currency&.humanize || "N/A"%></td>
+        <td>
+          <%= link_to "Edit", edit_user_path(user)%> / 
+          <%= link_to "Delete", user_path(user), method: :delete, data: { confirm: " Are you sure ? "} %>
+        </td>
       </tr>
     <%end%>
     </tbody>

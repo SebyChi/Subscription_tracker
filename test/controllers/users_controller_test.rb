@@ -127,4 +127,27 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "form"
   end
+
+  test "should delete current user and redirect" do
+    assert_difference("User.count", -1) do
+      delete user_path(@user)
+    end
+
+    assert_redirected_to main_path
+  end
+
+  test "should delete selected user and stay on the page" do
+    @user2 = User.create!(
+      user_name: "TestUser2",
+      email_address: "test_#{SecureRandom.hex(4)}@example.com",
+      password: "securepassword123",
+      password_confirmation: "securepassword123",
+      preferred_currency: "USD"
+    )
+    assert_difference("User.count", -1) do
+      delete user_path(@user2)
+    end
+
+    assert_response :no_content
+  end
 end

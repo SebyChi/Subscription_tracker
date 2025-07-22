@@ -15,7 +15,7 @@ class UserTest < ActiveSupport::TestCase
       user_name: "TestUser2",
       password: "securepassword2",
       password_confirmation: "securepassword2",
-      preferred_currency: "RON",
+      preferred_currency: "USD",
       role: "staff"
     )
   end
@@ -90,5 +90,26 @@ class UserTest < ActiveSupport::TestCase
   test "doesnt validate admin" do
     @user.role = "staff"
     assert_not @user.admin?
+  end
+
+  test "currency is set to RON after creation" do
+    @user3 = User.new(
+      user_name: "TestUser3",
+      email_address: "test_#{SecureRandom.hex(4)}@example.com",
+      password: "p@ssw0rd",
+      password_confirmation: "p@ssw0rd"
+    )
+    assert_equal @user3.preferred_currency, "RON"
+  end
+
+  test "currency doesnt get overwritten by creation" do
+    @user3 = User.new(
+      user_name: "TestUser3",
+      email_address: "test_#{SecureRandom.hex(4)}@example.com",
+      password: "p@ssw0rd",
+      password_confirmation: "p@ssw0rd",
+      preferred_currency: "USD"
+    )
+    assert_equal @user3.preferred_currency, "USD"
   end
 end

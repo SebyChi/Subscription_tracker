@@ -42,6 +42,17 @@ class UsersController < ApplicationController
         end
     end
 
+    def destroy
+      @user = User.find(params[:id])
+      if @user == current_user
+        @user.destroy
+        redirect_to main_path
+      else
+        @user.destroy
+        head :no_content
+      end
+    end
+
     private
 
     def user_params
