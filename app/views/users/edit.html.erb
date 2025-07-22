@@ -1,6 +1,6 @@
-<%= form_with model: current_user do |form|%>
-  <%= form.label :user%>
-  <%= form.text_field :user%>
+<%= form_with model: @user do |form|%>
+  <%= form.label :user_name%>
+  <%= form.text_field :user_name%>
 
   <%= form.submit "Save"%>
 <%end%>

@@ -1,6 +1,6 @@
 class UsersController < ApplicationController
   skip_before_action :require_authentication, only: [ :new, :create ]
-  before_action :set_user, only: [ :destroy, :update ]
+  before_action :set_user, only: [ :destroy, :update, :edit ]
 
   def update_currency
     if current_user.update(preferred_currency: params[:user][:preferred_currency])
@@ -35,6 +35,9 @@ class UsersController < ApplicationController
   def change_user
   end
 
+  def edit
+  end
+
   def update
     if @user.update(user_params)
       redirect_to after_update_path, notice: "Update succesfull"
@@ -56,15 +59,15 @@ class UsersController < ApplicationController
   private
 
   def user_params
-      accepted_params = [ :email_address, :password, :user_name, :preferred_currency ]
-      accepted_params << :role if current_user&.admin?
+    accepted_params = [ :email_address, :password, :user_name, :preferred_currency ]
+    accepted_params << :role if current_user&.admin?
     params.require(:user).permit(accepted_params)
   end
 
   def after_update_path
-    return user_path(@user) if current_user.admin?
+    return settings_path if @user.admin?
 
-    settings_path
+    user_management_path
   end
 
   def set_user

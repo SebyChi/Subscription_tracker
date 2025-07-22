@@ -115,7 +115,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     patch user_path(@user), params: @valid_params
 
-    assert_redirected_to user_path(@user)
+    assert_redirected_to settings_path
 
     @user.reload
 
@@ -141,7 +141,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   test "should update with valid params" do
     patch user_path(@user), params: @valid_params
 
-    assert_redirected_to settings_path
+    assert_redirected_to user_management_path
 
     @user.reload
 
