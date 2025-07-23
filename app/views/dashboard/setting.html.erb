@@ -8,5 +8,5 @@
     <%end%> 
     <%= button_to "Subscribe to all", subscriber_all_subscribers_path, method: :post, data: { turbo_confirm: "Are you sure you want to subscribe to ALL inventory items?" }%>
     <%= button_to "Unsubscribe all", unsubscribe_all_subscribers_path, method: :post, data: {turbo_confirm: "Are you sure you want to unsubscribe from all?"}%>
-    <%= button_to "Change user", change_user_path(current_user), method: :get%>
+    <%= button_to "Change user", edit_user_path(current_user), method: :get%>
 </div>

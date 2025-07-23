@@ -42,7 +42,7 @@ class UsersController < ApplicationController
     if @user.update(user_params)
       redirect_to after_update_path, notice: "Update succesfull"
     else
-      render current_user.admin? ? :edit : :change_user, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -65,9 +65,9 @@ class UsersController < ApplicationController
   end
 
   def after_update_path
-    return settings_path if @user.admin?
+    return user_management_path if @user.admin?
 
-    user_management_path
+    settings_path
   end
 
   def set_user
