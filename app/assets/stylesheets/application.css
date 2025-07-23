@@ -387,6 +387,58 @@ button:hover {
   background-color: #37415e;
 }
 
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.user-card {
+  background-color: #1e293b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  transition: 
+    transform 0.3s ease, 
+    box-shadow 0.3s ease, 
+    background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 209, 178, 0.3);
+  background-color: #2c3a55;
+}
+
+
+.user-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.user-card .badge {
+  background-color: #0f766e;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: white;
+  display: inline-block;
+  margin: 0.25rem 0;
+}
+
+.user-card .actions a,
+.user-card .actions form {
+  margin-right: 1rem;
+  font-size: 0.9rem;
+  color: #14b8a6;
+  text-decoration: none;
+}
+
+.user-card .actions a:hover {
+  text-decoration: underline;
+}
 
 
 

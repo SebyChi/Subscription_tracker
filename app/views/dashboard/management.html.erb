@@ -1,30 +1,17 @@
-<div id = "Table" class = "table-wrap">
-  <table>
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Email</th>
-        <th>Status</th>
-        <th>Role</th>
-        <th>Currency</th>
-        <th>Action</th>
-      </tr>
-    </thead>
-    <tbody>
-    <%@users.each do |user|%>
-      <tr>
-        <td><%= user.user_name%></td>
-        <td><%= user.email_address%></td>
-        <td>Unknown</td>
-        <td><%= user.role&.humanize%></td>
-        <td><%= user.preferred_currency&.upcase || "N/A"%></td>
-        <td>
-          <%= link_to "Edit", edit_user_path(user) %> / 
-          <%= link_to "Delete", user_path(user), method: :delete, data: { confirm: " Are you sure ? "} %>
-        </td>
-        <td><%= user.inspect %></td>
-      </tr>
-    <%end%>
-    </tbody>
-  </table>
+<div class = "user-grid">
+  <% @users.each do |user|%>
+    <div class = "user-card">
+      <h2><%= user.user_name%></h2>
+      <p><%= user.email_address%></p>
+      <div class = "badge"><%= user.role.humanize%></div>
+      <p>Status: Unknown</p>
+      <p>Currency: <%= user.preferred_currency.humanize%></p>
+
+      <div class="actions mt-3">
+        <%= link_to "See", user_path(user) %>
+        <%= link_to "Edit", edit_user_path(user) %>
+        <%= button_to "Delete", user_path(user), method: :delete, data: { confirm: "Are you sure?" }, class: "bg-transparent" %>
+      </div>
+    </div>
+  <%end%>
 </div>
