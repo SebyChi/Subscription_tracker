@@ -1,0 +1,20 @@
+<div id = "Table" class = "table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Modified object</th>
+        <th>Modification</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @versions.each do |version|%>
+        <tr>
+          <td><%= is_subscription?(version)%></td>
+          <td><%= version.event.humanize%></td>
+          <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
+        </tr>
+        <%end%>
+    </tbody>
+  </table>
+</div>

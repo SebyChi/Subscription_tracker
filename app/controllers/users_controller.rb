@@ -18,10 +18,6 @@ class UsersController < ApplicationController
     end
   end
 
-  def new
-      @user = User.new
-  end
-
   def create
     @user = User.new(user_params)
     if @user.save
@@ -32,10 +28,15 @@ class UsersController < ApplicationController
     end
   end
 
-  def change_user
+  def show
+    @versions = PaperTrail::Version.where(whodunnit: current_user.email_address).order("created_at DESC")
   end
 
   def edit
+  end
+
+  def new
+    @user = User.new
   end
 
   def update

@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   get "/session_index", to: "sessions#index", as: :session_index
   delete "/session_destroy", to: "sessions#destroy", as: :destroy_session
 
-  resources :users, only: [ :create, :new, :edit, :update, :destroy ] do
+  resources :users, only: [ :create, :new, :edit, :update, :destroy, :show ] do
     member do
       get :change, to: "users#change_user", as: :change
     end
