@@ -5,38 +5,38 @@
 </div>
 
 <div id = "Table">
-    <table>
-        <thead>
-            <tr>
-                <th>Nume utilizator</th>
-                <th>Email utilizator</th>
-                <th>Data</th>
-                <th>Modificare</th>
-            </tr>
-        </thead>
-        <tbody>
-            <% @item.versions.order("created_at DESC").each do |version|%>
-                <tr>
-                    <td><%= User.find_by(email_address: version.whodunnit)&.user_name%></td>
-                    <td><%= version.whodunnit%></td>
-                    <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
-                    <td>
-                    <% if version.object_changes.present? %>
-                    <% changes = YAML.safe_load(version.object_changes, permitted_classes: [Time, Date, Symbol, BigDecimal]) %>
-                        <ul>
-                            <% changes.each do |attr, values| %>
-                            <% next if attr == "updated_at" || attr == "base_cost" %>
-                            <li>
-                                <%= attr.humanize %> changed from "<%= values[0] %>" to "<%= values[1] %>"
-                            </li>
-                            <% end %>
-                        </ul>
-                    <% else %>
-                    <%= version.event %>
-                    <% end %>
-                    </td>
-                </tr>
-            <%end%>
-        </tbody>
-    </table>
+  <table>
+    <thead>
+    <tr>
+      <th>Nume utilizator</th>
+      <th>Email utilizator</th>
+      <th>Data</th>
+      <th>Modificare</th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @item.versions.order("created_at DESC").each do |version|%>
+      <tr>
+        <td><%= User.find_by(email_address: version.whodunnit)&.user_name%></td>
+        <td><%= version.whodunnit%></td>
+        <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
+        <td>
+        <% if version.object_changes.present? %>
+        <% changes = YAML.safe_load(version.object_changes, permitted_classes: [Time, Date, Symbol, BigDecimal]) %>
+          <ul>
+            <% changes.each do |attr, values| %>
+            <% next if attr == "updated_at" || attr == "base_cost" %>
+            <li>
+              <%= attr.humanize %> changed from "<%= values[0] %>" to "<%= values[1] %>"
+            </li>
+              <% end %>
+            </ul>
+          <% else %>
+          <%= version.event %>
+          <% end %>
+          </td>
+        </tr>
+      <%end%>
+    </tbody>
+  </table>
 </div>

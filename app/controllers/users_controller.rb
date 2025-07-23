@@ -1,6 +1,6 @@
 class UsersController < ApplicationController
   skip_before_action :require_authentication, only: [ :new, :create ]
-  before_action :set_user, only: [ :destroy, :update, :edit ]
+  before_action :set_user, only: [ :destroy, :update, :edit, :show ]
 
   def update_currency
     if current_user.update(preferred_currency: params[:user][:preferred_currency])
@@ -29,7 +29,7 @@ class UsersController < ApplicationController
   end
 
   def show
-    @versions = PaperTrail::Version.where(whodunnit: current_user.email_address).order("created_at DESC")
+    @versions = PaperTrail::Version.where(whodunnit: @user.email_address).order("created_at DESC")
   end
 
   def edit

@@ -189,4 +189,44 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :no_content
   end
+
+  test "show get user to show page" do
+    get user_path(@user)
+
+    assert_response :success
+  end
+
+  test "show gets the versions for the user" do
+    version1 = PaperTrail::Version.create!(
+      whodunnit: @user.email_address,
+      created_at: 2.days.ago,
+      event: "create",
+      item_id: 1,
+      item_type: "Item"
+      )
+    version2 = PaperTrail::Version.create!(
+      whodunnit: @user.email_address,
+      created_at: 1.day.ago,
+      event: "create",
+      item_id: 2,
+      item_type: "Item"
+      )
+    version3 = PaperTrail::Version.create!(
+      whodunnit: @user2.email_address,
+      created_at: 3.days.ago,
+      event: "create",
+      item_id: 3,
+      item_type: "Item"
+      )
+
+    get user_path(@user)
+
+    assert_response :success
+
+    versions = assigns(:versions)
+
+    assert_includes versions, version1
+    assert_includes versions, version2
+    refute_includes versions, version3
+  end
 end

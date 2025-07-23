@@ -1,3 +1,27 @@
+<div class = "button-group">
+<%= link_to 'Back', user_management_path, class: "link-hover" %>
+</div>
+<div class="main-content">
+  <div class="user-details">
+  <h2><%= @user.user_name %> — Profile</h2>
+
+  <div class="user-attribute">
+    <strong>Email:</strong>
+    <span><%= @user.email_address %></span>
+  </div>
+  <div class="user-attribute">
+    <strong>Status:</strong>
+    <span>Unknown</span>
+  </div>
+  <div class="user-attribute">
+    <strong>Role:</strong>
+    <span><%= @user.role.humanize %></span>
+  </div>
+  <div class="user-attribute">
+    <strong>Currency:</strong>
+  <span><%= @user.preferred_currency.humanize %></span>
+</div>
+
 <div id = "Table" class = "table-wrap">
   <table>
     <thead>
