@@ -1,6 +1,7 @@
-<%= form_with model: current_user do |form|%>
-    <%= form.label :user_name, "User name"%>
-    <%= form.text_field :user_name%>
-    
-    <%= form.submit "Save"%>
+<%= form_with model: @user do |form|%>
+  <%= form.label :user_name%>
+  <%= form.text_field :user_name%>
+
+  <%= form.submit "Save"%>
 <%end%>
+<%= link_to '‹ Back', :back, class: "link-hover"%>

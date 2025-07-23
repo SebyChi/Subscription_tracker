@@ -1,6 +1,5 @@
 require "test_helper"
 
-
 class SubscriptionTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
   include ActionMailer::TestHelper

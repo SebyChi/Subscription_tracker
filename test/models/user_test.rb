@@ -7,8 +7,23 @@ class UserTest < ActiveSupport::TestCase
       user_name: "TestUser",
       password: "securepassword",
       password_confirmation: "securepassword",
-      preferred_currency: "RON"
+      preferred_currency: "RON",
+      role: "admin"
       )
+    @user2 = User.new(
+      email_address: "test_#{SecureRandom.hex(4)}@example.com",
+      user_name: "TestUser2",
+      password: "securepassword2",
+      password_confirmation: "securepassword2",
+      preferred_currency: "USD",
+      role: "staff"
+    )
+    @user3 = User.new(
+      user_name: "TestUser3",
+      email_address: "test_#{SecureRandom.hex(4)}@example.com",
+      password: "p@ssw0rd",
+      password_confirmation: "p@ssw0rd"
+    )
   end
 
   test "is valid with attributes" do
@@ -72,5 +87,32 @@ class UserTest < ActiveSupport::TestCase
     )
 
     assert_includes @user.sessions, session
+  end
+
+  test "validates admin" do
+    assert @user.admin?
+  end
+
+  test "doesnt validate admin" do
+    @user.role = "staff"
+    assert_not @user.admin?
+  end
+
+  test "currency is set to RON after creation" do
+    assert_equal @user3.preferred_currency, "RON"
+  end
+
+  test "currency doesnt get overwritten by creation" do
+    @user3.preferred_currency = "USD"
+    assert_equal @user3.preferred_currency, "USD"
+  end
+
+  test "role is set to staff after creation" do
+    assert_equal @user3.role, "staff"
+  end
+
+  test "role doesnt get overwritten when creating" do
+    @user3.role = "admin"
+    assert_equal @user3.role, "admin"
   end
 end

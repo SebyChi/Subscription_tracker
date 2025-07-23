@@ -9,6 +9,39 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
       password_confirmation: "securepassword",
       preferred_currency: "USD"
     )
+    @user2 = User.create!(
+      user_name: "TestUser2",
+      email_address: "test_#{SecureRandom.hex(4)}@example.com",
+      password: "securepassword123",
+      password_confirmation: "securepassword123",
+      preferred_currency: "USD"
+    )
+
+    @admin = User.create!(
+      user_name: "Admin",
+      email_address: "admin@gmail.com",
+      password: "admin123",
+      password_confirmation: "admin123",
+      preferred_currency: "EUR",
+      role: "admin"
+    )
+    @valid_params = {
+      user: {
+        user_name: "Seby",
+        email_address: "seby@gmail.com",
+        password: "securepassword",
+        password_confirmation: "securepassword",
+        preferred_currency: "USD",
+        role: "admin"
+      }
+    }
+    @invalid_params = {
+      user: {
+        email_address: "123",
+        password: "securepassword",
+        user_name: "Seby"
+      }
+    }
 
     @subscription = subscriptions(:one)
     @item = items(:one)
@@ -45,18 +78,8 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create with valid params" do
-    valid_params = {
-      user: {
-        user_name: "Seby",
-        email_address: "test_#{SecureRandom.hex(4)}@example.com",
-        password: "securepassword",
-        password_confirmation: "securepassword",
-        preferred_currency: "USD"
-     }
-    }
-
     assert_difference("User.count", 1) do
-      post users_path, params: valid_params
+      post users_path, params: @valid_params
     end
 
     assert_redirected_to dashboard_path
@@ -67,15 +90,8 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not create new user with invalid params" do
-    invalid_params = {
-      user: {
-        email_address: "123",
-        password: "securepassword",
-        user_name: "Seby"
-      }
-    }
     assert_no_difference("User.count") do
-      post users_path, params: invalid_params
+      post users_path, params: @invalid_params
     end
 
     assert_response :unprocessable_entity
@@ -83,26 +99,49 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_select "form"
   end
 
-  test "should take to edit page" do
-    get edit_user_path(@user)
+  test "should take to change_user page" do
+    get change_user_path(@user)
     assert_response :success
-    assert_template :edit
+    assert_template :change_user
+  end
+
+  test "admin should update other users with valid data including role" do
+    delete destroy_session_path
+
+    post session_path, params: {
+      email_address: @admin.email_address,
+      password: "admin123"
+    }
+
+    patch user_path(@user), params: @valid_params
+
+    assert_redirected_to settings_path
+
+    @user.reload
+
+    assert_equal @user.user_name, "Seby"
+    assert_equal @user.role, "admin"
+  end
+
+  test "admin should not update other users with invalid data" do
+    delete destroy_session_path
+
+    post session_path, params: {
+      email_address: @admin.email_address,
+      password: "admin123"
+    }
+
+    patch user_path(@user), params: @invalid_params
+
+    assert_response :unprocessable_entity
+
+    assert_select "form"
   end
 
   test "should update with valid params" do
-    valid_params = {
-      user: {
-        user_name: "Seby",
-        email_address: "seby@gmail.com",
-        password: "securepassword",
-        password_confirmation: "securepassword",
-        preferred_currency: "USD"
-      }
-    }
+    patch user_path(@user), params: @valid_params
 
-    patch user_path(@user), params: valid_params
-
-    assert_redirected_to settings_path
+    assert_redirected_to user_management_path
 
     @user.reload
 
@@ -111,20 +150,43 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not update with invalid params" do
-    invalid_params = {
-      user: {
-        user_name: "Seby",
-        email_address: "123",
-        password: "securepassword",
-        password_confirmation: "securepassword",
-        preferred_currency: "USD"
-      }
-    }
-
-    patch user_path(@user), params: invalid_params
+    patch user_path(@user), params: @invalid_params
 
     assert_response :unprocessable_entity
 
     assert_select "form"
+  end
+
+  test "should not update role " do
+    role_params = {
+      user: {
+        user_name: "Seby",
+        email_address: "seby@gmail.com",
+        password: "securepassword",
+        password_confirmation: "securepassword",
+        preferred_currency: "USD",
+        role: "admin"
+      }
+    }
+
+    patch user_path(@user), params: role_params
+
+    assert_equal @user.role, "staff"
+  end
+
+  test "should delete current user and redirect" do
+    assert_difference("User.count", -1) do
+      delete user_path(@user)
+    end
+
+    assert_redirected_to main_path
+  end
+
+  test "should delete selected user and stay on the page" do
+    assert_difference("User.count", -1) do
+      delete user_path(@user2)
+    end
+
+    assert_response :no_content
   end
 end
