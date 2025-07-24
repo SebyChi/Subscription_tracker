@@ -9,6 +9,34 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     @subscription = create(:subscription, cost: 100)
     @item = create(:item)
 
+    @valid_user_params = {
+      user: {
+        user_name: "Seby",
+        email_address: "seby@gmail.com",
+        password: "securepassword",
+        password_confirmation: "securepassword",
+        preferred_currency: "USD",
+        role: "admin"
+      }
+    }
+    @invalid_user_params = {
+      user: {
+        email_address: "123",
+        password: "securepassword",
+        user_name: "Seby"
+      }
+    }
+    @role_user_params = {
+      user: {
+        user_name: "Seby",
+        email_address: "seby@gmail.com",
+        password: "securepassword",
+        password_confirmation: "securepassword",
+        preferred_currency: "USD",
+        role: "admin"
+      }
+    }
+
     log_in_as(@user)
   end
 
@@ -39,7 +67,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
   test "should create with valid params" do
     assert_difference("User.count", 1) do
-      post users_path, params: valid_user_params
+      post users_path, params: @valid_user_params
     end
 
     assert_redirected_to dashboard_path
@@ -51,7 +79,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
   test "should not create new user with invalid params" do
     assert_no_difference("User.count") do
-      post users_path, params: invalid_user_params
+      post users_path, params: @invalid_user_params
     end
 
     assert_response :unprocessable_entity
@@ -70,7 +98,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     log_in_as(@admin, password: "admin123")
 
-    patch user_path(@user), params: valid_user_params(role: "admin")
+    patch user_path(@user), params: @valid_user_params
 
     assert_redirected_to user_management_path
 
@@ -85,7 +113,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     log_in_as(@admin, password: "admin123")
 
-    patch user_path(@user), params: invalid_user_params
+    patch user_path(@user), params: @invalid_user_params
 
     assert_response :unprocessable_entity
 
@@ -93,7 +121,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update with valid params" do
-    patch user_path(@user), params: valid_user_params
+    patch user_path(@user), params: @valid_user_params
     assert_redirected_to settings_path
 
     @user.reload
@@ -103,7 +131,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not update with invalid params" do
-    patch user_path(@user), params: invalid_user_params
+    patch user_path(@user), params: @invalid_user_params
 
     assert_response :unprocessable_entity
 
@@ -111,7 +139,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not update role " do
-    patch user_path(@user), params: role_user_params
+    patch user_path(@user), params: @role_user_params
     @user.reload
     assert_equal @user.role, "staff"
   end

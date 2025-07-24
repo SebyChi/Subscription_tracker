@@ -5,6 +5,22 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     @item = create(:item, value: 100)
     @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@gmail.com")
 
+    @valid_item_params = {
+      item: {
+        name: "Scaun",
+        value: 100,
+        purchased_on: Date.today,
+        category: "furniture",
+        serial_number: "1234"
+      }
+    }
+    @invalid_item_params = {
+      item: {
+        name: "",
+        cost: 20
+      }
+    }
+
     log_in_as(@user)
   end
 
@@ -41,7 +57,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create new item with valid params" do
     assert_difference("Item.count", +1) do
-      post items_path, params: valid_item_params
+      post items_path, params: @valid_item_params
     end
 
     assert_redirected_to item_path(Item.last)
@@ -55,7 +71,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
     Item.stubs(:calculate_base_cost).returns(true)
 
     assert_no_difference("Subscription.count") do
-      post items_path, params: invalid_item_params
+      post items_path, params: @invalid_item_params
     end
 
     assert_response :unprocessable_entity
@@ -73,7 +89,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
   test "should update with valid params" do
     Item.stubs(:calculate_base_cost).returns(true)
 
-    patch item_path(@item), params: valid_item_params
+    patch item_path(@item), params: @valid_item_params
 
     assert_redirected_to item_path(@item)
 
@@ -85,7 +101,7 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
   test "should not update with invalid params" do
     Item.stubs(:calculate_base_cost).returns(true)
 
-    patch item_path(@item), params: invalid_item_params
+    patch item_path(@item), params: @invalid_item_params
 
     assert_response :unprocessable_entity
     assert_select "form"

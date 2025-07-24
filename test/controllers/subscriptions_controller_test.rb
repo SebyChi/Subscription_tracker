@@ -5,6 +5,23 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     @subscription = create(:subscription, cost: 100, currency: "RON")
     @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@example.com")
 
+    @valid_subscription_params = {
+      subscription: {
+        name: "Netflix update",
+        cost: 20,
+        category: "entertainment",
+        expires_on: Date.today + 30,
+        plan_type: "monthly",
+        currency: "USD"
+      }
+    }
+    @invalid_subscription_params = {
+      subscription: {
+        name: "",
+        cost: 20
+      }
+    }
+
     log_in_as(@user)
   end
 
@@ -41,7 +58,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create a new subscription with valid params" do
     assert_difference("Subscription.count", 1) do
-      post subscriptions_path, params: valid_subscription_params
+      post subscriptions_path, params: @valid_subscription_params
     end
 
     assert_redirected_to subscription_path(Subscription.last)
@@ -55,7 +72,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     Subscription.stubs(:calculate_base_cost).returns(true)
 
     assert_no_difference("Subscription.count") do
-      post subscriptions_path, params: invalid_subscription_params
+      post subscriptions_path, params: @invalid_subscription_params
     end
 
     assert_response :unprocessable_entity
@@ -73,7 +90,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "should update with valid params" do
     Subscription.stubs(:calculate_base_cost).returns(true)
 
-    patch subscription_path(@subscription), params: valid_subscription_params
+    patch subscription_path(@subscription), params: @valid_subscription_params
 
     assert_redirected_to subscription_path(@subscription)
 
@@ -85,7 +102,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "should not update with invalid params" do
     Subscription.stubs(:calculate_base_cost).returns(true)
 
-    patch subscription_path(@subscription), params: invalid_subscription_params
+    patch subscription_path(@subscription), params: @invalid_subscription_params
 
     assert_response :unprocessable_entity
     assert_select "form"

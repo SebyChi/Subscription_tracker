@@ -2,13 +2,12 @@ require "test_helper"
 
 class PasswordsControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @user = User.create!(
-      user_name: "Seby",
-      email_address: "test_#{SecureRandom.hex(4)}@example.com",
-      password: "securepassword",
-      password_confirmation: "securepassword",
-      preferred_currency: "USD"
-    )
+    @user = create(:user, :usd_currency, user_name: "Seby", email_address: "test_#{SecureRandom.hex(4)}@example.com")
+
+    @valid_params = {
+      password: "newpassword",
+      password_confirmation: "newpassword"
+    }
   end
 
   test "should take user to new page" do
@@ -49,12 +48,7 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
   test "should update password with valid params and redirect" do
     token = @user.signed_id(purpose: "password_reset", expires_in: 1.hour)
 
-    valid_params = {
-      password: "newpassword",
-      password_confirmation: "newpassword"
-    }
-
-    patch password_path(token), params: valid_params
+    patch password_path(token), params: @valid_params
 
     assert_response :redirect
     follow_redirect!
