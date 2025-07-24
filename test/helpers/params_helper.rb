@@ -43,7 +43,24 @@ module ParamsHelper
       subscription: {
         name: "",
         cost: 20
-      }
+      }.merge(overrides)
+    }
+  end
+  def valid_item_params(overrides = {}) {
+      item: {
+        name: "Scaun",
+        value: 100,
+        purchased_on: Date.today,
+        category: "furniture",
+        serial_number: "1234"
+      }.merge(overrides)
+    }
+  end
+  def invalid_item_params(overrides = {}) {
+      item: {
+        name: "",
+        cost: 20
+      }.merge(overrides)
     }
   end
 end
