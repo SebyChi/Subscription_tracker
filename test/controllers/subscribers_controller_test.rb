@@ -2,36 +2,12 @@ require "test_helper"
 
 class SubscribersControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @user = User.create!(
-      email_address: "user@example.com",
-      user_name: "UserTest",
-      password: "securepassword",
-      password_confirmation: "securepassword"
-    )
-
-    @sub1 = Subscription.create!(
-      name: "Netflix",
-      cost: 15,
-      expires_on: Date.today + 30,
-      plan_type: "monthly",
-      category: "entertainment",
-      currency: "USD"
-    )
-
-    @sub2 = Subscription.create!(
-      name: "HBO",
-      cost: 10,
-      expires_on: Date.today + 30,
-      plan_type: "monthly",
-      category: "entertainment",
-      currency: "USD"
-    )
+    @user = create(:user)
+    @sub1 = create(:subscription, cost: 15, currency: "USD")
+    @sub2 = create(:subscription, cost: 10, name: "HBO", currency: "USD")
     Subscription.where.not(id: [ @sub1.id, @sub2.id ]).delete_all
 
-    post session_path, params: {
-      email_address: @user.email_address,
-      password: "securepassword"
-    }
+    log_in_as(@user)
   end
 
   test "should create subscriber and redirect user when exists" do
