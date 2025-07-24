@@ -17,7 +17,7 @@ module ParamsHelper
     }.merge(overrides)
   }
   end
-  def  role_user_params(overrides = {}) {
+  def role_user_params(overrides = {}) {
     user: {
       user_name: "Seby",
       email_address: "seby@gmail.com",
@@ -27,5 +27,23 @@ module ParamsHelper
       role: "admin"
     }.merge(overrides)
   }
-end
+  end
+  def valid_subscription_params(overrides = {}) {
+      subscription: {
+        name: "Netflix update",
+        cost: 20,
+        category: "entertainment",
+        expires_on: Date.today + 30,
+        plan_type: "monthly",
+        currency: "USD"
+      }
+    }
+  end
+  def invalid_subscription_params(overrides = {}) {
+      subscription: {
+        name: "",
+        cost: 20
+      }
+    }
+  end
 end

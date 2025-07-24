@@ -2,42 +2,10 @@ require "test_helper"
 
 class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   def setup
-     @subscription = Subscription.create!(
-      name: "TestSub",
-      cost: 100,
-      expires_on: Date.today + 30,
-      plan_type: "monthly",
-      category: "entertainment",
-      currency: "RON"
-     )
+    @subscription = create(:subscription, cost: 100, currency: "RON")
+    @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@example.com")
 
-    @user = User.create!(
-      email_address: "test_#{SecureRandom.hex(4)}@example.com",
-      user_name: "TestUser",
-      password: "securepassword",
-      password_confirmation: "securepassword",
-      preferred_currency: "USD"
-    )
-    @valid_params = {
-      subscription: {
-        name: "Netflix update",
-        cost: 20,
-        category: "entertainment",
-        expires_on: Date.today + 30,
-        plan_type: "monthly",
-        currency: "USD"
-      }
-    }
-    @invalid_params = {
-      subscription: {
-        name: "",
-        cost: 20
-      }
-    }
-    post session_path, params: {
-      email_address: @user.email_address,
-      password: "securepassword"
-    }
+    log_in_as(@user)
   end
 
   test "should get index" do
@@ -46,22 +14,22 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert_match "Abonamente", response.body
   end
 
-  test "should fiter by category" do
+  test "should filter by category" do
     get subscriptions_path, params: { category: "entertainment" }
     assert_response :success
     assert_match "Abonamente", response.body
   end
 
   test "should search by name" do
-    get subscriptions_path, params: { q: { name_cont: "TestSub" } }
+    get subscriptions_path, params: { q: { name_cont: "Netflix" } }
     assert_response :success
-    assert_match "TestSub", response.body
+    assert_match "Netflix", response.body
   end
 
   test "should show subscription" do
     get subscription_path(@subscription)
     assert_response :success
-    assert_match "TestSub", response.body
+    assert_match "Netflix", response.body
   end
 
   test "should get new subscription" do
@@ -73,7 +41,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create a new subscription with valid params" do
     assert_difference("Subscription.count", 1) do
-      post subscriptions_path, params: @valid_params
+      post subscriptions_path, params: valid_subscription_params
     end
 
     assert_redirected_to subscription_path(Subscription.last)
@@ -87,7 +55,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     Subscription.stubs(:calculate_base_cost).returns(true)
 
     assert_no_difference("Subscription.count") do
-      post subscriptions_path, params: @invalid_params
+      post subscriptions_path, params: invalid_subscription_params
     end
 
     assert_response :unprocessable_entity
@@ -105,7 +73,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "should update with valid params" do
     Subscription.stubs(:calculate_base_cost).returns(true)
 
-    patch subscription_path(@subscription), params: @valid_params
+    patch subscription_path(@subscription), params: valid_subscription_params
 
     assert_redirected_to subscription_path(@subscription)
 
@@ -117,7 +85,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "should not update with invalid params" do
     Subscription.stubs(:calculate_base_cost).returns(true)
 
-    patch subscription_path(@subscription), params: @invalid_params
+    patch subscription_path(@subscription), params: invalid_subscription_params
 
     assert_response :unprocessable_entity
     assert_select "form"

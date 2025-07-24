@@ -4,7 +4,7 @@ FactoryBot.define do
     cost { 30 }
     expires_on { Date.today + 30 }
     plan_type { "monthly" }
-    category { "furniture" }
+    category { "entertainment" }
     currency { "EUR" }
   end
 end
