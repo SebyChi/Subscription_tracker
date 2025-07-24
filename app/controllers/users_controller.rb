@@ -66,7 +66,7 @@ class UsersController < ApplicationController
   end
 
   def after_update_path
-    return user_management_path if @user.admin?
+    return user_management_path if current_user.admin?
 
     settings_path
   end

@@ -3,7 +3,7 @@
 </div>
 <div class="main-content">
   <div class="user-details">
-  <h2><%= @user.user_name %> — Profile</h2>
+  <h2><%= @user.user_name %></h2>
 
   <div class="user-attribute">
     <strong>Email:</strong>
@@ -19,7 +19,7 @@
   </div>
   <div class="user-attribute">
     <strong>Currency:</strong>
-  <span><%= @user.preferred_currency.humanize %></span>
+  <span><%= @user.preferred_currency.upcase %></span>
 </div>
 
 <div id = "Table" class = "table-wrap">
@@ -32,13 +32,13 @@
       </tr>
     </thead>
     <tbody>
-      <% @versions.each do |version|%>
+      <% @versions.limit(10).each do |version|%>
         <tr>
           <td><%= is_subscription?(version)%></td>
           <td><%= version.event.humanize%></td>
           <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
         </tr>
-        <%end%>
+      <%end%>
     </tbody>
   </table>
 </div>
