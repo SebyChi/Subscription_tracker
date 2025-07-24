@@ -9,6 +9,8 @@ FactoryBot.define do
 
     trait :admin do
       role { "admin" }
+      password { "admin123" }
+      password_confirmation { "admin123" }
     end
 
     trait :usd_currency do

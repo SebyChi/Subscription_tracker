@@ -1,5 +1,6 @@
 ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
+require_relative "helpers/params_helper.rb"
 require "rails/test_help"
 require "minitest/autorun"
 require "minitest/mock"
@@ -31,5 +32,7 @@ module ActiveSupport
 
     # Add more helper methods to be used by all tests here...
     include FactoryBot::Syntax::Methods
+    include UsersHelper
+    include ParamsHelper
   end
 end

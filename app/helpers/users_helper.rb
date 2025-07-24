@@ -15,4 +15,8 @@ module UsersHelper
 
     Item.find_by(id: version.id)&.name || "Removed"
    end
+
+   def log_in_as(user, password: "securepassword")
+    post session_path, params: { email_address: user.email_address, password: password }
+   end
 end
