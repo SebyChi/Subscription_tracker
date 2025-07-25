@@ -297,6 +297,24 @@ button:hover {
   text-decoration: none;
   outline: none;
 }
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* space between image and text */
+}
+
+.sidebar-icon {
+  width: 35px;   /* or your desired icon size */
+  height: 35px;
+  object-fit: contain;
+}
+
+.sidebar-link {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
 .button-group{
   display: flex;
   gap: 1rem; 
