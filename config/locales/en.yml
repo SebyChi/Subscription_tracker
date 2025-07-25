@@ -56,6 +56,7 @@ en:
     save: "Save"
     edit: "Edit"
     delete: "Delete"
+    unsubscribe: "Unsubscribe"
   items:
     name: "Items"
     total: "Total items: "
@@ -76,6 +77,16 @@ en:
     name: "Subscriptions"
     total: "Total subscriptions"
     total_cost: "The total cost is"
+    add: "Add a new subscription"
+    search: "Search subscriptions"
+    search_params: "Search"
+    expiry_date: "Expiry date"
+    notification: "Subscribed"
+    price_description:
+      weekly: "The subscription costs %{cost} %{currency} per week."
+      monthly: "The subscription costs %{cost} %{currency} per month."
+      yearly: "The subscription costs %{cost} %{currency} per year."
+    expire_description: "The subscription expires on"
   audit:  
     title: "List of the last 10 modifications"
     self_title: "List of modifications for"

@@ -19,8 +19,11 @@
   </div>
   <div class="user-attribute">
     <strong>Currency:</strong>
-  <span><%= @user.preferred_currency.upcase %></span>
-</div>
+    <span><%= @user.preferred_currency.upcase %></span>
+  </div>
+  <div class = "user-attribure">
+    <span><%= link_to "Edit", edit_user_path(@user) %><span>
+  </div>
 
 <div id = "Table" class = "table-wrap">
   <table>

@@ -1,6 +1,6 @@
 <div class = "edit-create-form">
  <%= form_with model: [subscription, Subscriber.new] do |form| %>
     <%= form.email_field :email_address, placeholder: "you@example.com", required: true %>
-    <%= form.submit "Submit" %>
+    <%= form.submit t("actions.save") %>
   <% end %>
 </div>
