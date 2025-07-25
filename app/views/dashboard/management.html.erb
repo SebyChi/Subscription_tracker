@@ -1,5 +1,6 @@
 <div class = "user-grid">
   <% @users.each do |user|%>
+    <%= link_to user_path(user), class: "card-button" do%>
     <div class = "user-card">
       <h2><%= user.user_name%></h2>
       <p><%= user.email_address%></p>
@@ -13,5 +14,6 @@
         <%= button_to "Delete", user_path(user), method: :delete, data: { confirm: "Are you sure?" }, class: "bg-transparent" %>
       </div>
     </div>
+    <% end %>
   <%end%>
 </div>

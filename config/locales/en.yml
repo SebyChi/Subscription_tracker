@@ -28,4 +28,34 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  subscribers:
+    sub_all: "Subscribe to all"
+    unsub_all: "Unsubscribe from all"
+  icons:
+    menu_icon: "Menu icon"
+  titles: 
+    main_title: "Inventory <br> manager"
+  text:
+    password_forget: "Forgot password?"
+  auth:
+    login: "Login"
+    signup: "Create account"
+    logout: "Logout"
+    change_user: "Change user name"
+  users:
+    email_address: "Email address"
+    password: "Password" 
+    user_name: "User name"
+    currency: "Preferred currency"
+  actions:
+    back_button: "Back"
+    settings: "Settings"
+    manage_users: "Manage users"
+  items:
+    name: "Items"
+    total: "Total items: "
+    total_value: "The total value is: "
+  subscriptions: 
+    name: "Subscriptions"
+    total: "Total subscriptions"
+    total_cost: "The total cost is"
