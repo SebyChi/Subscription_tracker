@@ -1,23 +1,23 @@
 <%= render "shared/sidebar"%>
 <div class = "main-content dashboard-page">
-    <div class = "stat-cards">
-        <%= link_to items_path, class: "card-button" do%>
-        <div class = "card">
-            <h1><%= t("items.name") %></h1>
-            <h2><%= t("items..total")%></h2>
-            <p><%= @items_count%></p>
-            <h2><%= t("items.total_value")%></h2>
-            <p><%= @sum_item%> <%= current_user.preferred_currency%></p>
-        </div>
-        <%end%>
-        <%= link_to subscriptions_path, class: "card-button" do%>
-        <div class = "card">
-            <h1><%= t("subscriptions.name")%></h1>
-            <h2><%= t("subscriptions.total")%></h2>
-            <p><%= @subscriptions_count%></p>
-            <h2><%= t("subscriptions.total_cost")%></h2>
-            <p><%= @sum_subscriptions%> <%= current_user.preferred_currency%>/luna</p>
-        </div>
-        <%end%>
+  <div class = "stat-cards">
+    <%= link_to items_path, class: "card-button" do%>
+    <div class = "card">
+      <h1><%= t("items.name") %></h1>
+      <h2><%= t("items.total")%></h2>
+      <p><%= @items_count%></p>
+      <h2><%= t("items.total_value")%></h2>
+      <p><%= @sum_item%> <%= current_user.preferred_currency%></p>
     </div>
+    <%end%>
+    <%= link_to subscriptions_path, class: "card-button" do%>
+    <div class = "card">
+      <h1><%= t("subscriptions.name")%></h1>
+      <h2><%= t("subscriptions.total")%></h2>
+      <p><%= @subscriptions_count%></p>
+      <h2><%= t("subscriptions.total_cost")%></h2>
+      <p><%= @sum_subscriptions%> <%= current_user.preferred_currency%>/month</p>
+    </div>
+    <%end%>
+  </div>
 </div>

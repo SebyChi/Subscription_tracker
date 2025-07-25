@@ -28,13 +28,13 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get subscriptions_path
     assert_response :success
-    assert_match "Abonamente", response.body
+    assert_match "Subscriptions", response.body
   end
 
   test "should filter by category" do
     get subscriptions_path, params: { category: "entertainment" }
     assert_response :success
-    assert_match "Abonamente", response.body
+    assert_match "Subscriptions", response.body
   end
 
   test "should search by name" do

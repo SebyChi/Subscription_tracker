@@ -27,13 +27,13 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
   test "should get index" do
     get items_path
     assert_response :success
-    assert_match "Bunuri", response.body
+    assert_match "Items", response.body
   end
 
   test "should fiter by category" do
     get items_path, params: { category: "furniture" }
     assert_response :success
-    assert_match "Bunuri", response.body
+    assert_match "Items", response.body
   end
 
   test "should search by name" do

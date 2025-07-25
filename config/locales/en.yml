@@ -35,6 +35,7 @@ en:
     menu_icon: "Menu icon"
   titles: 
     main_title: "Inventory <br> manager"
+    welcome: "Welcome"
   text:
     password_forget: "Forgot password?"
   auth:

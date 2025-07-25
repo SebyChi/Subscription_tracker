@@ -13,7 +13,7 @@ class User < ApplicationRecord
   normalizes :email_address, with: ->(e) { e.strip.downcase }
 
   def admin?
-    role == "admin"
+    role.humanize== "Admin"
   end
 
   after_initialize do
