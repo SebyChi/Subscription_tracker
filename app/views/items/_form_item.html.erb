@@ -1,23 +1,23 @@
 <div class = "button-group">
-    <%= link_to "Cancel", items_path, class: "link-hover"%>
+    <%= link_to t("actions.cancel"), items_path, class: "link-hover"%>
 </div>
 
 <div>
 <%= form_with model: item do |form| %>
     <div class = "edit-create-form">
-        <%= form.label :name, "Nume"%>
+        <%= form.label :name, t("items.name_table")%>
         <%= form.text_field :name%>
-        <%= form.label :value, "Pret"%>
+        <%= form.label :value, t("items.price")%>
         <%= form.number_field :value%>
-        <%= form.label :category, "Categorie"%>
+        <%= form.label :category, t("items.category")%>
         <%= form.select :category, options_for_select(item_category)%>
-        <%= form.label :serial_number, "SKU"%>
+        <%= form.label :serial_number, t("items.serial")%>
         <%= form.number_field :serial_number%>
-        <%= form.label :purchased_on, "Achizitionat la data"%>
+        <%= form.label :purchased_on, t("items.purchased_on")%>
         <%= form.date_select :purchased_on%>
     </div>
     <div>
-    <%= form.submit "Salveaza "%>
+    <%= form.submit t("actions.save")%>
     </div>
 <%end%>
 </div>

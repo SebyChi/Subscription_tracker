@@ -3,32 +3,32 @@
     <h1><%= @item.name%>-<%= @item.serial_number%></h1>
   <%end%>
   <div id = "Informatii">
-    <p>Produsul a fost cumparat pe data de <%= @item.purchased_on%>.</p>
-    <p>Pretul produsului a fost <%= @item.base_cost%> <%= current_user.preferred_currency%>.</p>
+    <p><%= t("items.purchase_statement")%> <%= @item.purchased_on%>.</p>
+    <p><%= t("items.price_statement")%> <%= @item.base_cost%> <%= current_user.preferred_currency%>.</p>
   </div>
   <div id = "Buttons">
 
     <div class = "button-group">
-     <%= link_to '‹ Back', items_path, class: "link-hover"%>
-     <%= link_to "Edit", edit_item_path(@item), class: "link-hover"%>
+     <%= link_to t("actions.back_button"), items_path, class: "link-hover"%>
+     <%= link_to t("actions.edit"), edit_item_path(@item), class: "link-hover"%>
     </div>
 
     <div class = "top-buttons">
-      <%= button_to "Sterge", item_path(@item), method: :delete, data: { turbo_confirm: "Sunteți sigur?" } %>
+      <%= button_to t("ations.delete"), item_path(@item), method: :delete, data: { turbo_confirm: "Sunteți sigur?" } %>
     </div>
     </div> 
 </div>
 
-<h2>Lista ultime 10 modificari</h2>
+<h2><%= t("audit.title")%></h2>
 
 <div id = "Table">
   <table>
     <thead>
       <tr>
-        <th>Nume utilizator</th>
-        <th>Email utilizator</th>
-        <th>Data</th>
-        <th>Modificare</th>
+        <th><%= t("users.user_name")%></th>
+        <th><%= t("users.email_address")%></th>
+        <th><%= t("audit.date")%></th>
+        <th><%= t("audit.modification")%></th>
       </tr>
     </thead>
     <tbody>
@@ -44,4 +44,4 @@
   </table>
 </div>
 <br>
-<%= link_to "Vezi toate", audit_item_path(@item), class: "link-hover"%>
+<%= link_to t("audit.see_all"), audit_item_path(@item), class: "link-hover"%>

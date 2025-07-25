@@ -2,26 +2,26 @@
     <div class = "search-bar">
         <%= search_form_for @query, url: items_path, method: :get do |form|%>
         <div>
-            <%= form.label :name_or_serial_number_or_category_cont, "Search items"%>
-            <%= form.search_field :name_or_serial_number_or_category_cont, placeholder: "Search by name, category or serial number"%>
+            <%= form.label :name_or_serial_number_or_category_cont, t("items.search") %>
+            <%= form.search_field :name_or_serial_number_or_category_cont, placeholder: t("items.search_params")%>
         </div>
 
         <div>
-        <%= label_tag :category, "Filter by Category"%>
-        <%= select_tag :category, options_for_select(@categories.unshift("All Categories").map { |c| [c.humanize, c]}, params[:category]), include_blank: false%>
+        <%= label_tag :category, t("items.category_filter")%>
+        <%= select_tag :category, options_for_select(@categories.unshift(t("items.all_category")).map { |c| [c.humanize, c]}, params[:category]), include_blank: false%>
         </div>
 
         <div>
-            <%= form.submit "Search"%>
+            <%= form.submit t("actions.search")%>
         </div>
         <%end%>
     </div>
   <%end%>
 
-<h1 style = "text-align:center;">Bunuri</h1>
+<h1 style = "text-align:center;"><%= t("items.name")%></h1>
 
 <div class = "header-row">
-        <%= link_to "Adaugati un nou bun", new_item_path, class: "link-hover"%>
+        <%= link_to t("items.add"), new_item_path, class: "link-hover"%>
 </div>
 
 <div id ="Table">
@@ -29,10 +29,10 @@
 
     <thead>
       <tr>
-        <th>Name</th>
-        <th>Serial number</th>
-        <th>Category</th>
-        <th>Pret</th>
+        <th><%= t("items.name_table")%></th>
+        <th><%= t("items.serial")%></th>
+        <th><%= t("items.category")%></th>
+        <th><%= t("items.price")%></th>
       </tr>
     </thead>
 
@@ -47,5 +47,5 @@
       <%end%>
     </tbody>
 
-  </table>
+  </table>  
 </div>
