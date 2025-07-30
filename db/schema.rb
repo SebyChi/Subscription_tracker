@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_07_21_103707) do
+ActiveRecord::Schema[8.0].define(version: 2025_07_30_062003) do
   create_table "abonamentes", force: :cascade do |t|
     t.string "name"
     t.float "cost"
@@ -124,6 +124,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_07_21_103707) do
     t.string "preferred_currency"
     t.string "user_name"
     t.string "role"
+    t.string "preferred_language"
+    t.string "preferred_timezone"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 

@@ -2,11 +2,7 @@ require "test_helper"
 
 class ItemTest < ActiveSupport::TestCase
     def setup
-        @item = Item.new(name: "Test",
-        value: 100,
-        purchased_on: Date.today,
-        category: "furniture",
-        serial_number: "1234")
+      @item = create(:item)
     end
 
     test "is valid will all attributes" do

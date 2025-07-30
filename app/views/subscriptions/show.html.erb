@@ -3,41 +3,37 @@
       <h1><%= @subscription.name%></h1>
    <%end%>
    <div id = "Informatii">
-      <% if @subscription.plan_type == "weekly"%>
-         <p>Pretul abonamentului este de <%= @subscription.base_cost%> <%= current_user.preferred_currency%> pe saptamana.</p>
-      <% elsif @subscription.plan_type == "monthly"%>
-         <p>Pretul abonamentului este de <%= @subscription.base_cost%> <%= current_user.preferred_currency%> pe luna.</p>
-      <% elsif @subscription.plan_type =="yearly"%>
-         <p>Pretul abonamentului este de <%= @subscription.base_cost%> <%= current_user.preferred_currency%> pe an.</p>
-      <%end%>
-         <p>Data scadenta a abonamentului este <%= @subscription.expires_on%>.</p>
+      <%= t("subscriptions.price_description.#{@subscription.plan_type}",
+       cost: @subscription.base_cost,
+       currency: current_user.preferred_currency) %>
+         <p><%= t("subscriptions.expire_description")%> <%= @subscription.expires_on%>.</p>
    </div>
    <div>
       <div class = "button-group">
-         <%= link_to "‹ Back", subscriptions_path, class: "link-hover"%>
-         <%= link_to "Edit", edit_subscription_path(@subscription), class: "link-hover"%>
+         <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover"%>
+         <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover"%>
       </div>
       <div class = "top-buttons">
-         <%= button_to "Sterge abonament", subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
+         <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
          <% unless @subscription.subscribers.exists?(user_id: current_user.id) %>
             <%=render "form_notice", subscription: @subscription %>
          <% else %>
-            <%= button_to "Unsubscribe", subscription_subscriber_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?"} %>
+            <%= button_to t("actions.unsubscribe"), subscription_subscriber_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?"} %>
          <%end%>
       </div> 
    </div>
 </div>
 
-<h2 style = "text-align:center">Lista ultimele 10 modificari</h2>
+<h2 style = "text-align:center"><%= t("audit.title")%></h2>
 
 <div id = "Table">
    <table>
       <thead>
          <tr>
-            <th>Nume utilizator</th>
-            <th>Email utilizator</th>
-            <th>Data</th>
-            <th>Modificare</th>
+            <th><%= t("users.user_name")%></th>
+            <th><%= t("users.email_address")%></th>
+            <th><%= t("audite.date")%></th>
+            <th><%= t("audit.modification")%></th>
          </tr>
       </thead>
       <tbody>
@@ -55,4 +51,4 @@
 
 <br>
 
-<%= link_to "Vezi toate", audit_subscription_path(@subscription), class: "link-hover"%>
+<%= link_to t("audit.see_all"), audit_subscription_path(@subscription), class: "link-hover"%>

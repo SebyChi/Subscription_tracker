@@ -1,42 +1,42 @@
-<h1 style = "text-align:center;">Lista de modificari pentru <%= @item.name%></h1>
+<h1 style = "text-align:center;"><%= t("audit.self_title")%> <%= @item.name%></h1>
 
 <div class = "button-group">
-    <%= link_to '‹ Back', :back, class: "link-hover"%>
+    <%= link_to t("actions.back_button"), :back, class: "link-hover"%>
 </div>
 
 <div id = "Table">
-    <table>
-        <thead>
-            <tr>
-                <th>Nume utilizator</th>
-                <th>Email utilizator</th>
-                <th>Data</th>
-                <th>Modificare</th>
-            </tr>
-        </thead>
-        <tbody>
-            <% @item.versions.order("created_at DESC").each do |version|%>
-                <tr>
-                    <td><%= User.find_by(email_address: version.whodunnit)&.user_name%></td>
-                    <td><%= version.whodunnit%></td>
-                    <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
-                    <td>
-                    <% if version.object_changes.present? %>
-                    <% changes = YAML.safe_load(version.object_changes, permitted_classes: [Time, Date, Symbol, BigDecimal]) %>
-                        <ul>
-                            <% changes.each do |attr, values| %>
-                            <% next if attr == "updated_at" || attr == "base_cost" %>
-                            <li>
-                                <%= attr.humanize %> changed from "<%= values[0] %>" to "<%= values[1] %>"
-                            </li>
-                            <% end %>
-                        </ul>
-                    <% else %>
-                    <%= version.event %>
-                    <% end %>
-                    </td>
-                </tr>
-            <%end%>
-        </tbody>
-    </table>
+  <table>
+    <thead>
+    <tr>
+      <th><%= t("users.user_name")%></th>
+      <th><%= t("users.email_address")%></th>
+      <th><%= t("audit.date")%></th>
+      <th><%= t("audit.modifications")%></th>
+    </tr>
+    </thead>
+    <tbody>
+    <% @item.versions.order("created_at DESC").each do |version|%>
+      <tr>
+        <td><%= User.find_by(email_address: version.whodunnit)&.user_name%></td>
+        <td><%= version.whodunnit%></td>
+        <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
+        <td>
+        <% if version.object_changes.present? %>
+        <% changes = YAML.safe_load(version.object_changes, permitted_classes: [Time, Date, Symbol, BigDecimal]) %>
+          <ul>
+            <% changes.each do |attr, values| %>
+            <% next if attr == "updated_at" || attr == "base_cost" %>
+            <li>
+              <%= attr.humanize %> changed from "<%= values[0] %>" to "<%= values[1] %>"
+            </li>
+              <% end %>
+            </ul>
+          <% else %>
+          <%= version.event %>
+          <% end %>
+          </td>
+        </tr>
+      <%end%>
+    </tbody>
+  </table>
 </div>

@@ -2,28 +2,9 @@ require "test_helper"
 
 class UserTest < ActiveSupport::TestCase
   def setup
-    @user = User.new(
-      email_address: "test@example.com",
-      user_name: "TestUser",
-      password: "securepassword",
-      password_confirmation: "securepassword",
-      preferred_currency: "RON",
-      role: "admin"
-      )
-    @user2 = User.new(
-      email_address: "test_#{SecureRandom.hex(4)}@example.com",
-      user_name: "TestUser2",
-      password: "securepassword2",
-      password_confirmation: "securepassword2",
-      preferred_currency: "USD",
-      role: "staff"
-    )
-    @user3 = User.new(
-      user_name: "TestUser3",
-      email_address: "test_#{SecureRandom.hex(4)}@example.com",
-      password: "p@ssw0rd",
-      password_confirmation: "p@ssw0rd"
-    )
+    @user = build(:user, role: "admin", email_address: "test@example.com")
+    @user2 = build(:user, :usd_currency, user_name: "TestUser2")
+    @user3 = build(:user, user_name: "TestUser3")
   end
 
   test "is valid with attributes" do
@@ -60,33 +41,18 @@ class UserTest < ActiveSupport::TestCase
   end
 
   test "has many subscriptions through subscribers" do
-    @user.email_address = "unique_#{SecureRandom.hex(4)}@example.com"
-    @user.save!
+    user = create(:user, email_address: "unique_#{SecureRandom.hex(4)}@example.com")
+    subscription = create(:subscription)
 
-    subscription = Subscription.create!(
-      name: "Netflix",
-      cost: 30,
-      expires_on: Date.today + 30,
-      plan_type: "monthly",
-      category: "entertainment",
-      currency: "EUR"
-    )
-
-    @user.subscriptions << subscription
-    assert_includes @user.subscriptions, subscription
+    user.subscriptions << subscription
+    assert_includes user.subscriptions, subscription
   end
 
   test "has many sessions" do
-    @user.email_address = "unique_#{SecureRandom.hex(4)}@example.com"
-    @user.save!
+    user = create(:user)
+    session = create(:session, user: user)
 
-    session = Session.create!(
-      user: @user,
-      ip_address: "127.0.0.1",
-      user_agent: "RSpec/1.0"
-    )
-
-    assert_includes @user.sessions, session
+    assert_includes user.sessions, session
   end
 
   test "validates admin" do

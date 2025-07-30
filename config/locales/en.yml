@@ -28,4 +28,69 @@
 #       enabled: "ON"
 
 en:
-  hello: "Hello world"
+  subscribers:
+    sub_all: "Subscribe to all"
+    unsub_all: "Unsubscribe from all"
+  icons:
+    menu_icon: "Menu icon"
+  titles: 
+    main_title: "Inventory <br> manager"
+    welcome: "Welcome"
+  text:
+    password_forget: "Forgot password?"
+  auth:
+    login: "Login"
+    signup: "Create account"
+    logout: "Logout"
+    change_user: "Change user name"
+  users:
+    email_address: "Email address"
+    password: "Password" 
+    user_name: "User name"
+    currency: "Preferred currency"
+  actions:
+    back_button: "Back"
+    settings: "Settings"
+    manage_users: "Manage users"
+    search: "Search"
+    cancel: "Cancel"
+    save: "Save"
+    edit: "Edit"
+    delete: "Delete"
+    unsubscribe: "Unsubscribe"
+  items:
+    name: "Items"
+    total: "Total items: "
+    total_value: "The total value is: "
+    search: "Search items"
+    search_params: "Search by name, category or serial number"
+    category_filter: "Filter by category"
+    all_category: "All Categories"
+    add: "Add a new item"
+    name_table: "Name"
+    serial: "Serial number"
+    category: "Category"
+    price: "Price"
+    purchased_on: "Purchase date"
+    purchase_statement: "The product was bought at"
+    price_statement: "The price for the product was"
+  subscriptions: 
+    name: "Subscriptions"
+    total: "Total subscriptions"
+    total_cost: "The total cost is"
+    add: "Add a new subscription"
+    search: "Search subscriptions"
+    search_params: "Search"
+    expiry_date: "Expiry date"
+    notification: "Subscribed"
+    price_description:
+      weekly: "The subscription costs %{cost} %{currency} per week."
+      monthly: "The subscription costs %{cost} %{currency} per month."
+      yearly: "The subscription costs %{cost} %{currency} per year."
+    expire_description: "The subscription expires on"
+  audit:  
+    title: "List of the last 10 modifications"
+    self_title: "List of modifications for"
+    date: "Date"
+    modifications: "Modification"
+    see_all: "See all"

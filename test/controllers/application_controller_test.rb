@@ -3,17 +3,8 @@ require "ostruct"
 
 class ApplicationControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @user = User.create!(
-      email_address: "test_#{SecureRandom.hex(4)}@example.com",
-      user_name: "TestUser",
-      password: "securepassword",
-      password_confirmation: "securepassword",
-      preferred_currency: "USD"
-    )
-    post session_path, params: {
-      email_address: @user.email_address,
-      password: "securepassword"
-    }
+    @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@example.com")
+    log_in_as(@user)
   end
 
   test "redirects to dashboard if logged in" do

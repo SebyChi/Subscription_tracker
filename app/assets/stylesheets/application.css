@@ -9,6 +9,9 @@
   opacity: 1;
   transition: opacity 0.6s; 
 }
+.hidden {
+  display: none;
+}
 
 body {
   background-color: var(--primary-bg);
@@ -240,19 +243,6 @@ button:hover {
   background: none;
 }
 
-.auth-menu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-}
-.auth-menu button {
-  width: 300px;
-  height: 50px;
-  padding: 12px 24px;
-  font-size: 1.2rem;
-}
-
 /* Sidebar */
 .sidebar {
   position: fixed;
@@ -297,6 +287,24 @@ button:hover {
   text-decoration: none;
   outline: none;
 }
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; /* space between image and text */
+}
+
+.sidebar-icon {
+  width: 35px;   /* or your desired icon size */
+  height: 35px;
+  object-fit: contain;
+}
+
+.sidebar-link {
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
 .button-group{
   display: flex;
   gap: 1rem; 
@@ -325,7 +333,7 @@ button:hover {
   outline: none;
 }
 .main-content {
-  margin-left: 250px;
+  text-align: center;
   padding: 2rem;
   box-sizing: border-box;
   min-height: 100vh;
@@ -387,6 +395,178 @@ button:hover {
   background-color: #37415e;
 }
 
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.user-card {
+  background-color: #1e293b;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  transition: 
+    transform 0.3s ease, 
+    box-shadow 0.3s ease, 
+    background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 209, 178, 0.3);
+  background-color: #2c3a55;
+}
 
 
+.user-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.user-card .badge {
+  background-color: #0f766e;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: white;
+  display: inline-block;
+  margin: 0.25rem 0;
+}
+
+.user-card .actions a,
+.user-card .actions form {
+  margin-right: 1rem;
+  font-size: 0.9rem;
+  color: #14b8a6;
+  text-decoration: none;
+}
+
+.user-card .actions a:hover {
+  text-decoration: underline;
+}
+
+.user-details {
+  background-color: var(--secondary-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  max-width: 700px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.user-details h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.user-attribute {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.75rem 0;
+}
+
+.user-attribute span {
+  font-weight: 600;
+  color: var(--highlight);
+}
+
+.settings-page{
+  background-color: var(--secondary-bg);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  max-width: 400px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.settings-page button{
+  width: 300px;
+  height: 50px;
+  padding: 12px 24px;
+  font-size: 1.2rem;
+}
+.forms {
+  background-color: #2A2E45;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  max-width: 500px;
+  margin: 4rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center  ;
+}
+
+.form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.form-group label {
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: none;
+  background-color: #1E2235;
+  color: white;
+  box-sizing: border-box;
+}
+
+.date-selects {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.date-selects select {
+  flex: 1;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background-color: #1E2235;
+  color: white;
+  border: none;
+  box-sizing: border-box;
+}
+
+.btn-save {
+  width: 100%;
+  background-color: #00E6C3;
+  color: #1E2235;
+  font-weight: bold;
+  border: none;
+  padding: 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-save:hover {
+  background-color: #00ccb0;
+}
 

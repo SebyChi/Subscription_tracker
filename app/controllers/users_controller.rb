@@ -1,8 +1,8 @@
 class UsersController < ApplicationController
   skip_before_action :require_authentication, only: [ :new, :create ]
-  before_action :set_user, only: [ :destroy, :update, :edit ]
+  before_action :set_user, only: [ :destroy, :update, :edit, :show ]
 
-  def update_currency
+  def preference_update
     if current_user.update(preferred_currency: params[:user][:preferred_currency])
       Subscription.find_each do |sub|
         new_cost = CurrencyConverter.convert(sub.cost, sub.currency, current_user.preferred_currency)
@@ -18,10 +18,6 @@ class UsersController < ApplicationController
     end
   end
 
-  def new
-      @user = User.new
-  end
-
   def create
     @user = User.new(user_params)
     if @user.save
@@ -32,17 +28,22 @@ class UsersController < ApplicationController
     end
   end
 
-  def change_user
+  def show
+    @versions = PaperTrail::Version.where(whodunnit: @user.email_address).order("created_at DESC")
   end
 
   def edit
+  end
+
+  def new
+    @user = User.new
   end
 
   def update
     if @user.update(user_params)
       redirect_to after_update_path, notice: "Update succesfull"
     else
-      render current_user.admin? ? :edit : :change_user, status: :unprocessable_entity
+      render :edit, status: :unprocessable_entity
     end
   end
 
@@ -65,9 +66,9 @@ class UsersController < ApplicationController
   end
 
   def after_update_path
-    return settings_path if @user.admin?
+    return user_management_path if current_user.admin?
 
-    user_management_path
+    settings_path
   end
 
   def set_user

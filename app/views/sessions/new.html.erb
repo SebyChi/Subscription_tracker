@@ -2,14 +2,16 @@
 <%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
 
 <%= form_with url: session_path do |form| %>
+  <%= form.label :email_address, t("users.email_address")%>
   <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
+  <%= form.label :password, t("users.password")%>
   <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
-  <%= form.submit "Sign in" %>
+  <%= form.submit t("auth.login") %>
 <% end %>
 
 <br>
 
-<%= button_to "Back", main_path, method: :get, class: "back-button"%>
+<%= button_to t("actions.back_button"), main_path, method: :get, class: "back-button"%>
 
-<%= link_to "Forgot password?", new_password_path %>
+<%= link_to t("text.password_forget"), new_password_path %>
 

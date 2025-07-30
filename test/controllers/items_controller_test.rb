@@ -2,50 +2,50 @@ require "test_helper"
 
 class ItemsControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @item = Item.create!(
-      name: "TestItem",
-      value: 100,
-      category: "furniture",
-      serial_number: "1234",
-      purchased_on: Date.today
-    )
+    @item = create(:item, value: 100)
+    @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@gmail.com")
 
-    @user = User.create!(
-      email_address: "test_#{SecureRandom.hex(4)}@example.com",
-      user_name: "TestUser",
-      password: "securepassword",
-      password_confirmation: "securepassword",
-      preferred_currency: "USD"
-    )
-
-    post session_path, params: {
-      email_address: @user.email_address,
-      password: "securepassword"
+    @valid_item_params = {
+      item: {
+        name: "Scaun",
+        value: 100,
+        purchased_on: Date.today,
+        category: "furniture",
+        serial_number: "1234"
+      }
     }
+    @invalid_item_params = {
+      item: {
+        name: "",
+        cost: 20
+      }
+    }
+
+    log_in_as(@user)
   end
 
   test "should get index" do
     get items_path
     assert_response :success
-    assert_match "Bunuri", response.body
+    assert_match "Items", response.body
   end
 
   test "should fiter by category" do
     get items_path, params: { category: "furniture" }
     assert_response :success
-    assert_match "Bunuri", response.body
+    assert_match "Items", response.body
   end
 
   test "should search by name" do
-    get items_path, params: { q: { name_cont: "TestItem" } }
+    get items_path, params: { q: { name_cont: "Masa" } }
     assert_response :success
-    assert_match "TestItem", response.body
+    assert_match "Masa", response.body
   end
 
   test "should show item" do
     get item_path(@item)
     assert_response :success
-    assert_match "TestItem", response.body
+    assert_match "Masa", response.body
   end
 
   test "should get new item" do
@@ -56,39 +56,22 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create new item with valid params" do
-    valid_params = {
-      item: {
-        name: "Masa",
-        value: 100,
-        purchased_on: Date.today,
-        category: "furniture",
-        serial_number: "1234"
-      }
-    }
-
     assert_difference("Item.count", +1) do
-      post items_path, params: valid_params
+      post items_path, params: @valid_item_params
     end
 
     assert_redirected_to item_path(Item.last)
 
     follow_redirect!
 
-    assert_match "Masa", response.body
+    assert_match "Scaun", response.body
   end
 
   test "should not create item with invalid params" do
     Item.stubs(:calculate_base_cost).returns(true)
 
-    invalid_params = {
-      item: {
-        name: "",
-        cost: 20
-      }
-    }
-
     assert_no_difference("Subscription.count") do
-      post items_path, params: invalid_params
+      post items_path, params: @invalid_item_params
     end
 
     assert_response :unprocessable_entity
@@ -106,36 +89,19 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
   test "should update with valid params" do
     Item.stubs(:calculate_base_cost).returns(true)
 
-    valid_params = {
-      item: {
-        name: "Masa ikea",
-        value: 100,
-        category: "furniture",
-        purchased_on: Date.today,
-        serial_number: "1234"
-      }
-    }
-
-    patch item_path(@item), params: valid_params
+    patch item_path(@item), params: @valid_item_params
 
     assert_redirected_to item_path(@item)
 
     @item.reload
 
-    assert_equal "Masa ikea", @item.name
+    assert_equal "Scaun", @item.name
   end
 
   test "should not update with invalid params" do
     Item.stubs(:calculate_base_cost).returns(true)
 
-    invalid_params = {
-      item: {
-        name: "Ab$",
-        value: "ab"
-      }
-    }
-
-    patch item_path(@item), params: invalid_params
+    patch item_path(@item), params: @invalid_item_params
 
     assert_response :unprocessable_entity
     assert_select "form"
@@ -150,6 +116,6 @@ class ItemsControllerTest < ActionDispatch::IntegrationTest
 
     follow_redirect!
 
-    assert_no_match "TestItem", response.body
+    assert_no_match "Netflix", response.body
   end
 end

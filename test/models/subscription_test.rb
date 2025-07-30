@@ -4,14 +4,7 @@ class SubscriptionTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
   include ActionMailer::TestHelper
   def setup
-    @subscription = Subscription.new(
-        name: "Test Sub",
-        cost: 100,
-        expires_on: Date.today + 30,
-        plan_type: "monthly",
-        category: "entertainment",
-        currency: "RON"
-    )
+    @subscription = build(:subscription, cost: 100, currency: "RON")
   end
 
   test "is valid with all attributes" do
