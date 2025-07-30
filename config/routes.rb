@@ -9,7 +9,7 @@ Rails.application.routes.draw do
     end
   end
   get "/signup", to: "users#new", as: :signup
-  patch "/preferred_currency", to: "users#update_currency", as: :preferred_currency
+  patch "/preferences_update", to: "users#preference_update", as: :preferences_update
 
   resources :passwords, param: :token
 

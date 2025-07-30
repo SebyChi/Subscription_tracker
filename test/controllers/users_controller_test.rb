@@ -42,7 +42,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
   test "update currency updates user currency and recalculates base cost" do
     CurrencyConverter.stub(:convert, ->(amount, from, to) { amount * 2 }) do
-      patch preferred_currency_path, params: {
+      patch preferences_update_path, params: {
         user: { preferred_currency: "GBP" }
       }
 

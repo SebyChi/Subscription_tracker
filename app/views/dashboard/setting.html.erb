@@ -1,12 +1,7 @@
-<div class = "auth-menu">
-    <h1><%= t("actions.settings")%></h1>
-    <% if current_user%> 
-        <%= form_with model: current_user, url: preferred_currency_path, method: :patch do |form|%>  
-            <%=form.label :preferred_currency, t("users.currency")%>
-            <%=form.select :preferred_currency, options_for_select([["EUR", "eur"], ["USD", "usd"], ["GBP", "gbp"], ["RON", "ron"]], current_user.preferred_currency), {}, {onchange: "this.form.submit()"}%>
-        <%end%>
-    <%end%> 
-    <%= button_to t("subscribers.sub_all"), subscriber_all_subscribers_path, method: :post, data: { turbo_confirm: "Are you sure you want to subscribe to ALL inventory items?" }%>
-    <%= button_to t("subscribers.unsub_all"), unsubscribe_all_subscribers_path, method: :post, data: {turbo_confirm: "Are you sure you want to unsubscribe from all?"}%>
-    <%= button_to t("auth.change_user"), edit_user_path(current_user), method: :get%>
+<div class = "settings-page">
+  <h1><%= t("actions.settings")%></h1>
+    <%# button_to t("auth.change_user"), edit_user_path(current_user), method: :get%>
+  <%= render "dashboard/preferences_form"%>
+  <%= render "dashboard/notifications"%>
+  <%#= render%>
 </div>

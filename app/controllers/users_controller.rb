@@ -2,7 +2,7 @@ class UsersController < ApplicationController
   skip_before_action :require_authentication, only: [ :new, :create ]
   before_action :set_user, only: [ :destroy, :update, :edit, :show ]
 
-  def update_currency
+  def preference_update
     if current_user.update(preferred_currency: params[:user][:preferred_currency])
       Subscription.find_each do |sub|
         new_cost = CurrencyConverter.convert(sub.cost, sub.currency, current_user.preferred_currency)
