@@ -1,6 +1,6 @@
 <div data-controller="preferences">
   <button data-action="preferences#toggle">
-    Toggle Preferences
+    <%= t("settings.preferences")%>
   </button>
   <div data-preferences-target="panel" class="hidden">
     <%= form_with model: current_user, url: preferences_update_path, method: :patch do |form|%>  

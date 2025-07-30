@@ -28,6 +28,12 @@
 #       enabled: "ON"
 
 en:
+  settings:
+    user: "Manage User"
+    notification: "Toggle notifications"
+    preferences: "Toggle preferences"
+    enable: "Enable all"
+    disable: "Disable all"
   subscribers:
     sub_all: "Subscribe to all"
     unsub_all: "Unsubscribe from all"
@@ -42,7 +48,8 @@ en:
     login: "Login"
     signup: "Create account"
     logout: "Logout"
-    change_user: "Change user name"
+    edit_user: "Edit user"
+    change_password: "Change password"
   users:
     email_address: "Email address"
     password: "Password" 
@@ -88,6 +95,8 @@ en:
       monthly: "The subscription costs %{cost} %{currency} per month."
       yearly: "The subscription costs %{cost} %{currency} per year."
     expire_description: "The subscription expires on"
+    currency: "Currency"
+    reccurence: "Reccurence"
   audit:  
     title: "List of the last 10 modifications"
     self_title: "List of modifications for"
