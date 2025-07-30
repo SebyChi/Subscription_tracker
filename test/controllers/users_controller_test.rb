@@ -201,5 +201,10 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update timezone and change timezone dependent values" do
+    patch preferences_update_path, params: {
+      user: { preferred_timezone: "Dubai" }
+    }
+    @user.reload
+    assert_match @user.preferred_timezone, "Dubai"
   end
 end
