@@ -11,7 +11,7 @@
     </div>
     <div>
       <%= form.label :preferred_language, t("users.language")%>
-      <%= form.select :preferred_language, options_for_select([["EN", "en"], ["RO", "ro"]], current_user.preferred_language )%>
+      <%= form.select :preferred_language, options_for_select(user_languages, current_user.preferred_language )%>
     </div>
     <div>
       <%= form.label :preferred_timezone, t("users.timezone")%>

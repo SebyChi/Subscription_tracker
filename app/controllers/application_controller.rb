@@ -2,6 +2,7 @@ class ApplicationController < ActionController::Base
   include Authentication
   skip_before_action :require_authentication, only: [ :main, :welcome ]
   around_action :set_time_zone
+  before_action :set_locale
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -32,5 +33,9 @@ class ApplicationController < ActionController::Base
 
   def set_time_zone(&block)
     Time.use_zone(current_user&.preferred_timezone || "UTC", &block)
+  end
+
+  def set_locale
+    I18n.locale = current_user&.preferred_language || I18n.default_locale
   end
 end

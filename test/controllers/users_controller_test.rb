@@ -207,4 +207,14 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     @user.reload
     assert_match @user.preferred_timezone, "Dubai"
   end
+
+  test "should update language and change text to selected language" do
+    patch preferences_update_path, params: {
+      user: { preferred_language: "ro" }
+    }
+    @user.reload
+    follow_redirect!
+    get settings_path
+    assert_match "Setări", response.body
+  end
 end
