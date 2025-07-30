@@ -1,5 +1,6 @@
 <div data-controller="preferences">
-  <button data-action="preferences#toggle">
+  <button data-action="preferences#toggle", class = "button-with-icon">
+    <%= image_tag "preferences_image.png", alt: "Logo", class: "icon-align"%>
     <%= t("settings.preferences")%>
   </button>
   <div data-preferences-target="panel" class="hidden">

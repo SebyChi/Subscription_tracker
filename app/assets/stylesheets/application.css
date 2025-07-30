@@ -370,10 +370,16 @@ button:hover {
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
   position: relative;
 }
-.stat-cards .card:hover {
+.card.card-items:hover {
   transform: translateY(-5px);
   box-shadow: 0 0 15px 4px var(--highlight);
   border-color: var(--highlight);
+  background-color: #37415e;
+}
+.card.card-subscriptions:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px 4px red;
+  border-color: red;
   background-color: #37415e;
 }
 
@@ -447,7 +453,16 @@ button:hover {
   font-weight: 600;
   color: var(--highlight);
 }
-
+.button-with-icon {
+  display: flex;
+  align-items: center;
+}
+.icon-align {
+  vertical-align: middle;
+  height: 48px; /* Adjust based on your text size */
+  width: auto;
+  margin-right: 1px; /* spacing between image and text */
+}
 /* Settings */
 .settings-page {
   background-color: #1e1f2b;
@@ -470,7 +485,7 @@ button:hover {
 [data-controller="preferences"] button {
   background-color: #00dbc4;
   width: 300px;
-  height: 50px;
+  height: 60px;
   padding: 12px 24px;
   font-size: 1.1rem;
   color: #1e1f2b;
