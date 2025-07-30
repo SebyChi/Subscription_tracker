@@ -16,7 +16,7 @@ class SubscribersController < ApplicationController
         Subscription.find_each do |subscription|
           subscription.subscribers.where(user_id: current_user.id).first_or_create
         end
-        redirect_to settings_path, notice: "Te-ai abonat"
+        redirect_to settings_path
       else
         redirect_to new_session_path, alert: "Failed"
       end
@@ -25,7 +25,7 @@ class SubscribersController < ApplicationController
   def unsubscribe_all
     if current_user
       current_user.subscribers.destroy_all
-      redirect_to settings_path, notice: "Te-ai dezabonat"
+      redirect_to settings_path
     else
       redirect_to new_session_path, alert: "Failed"
     end

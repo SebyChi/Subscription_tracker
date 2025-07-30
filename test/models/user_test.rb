@@ -81,4 +81,8 @@ class UserTest < ActiveSupport::TestCase
     @user3.role = "admin"
     assert_equal @user3.role, "admin"
   end
+
+  test "preferred timezone gets set to Bucharest EET when creating" do
+    assert_equal @user3.preferred_timezone, "Bucharest"
+  end
 end

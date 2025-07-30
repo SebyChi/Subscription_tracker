@@ -1,23 +1,23 @@
-  <div data-controller="preferences">
-    <button data-action="preferences#toggle">
-      Toggle Preferences
-    </button>
-    <div data-preferences-target="panel" class="hidden">
-      <%= form_with model: current_user, url: preferences_update_path, method: :patch do |form|%>  
-      <div>
-        <%=form.label :preferred_currency, t("users.currency")%>
-        <%=form.select :preferred_currency, options_for_select([["EUR", "eur"], ["USD", "usd"], ["GBP", "gbp"], ["RON", "ron"]], current_user.preferred_currency)%>
-      </div>
-      <div>
-        <%= form.label :preferred_language, t("users.language")%>
-        <%= form.select :preferred_language, options_for_select([["EN", "en"], ["RO", "ro"]], current_user.preferred_language )%>
-      </div>
-      <div>
-        <%= form.label :preferred_timezone, t("users.timezone")%>
-        <%= form.select :preferred_timezone, options_for_select([["EST","est"], ["G", "g"]], current_user.preferred_timezone)%>
-      </div>
-        <%= form.submit t("actions.save")%>
-      <%end%>
+<div data-controller="preferences">
+  <button data-action="preferences#toggle", class = "button-with-icon">
+    <%= image_tag "preferences_image.png", alt: "Logo", class: "icon-align"%>
+    <%= t("settings.preferences")%>
+  </button>
+  <div data-preferences-target="panel" class="hidden">
+    <%= form_with model: current_user, url: preferences_update_path, method: :patch do |form|%>  
+    <div>
+      <%=form.label :preferred_currency, t("users.currency")%>
+      <%=form.select :preferred_currency, options_for_select([["EUR", "eur"], ["USD", "usd"], ["GBP", "gbp"], ["RON", "ron"]], current_user.preferred_currency)%>
     </div>
+    <div>
+      <%= form.label :preferred_language, t("users.language")%>
+      <%= form.select :preferred_language, options_for_select(user_languages, current_user.preferred_language )%>
+    </div>
+    <div>
+      <%= form.label :preferred_timezone, t("users.timezone")%>
+      <%= form.select :preferred_timezone, options_for_select(user_timezones, current_user.preferred_timezone)%>
+    </div>
+      <%= form.submit t("actions.save")%>
+    <%end%>
   </div>
 </div>

@@ -199,4 +199,22 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_includes versions, version2
     refute_includes versions, version3
   end
+
+  test "should update timezone and change timezone dependent values" do
+    patch preferences_update_path, params: {
+      user: { preferred_timezone: "Dubai" }
+    }
+    @user.reload
+    assert_match @user.preferred_timezone, "Dubai"
+  end
+
+  test "should update language and change text to selected language" do
+    patch preferences_update_path, params: {
+      user: { preferred_language: "ro" }
+    }
+    @user.reload
+    follow_redirect!
+    get settings_path
+    assert_match "Setări", response.body
+  end
 end

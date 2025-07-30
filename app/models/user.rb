@@ -23,4 +23,8 @@ class User < ApplicationRecord
   after_initialize do
     self.role ||= "staff"
   end
+
+  after_initialize do
+    self.preferred_timezone ||= "Bucharest"
+  end
 end

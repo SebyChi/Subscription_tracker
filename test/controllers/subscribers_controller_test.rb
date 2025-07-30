@@ -51,7 +51,6 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to settings_path
-    assert_equal "Te-ai abonat", flash[:notice]
 
     assert @sub1.subscribers.exists?(user_id: @user.id)
     assert @sub2.subscribers.exists?(user_id: @user.id)
@@ -76,8 +75,6 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to settings_path
-
-    assert_equal "Te-ai dezabonat", flash[:notice]
 
     assert_not @sub1.subscribers.exists?(user_id: @user.id)
     assert_not @sub2.subscribers.exists?(user_id: @user.id)

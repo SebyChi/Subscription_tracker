@@ -1,7 +1,10 @@
-<div data = "preferences-controller">
-  <button action = "preferences#toggle">
-    Notifications
+<div data-controller = "preferences">
+  <button data-action = "preferences#toggle", class = "button-with-icon">
+   <%= image_tag "notification_image.png", alt: "Logo", class: "icon-align"%>
+   <%= t("settings.notification")%>
   </button>
   <div data-preferences-target = "panel" class = "hidden">
+    <%= button_to t("settings.enable"), subscriber_all_subscribers_path%>
+    <%= button_to t("settings.disable"), unsubscribe_all_subscribers_path%>
   </div>
 </div>
