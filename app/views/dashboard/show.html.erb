@@ -2,7 +2,7 @@
 <div class = "main-content dashboard-page">
   <div class = "stat-cards">
     <%= link_to items_path, class: "card-button" do%>
-    <div class = "card  card-items">
+    <div class = "card-items">
       <h1><%= t("items.name") %></h1>
       <h2><%= t("items.total")%></h2>
       <p><%= @items_count%></p>
@@ -11,7 +11,7 @@
     </div>
     <%end%>
     <%= link_to subscriptions_path, class: "card-button" do%>
-    <div class = "card card-subscriptions">
+    <div class = "card-subscriptions">
       <h1><%= t("subscriptions.name")%></h1>
       <h2><%= t("subscriptions.total")%></h2>
       <p><%= @subscriptions_count%></p>

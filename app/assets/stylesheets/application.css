@@ -359,30 +359,42 @@ button:hover {
 .card-button:hover {
   text-decoration: none;
 }
-.stat-cards .card {
+.stat-cards .card-subscriptions {
   background-color: var(--secondary-bg);
   color: var(--text-light);
   padding: 2rem;
   border-radius: 12px;
   text-align: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  /*box-shadow: 0 2px 10px rgba(255, 0, 0, 0.5);*/
+  background: linear-gradient(to bottom, rgba(255, 0, 0, 0.6), transparent 100%);
   border: 2px solid transparent;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
   position: relative;
 }
-.card.card-items:hover {
-  transform: translateY(-5px);
+.stat-cards .card-items {
+  background-color: var(--secondary-bg);
+  color: var(--text-light);
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  /*box-shadow: 0 2px 10px var(--highlight);*/
+  background: linear-gradient(to bottom, var(--highlight), transparent 100%);
+  border: 2px solid transparent;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  position: relative;
+}
+.card-items:hover {
+  transform: translateY(-5px) scale(1.05);
   box-shadow: 0 0 15px 4px var(--highlight);
   border-color: var(--highlight);
   background-color: #37415e;
 }
-.card.card-subscriptions:hover{
-  transform: translateY(-5px);
+.card-subscriptions:hover{
+  transform: translateY(-5px) scale(1.05);
   box-shadow: 0 0 15px 4px red;
   border-color: red;
-  background-color: #37415e;
+  background-color: #661f1f;
 }
-
 /* User Cards & Details */
 .user-grid {
   display: grid;
