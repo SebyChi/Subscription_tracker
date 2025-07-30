@@ -1,7 +1,6 @@
 <div class = "settings-page">
   <h1><%= t("actions.settings")%></h1>
-    <%# button_to t("auth.change_user"), edit_user_path(current_user), method: :get%>
   <%= render "dashboard/preferences_form"%>
   <%= render "dashboard/notifications"%>
-  <%#= render%>
+  <%= render "dashboard/user"%>
 </div>

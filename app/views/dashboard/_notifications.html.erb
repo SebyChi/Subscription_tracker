@@ -1,7 +1,9 @@
-<div data = "preferences-controller">
-  <button action = "preferences#toggle">
-    Notifications
+<div data-controller = "preferences">
+  <button data-action = "preferences#toggle">
+    Toggle Notifications
   </button>
   <div data-preferences-target = "panel" class = "hidden">
+    <%= button_to "Enable all", subscriber_all_subscribers_path%>
+    <%= button_to "Disable all", unsubscribe_all_subscribers_path%>
   </div>
 </div>
