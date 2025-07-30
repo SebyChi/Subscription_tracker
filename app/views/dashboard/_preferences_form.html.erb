@@ -15,7 +15,7 @@
     </div>
     <div>
       <%= form.label :preferred_timezone, t("users.timezone")%>
-      <%= form.select :preferred_timezone, options_for_select([["EST","est"], ["G", "g"]], current_user.preferred_timezone)%>
+      <%= form.select :preferred_timezone, options_for_select(user_timezones, current_user.preferred_timezone)%>
     </div>
       <%= form.submit t("actions.save")%>
     <%end%>

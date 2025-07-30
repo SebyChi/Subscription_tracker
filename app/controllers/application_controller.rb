@@ -1,6 +1,7 @@
 class ApplicationController < ActionController::Base
   include Authentication
   skip_before_action :require_authentication, only: [ :main, :welcome ]
+  around_action :set_time_zone
 
   # Only allow modern browsers supporting webp images, web push, badges, import maps, CSS nesting, and CSS :has.
   allow_browser versions: :modern
@@ -27,5 +28,9 @@ class ApplicationController < ActionController::Base
   def current_user
     return @current_user if defined?(@current_user)
     @current_user = Current.session&.user
+  end
+
+  def set_time_zone(&block)
+    Time.use_zone(current_user&.preferred_timezone || "UTC", &block)
   end
 end

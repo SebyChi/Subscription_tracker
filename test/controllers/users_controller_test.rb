@@ -199,4 +199,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_includes versions, version2
     refute_includes versions, version3
   end
+
+  test "should update timezone and change timezone dependent values" do
+  end
 end

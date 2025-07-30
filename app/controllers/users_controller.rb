@@ -4,18 +4,11 @@ class UsersController < ApplicationController
 
   def preference_update
     if current_user.update(preferred_currency: params[:user][:preferred_currency])
-      Subscription.find_each do |sub|
-        new_cost = CurrencyConverter.convert(sub.cost, sub.currency, current_user.preferred_currency)
-        sub.update_column(:base_cost, new_cost)
-      end
-      Item.find_each do |item|
-        new_cost = CurrencyConverter.convert(item.value, "RON", current_user.preferred_currency)
-        item.update_column(:base_cost, new_cost)
-      end
-      redirect_back(fallback_location: root_path)
-    else
-      redirect_back(fallback_location: root_path)
+      update_price_ranges
     end
+    current_user.update(preferred_timezone: params[:user][:preferred_timezone])
+    current_user.update(preferred_language: params[:user][:preferred_language])
+    redirect_back(fallback_location: root_path)
   end
 
   def create
@@ -60,7 +53,7 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    accepted_params = [ :email_address, :password, :user_name, :preferred_currency ]
+    accepted_params = [ :email_address, :password, :user_name, :preferred_currency, :preferred_timezone, :preferred_language ]
     accepted_params << :role if current_user&.admin?
     params.require(:user).permit(accepted_params)
   end
@@ -73,5 +66,16 @@ class UsersController < ApplicationController
 
   def set_user
     @user = User.find(params[:id])
+  end
+
+  def update_price_ranges
+    Subscription.find_each do |sub|
+      new_cost = CurrencyConverter.convert(sub.cost, sub.currency, current_user.preferred_currency)
+      sub.update_column(:base_cost, new_cost)
+    end
+    Item.find_each do |item|
+      new_cost = CurrencyConverter.convert(item.value, "RON", current_user.preferred_currency)
+      item.update_column(:base_cost, new_cost)
+    end
   end
 end
