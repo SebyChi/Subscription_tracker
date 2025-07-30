@@ -42,6 +42,7 @@ en:
   titles: 
     main_title: "Inventory <br> manager"
     welcome: "Welcome"
+    insight: "Insights"
   text:
     password_forget: "Forgot password?"
   auth:

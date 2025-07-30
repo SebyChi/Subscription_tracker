@@ -1,7 +1,9 @@
+<h1 style= "text-align:center;"><%= t("subscriptions.name")%></h1>
 
-<%= content_for :header_right do %>
-  <div class="search-bar">
-    <%= search_form_for @query, url: subscriptions_path, method: :get do |form| %>
+<div class="header-row">
+  <%= link_to t("subscriptions.add"), new_subscription_path, class: "link-hover"%>
+  <div>
+    <%= search_form_for @query, url: subscriptions_path, method: :get, class: "search-bar" do |form| %>
       <div>
         <%= form.label :name_or_category_cont, t("subscriptions.search") %>
         <%= form.search_field :name_or_category_cont, placeholder: t("subscriptions.search_params")%>
@@ -15,12 +17,6 @@
       </div>
     <% end %>
   </div>
-<% end %>
-
- <h1 style= "text-align:center;"><%= t("subscriptions.name")%></h1>
-
-<div class="header-row">
-    <%= link_to t("subscriptions.add"), new_subscription_path, class: "link-hover"%>
 </div>
 
   <div id = "Table">

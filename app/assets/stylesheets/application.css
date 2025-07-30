@@ -54,7 +54,7 @@ h1, h2, h3 {
   margin-left: auto;
   display: flex;
   justify-content: flex-end;
-  gap: 0.5rem;
+  gap: 4px;
 }
 .top-buttons,
 .button-group {
@@ -286,6 +286,7 @@ button:hover {
   color: var(--primary-bg);
   text-decoration: none;
   outline: none;
+  transform: scale(1.15);
 }
 .sidebar-item {
   display: flex;
