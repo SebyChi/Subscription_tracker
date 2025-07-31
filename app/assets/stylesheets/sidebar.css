@@ -13,48 +13,67 @@
   gap: 1.5rem;
   z-index: 100;
   overflow-y: auto;
+  /* No transform here - Flowbite manages show/hide */
 }
+
 .sidebar ul {
   list-style: none;
   padding: 0;
   margin: 0;
 }
-.sidebar ul li {
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
-.sidebar ul li:last-child {
-  margin-bottom: 0;
+
+.sidebar-icon {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
 }
-.sidebar ul li a {
+
+.sidebar-link {
   color: var(--text-light);
   font-weight: 600;
   font-size: 1.1rem;
   padding: 0.5rem 0.75rem;
   display: block;
   border-radius: 4px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  text-decoration: none;
 }
-.sidebar ul li a:hover,
-.sidebar ul li a:focus {
+
+.sidebar-link:hover,
+.sidebar-link:focus {
   background-color: var(--highlight);
   color: var(--primary-bg);
-  text-decoration: none;
+  transform: scale(1.1);
   outline: none;
-  transform: scale(1.15);
 }
-.sidebar-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.sidebar-icon {
-  width: 35px;
-  height: 35px;
-  object-fit: contain;
-}
-.sidebar-link {
+
+.sidebar-toggle-btn {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 110;
+  background: var(--secondary-bg);
   color: var(--text-light);
-  font-weight: 600;
-  font-size: 1.1rem;
-  text-decoration: none;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sidebar-toggle-btn:hover {
+  background-color: var(--highlight);
+  color: var(--primary-bg);
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
 }

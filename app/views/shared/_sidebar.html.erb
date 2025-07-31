@@ -1,27 +1,38 @@
-<nav class = "sidebar">
+<!-- Toggle button using Flowbite data attributes -->
+<button 
+  data-drawer-target="default-sidebar" 
+  data-drawer-toggle="default-sidebar" 
+  aria-controls="default-sidebar" 
+  type="button" 
+  class="sidebar-toggle-btn"
+>
+  <%= image_tag "chatgpt_image.png", alt: "Menu", class: "icon" %>
+</button>
+
+<!-- Sidebar drawer -->
+<aside id="default-sidebar" class="sidebar" aria-label="Sidebar">
   <ul>
-    <li><%= image_tag "chatgpt_image.png", alt: t("icons.menu_icon"), class: "icon"%> </li>
-    <li class = "sidebar-item">
-      <%= image_tag "items_image.png", alt: "Logo", class: "sidebar-icon"%>
-      <%= link_to t("items.name"), items_path %>
+    <li class="sidebar-item">
+      <%= image_tag "items_image.png", alt: "Items", class: "sidebar-icon" %>
+      <%= link_to t("items.name"), items_path, class: "sidebar-link" %>
     </li>
-    <li class = "sidebar-item">
-      <%= image_tag "subscription_image.png", alt: "Logo", class: "sidebar-icon"%>
-      <%= link_to t("subscriptions.name"), subscriptions_path%> 
+    <li class="sidebar-item">
+      <%= image_tag "subscription_image.png", alt: "Subscriptions", class: "sidebar-icon" %>
+      <%= link_to t("subscriptions.name"), subscriptions_path, class: "sidebar-link" %>
     </li>
-    <li class = "sidebar-item">
-      <%= image_tag "settings_image.png", alt: "Logo", class: "sidebar-icon"%>
-      <%= link_to t("actions.settings"), settings_path %>
+    <li class="sidebar-item">
+      <%= image_tag "settings_image.png", alt: "Settings", class: "sidebar-icon" %>
+      <%= link_to t("actions.settings"), settings_path, class: "sidebar-link" %>
     </li>
-    <% if current_user&.admin?%>
-      <li class = "sidebar-item">
-        <%= image_tag "users_image.png", alt: "Logo", class: "sidebar-icon"%>
-        <%= link_to t("actions.manage_users"), user_management_path%>
+    <% if current_user&.admin? %>
+      <li class="sidebar-item">
+        <%= image_tag "users_image.png", alt: "Users", class: "sidebar-icon" %>
+        <%= link_to t("actions.manage_users"), user_management_path, class: "sidebar-link" %>
       </li>
-    <%end%>
-    <li class = "sidebar-item">
-      <%= image_tag "logout_image.png", alt: "Logo", class: "sidebar-icon"%>
-      <%= link_to t("auth.logout"), destroy_session_path, method: :delete, data: { confirm: "Are you sure?" } %>
+    <% end %>
+    <li class="sidebar-item">
+      <%= image_tag "logout_image.png", alt: "Logout", class: "sidebar-icon" %>
+      <%= link_to t("auth.logout"), destroy_session_path, method: :delete, data: { confirm: "Are you sure?" }, class: "sidebar-link" %>
     </li>
   </ul>
-</nav>
+</aside>
