@@ -83,6 +83,6 @@ gem "dotenv-rails", "~> 3.1"
 
 gem "tailwindcss-rails", "~> 4.3"
 
-gem "jsbundling-rails", "~> 1.3"
+# gem "jsbundling-rails", "~> 1.3"
 
 gem "tailwindcss-ruby", "~> 4.1"

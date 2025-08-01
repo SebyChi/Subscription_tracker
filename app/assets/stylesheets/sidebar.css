@@ -5,21 +5,21 @@
   height: 100vh;
   width: 15vw;
   background-color: var(--secondary-bg);
-  padding: 2rem 1.5rem;
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
   box-sizing: border-box;
   border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
   z-index: 100;
   overflow-y: auto;
-  /* No transform here - Flowbite manages show/hide */
 }
 
-.sidebar ul {
+/* Make sure toggle doesn't overlap first element */
+.sidebar-list {
+  margin-top: 120px; /* pushes list down to avoid overlap with toggle */
   list-style: none;
   padding: 0;
-  margin: 0;
+  margin-bottom: 0;
 }
 
 .sidebar-item {
@@ -42,8 +42,8 @@
   padding: 0.5rem 0.75rem;
   display: block;
   border-radius: 4px;
-  transition: background-color 0.3s ease, transform 0.2s ease;
   text-decoration: none;
+  transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
 .sidebar-link:hover,
@@ -51,6 +51,7 @@
   background-color: var(--highlight);
   color: var(--primary-bg);
   transform: scale(1.1);
+  text-decoration: none;
   outline: none;
 }
 
@@ -59,21 +60,32 @@
   top: 1rem;
   left: 1rem;
   z-index: 110;
-  background: var(--secondary-bg);
-  color: var(--text-light);
-  padding: 0.5rem;
+  background: transparent;
+  padding: 0;
   border: none;
-  border-radius: 0.5rem;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: transform 0.3s ease;
 }
 
-.sidebar-toggle-btn:hover {
-  background-color: var(--highlight);
-  color: var(--primary-bg);
+.sidebar-toggle-btn:hover,
+.sidebar-toggle-btn:focus {
+  background-color: transparent !important; /* Prevent background on hover */
+  outline: none;
+}
+
+.sidebar-toggle-btn .toggle-icon {
+  width: 100px;
+  height: 100px;
+  transition: transform 0.3s ease;
+  background-color: transparent; /* Ensure the image itself doesn't get styled */
+}
+
+.sidebar-toggle-btn:hover .toggle-icon {
+  transform: scale(1.1) rotate(5deg);
+  background-color: transparent; /* Make sure image stays clean */
 }
 
 .icon {
-  width: 32px;
-  height: 32px;
+  width: 90px;
+  height: 90px;
 }
