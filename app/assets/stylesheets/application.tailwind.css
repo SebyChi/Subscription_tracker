@@ -1,23 +1,19 @@
-@import "tailwindcss";
-@source "../node_modules/flowbite";
-@plugin "flowbite/plugin";
-@import "flowbite/src/themes/default";
-@import "tailwindcss/preflight"
-@tailwind utilities;
 @tailwind utilities;
 
-:root {
-  --primary-bg: #1E1E2F;
-  --secondary-bg: #2A2E45;
-  --highlight: #00D1B2;
-  --text-light: #F5F7FA;
-  --border-color: #4C566A;
+@layer base {
+  :root {
+    --primary-bg: #1E1E2F;
+    --secondary-bg: #2A2E45;
+    --highlight: #00D1B2;
+    --text-light: #F5F7FA;
+    --border-color: #4C566A;
+  }
 }
-/* Base */
+
 body {
   background-color: var(--primary-bg);
   color: var(--text-light);
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   min-height: 100vh;
   font-size: 1rem;
   line-height: 1.6;
@@ -34,9 +30,9 @@ h1, h2, h3 {
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--text-light);
+  font-family: "Montserrat", sans-serif !important;
 }
 
-/* Layout */
 .header-row {
   text-align: center;
   display: flex;
@@ -501,4 +497,7 @@ button:hover {
 }
 .btn-save:hover {
   background-color: #00ccb0;
+}
+* {
+  font-family: 'Montserrat', sans-serif !important;
 }

@@ -9,10 +9,13 @@ module.exports = {
   ],
   theme: {
     extend: {
-      // Add custom colors, fonts, spacing here if needed
+      fontFamily: {
+        sans: ['Montserrat', 'sans-serif'],
+      },
     },
   },
   plugins: [
-    require('flowbite/plugin'),                // Flowbite plugin
+    require('flowbite/plugin'),
+    require('tailwindcss'),
   ],
 }
