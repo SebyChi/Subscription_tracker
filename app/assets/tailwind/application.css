@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "../stylesheets/application.tailwind.css";
+@import "../stylesheets/dashboard.css";
+@import "../stylesheets/sidebar.css";
+@tailwind utilities;

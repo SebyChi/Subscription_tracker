@@ -9,9 +9,24 @@ default: &default
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 5000
 
+sqlite3: &sqlite3
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
 development:
-  <<: *default
-  database: inventory_development
+  primary:
+    <<: *default
+    database: inventory_development
+  queue:
+    <<: *sqlite3
+    database: storage/inventory_queue.sqlite3
+    migrations_paths: db/queue_migrate
+  cache:
+    <<: *sqlite3
+    database: storage/inventory_cache.sqlite3
+    migrations_paths: db/cache_migrate
+
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".

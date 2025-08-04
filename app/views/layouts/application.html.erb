@@ -4,7 +4,7 @@
     <title><%= content_for(:title) || "Inventory A" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">  
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -19,6 +19,7 @@
 
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
   </head>
@@ -31,13 +32,13 @@
     
 
     <div id = "Anunturi">
-         <% if notice %>
-            <div class="flash notice" id="flash-notice"><%= notice %></div>
-          <% end %>
+      <% if notice %>
+        <div class="flash notice" id="flash-notice"><%= notice %></div>
+      <% end %>
 
-          <% if alert %>
-            <div class="flash alert" id="flash-alert"><%= alert %></div>
-          <% end %>
+      <% if alert %>
+        <div class="flash alert" id="flash-alert"><%= alert %></div>
+      <% end %>
     </div>
     <main>
       <%= yield %>

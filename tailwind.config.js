@@ -10,12 +10,12 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Montserrat', 'sans-serif'],
+        font: ['Montserrat', 'sans-serif'],
       },
     },
   },
   plugins: [
     require('flowbite/plugin'),
-    require('tailwindcss'),
+    require('tailwindcss')
   ],
 }
