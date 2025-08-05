@@ -16,7 +16,6 @@ module SubscriptionsHelper
 
     def subscription_type
         [
-        [ "Weekly", "weekly" ],
         [ "Monthly", "monthly" ],
         [ "Yearly", "yearly" ]
         ]

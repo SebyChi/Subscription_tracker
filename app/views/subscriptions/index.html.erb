@@ -39,7 +39,7 @@
           <td><%= subscription.category.humanize%>
           <td><%= subscription.expires_on%></td>
           <td>
-              <%= "#{subscription.base_cost} #{current_user.preferred_currency} / " +(subscription.plan_type == "weekly" ? "week" :subscription.plan_type == "monthly" ? "month" :subscription.plan_type == "yearly" ? "year" : "") %>
+              <%= "#{subscription.base_cost} #{current_user.preferred_currency} / " +(subscription.plan_type == "monthly" ? "month" :subscription.plan_type == "yearly" ? "year" : "") %>
           </td>
           <td><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
         </tr>

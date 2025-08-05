@@ -92,7 +92,6 @@ en:
     expiry_date: "Expiry date"
     notification: "Subscribed"
     price_description:
-      weekly: "The subscription costs %{cost} %{currency} per week."
       monthly: "The subscription costs %{cost} %{currency} per month."
       yearly: "The subscription costs %{cost} %{currency} per year."
     expire_description: "The subscription expires on"

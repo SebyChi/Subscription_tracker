@@ -74,16 +74,6 @@ class SubscriptionTest < ActiveSupport::TestCase
       end
   end
 
-  test "renew! update expires_on with correct interval for weekly plan type" do
-      @subscription.plan_type = "weekly"
-      old_date = Date.today
-      @subscription.expires_on = old_date
-      @subscription.save!
-      @subscription.renew!
-
-      assert_equal old_date + 1.week, @subscription.expires_on
-  end
-
   test "renew! update expires_on with correct interval for monthly plan type" do
       @subscription.plan_type = "monthly"
       old_date = Date.today
@@ -114,19 +104,17 @@ class SubscriptionTest < ActiveSupport::TestCase
   end
 
   test "monthly_subscription returns the correct monthly costs" do
-      weekly_sub = Subscription.new(plan_type: "weekly", base_cost: 10)
       yearly_sub = Subscription.new(plan_type: "yearly", base_cost: 120)
       monthly_sub = Subscription.new(plan_type: "monthly", base_cost: 15)
       daily_sub = Subscription.new(plan_type: "daily", base_cost: 5)
 
-      subscriptions = [ weekly_sub, yearly_sub, monthly_sub, daily_sub ]
+      subscriptions = [ yearly_sub, monthly_sub, daily_sub ]
 
-      expected_weekly = 10 * 4.35
       expected_yearly = 120 / 12
       expected_monthly = 15
       expected_unknown = 0
 
-      expected_total = (expected_weekly + expected_yearly + expected_monthly + expected_unknown).round(2) # 68.5
+      expected_total = (expected_yearly + expected_monthly + expected_unknown).round(2) # 68.5
 
       actual_total = Subscription.monthly_subscription(subscriptions)
 

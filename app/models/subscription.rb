@@ -34,7 +34,6 @@ class Subscription < ApplicationRecord
 
   def renew!
     new_date = case plan_type
-    when "weekly"  then expires_on + 1.week
     when "monthly" then expires_on + 1.month
     when "yearly"  then expires_on + 1.year
     end
@@ -44,7 +43,6 @@ class Subscription < ApplicationRecord
   def self.monthly_subscription (subscriptions)
     monthly_costs = subscriptions.map do |sub|
     case sub.plan_type
-    when "weekly"   then sub.base_cost.to_f * 4.35
     when "yearly"   then sub.base_cost.to_f / 12
     when "monthly"  then sub.base_cost.to_f
     else 0

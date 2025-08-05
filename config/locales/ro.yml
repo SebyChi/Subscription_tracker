@@ -62,7 +62,6 @@ ro:
     expiry_date: "Data expirării"
     notification: "Abonat"
     price_description:
-      weekly: "Abonamentul costă %{cost} %{currency} pe săptămână."
       monthly: "Abonamentul costă %{cost} %{currency} pe lună."
       yearly: "Abonamentul costă %{cost} %{currency} pe an."
     expire_description: "Abonamentul expiră pe"
