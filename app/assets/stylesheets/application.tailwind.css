@@ -265,7 +265,6 @@ button:hover {
   padding: 2rem;
   box-sizing: border-box;
   min-height: 100vh;
-  background-color: var(--primary-bg);
   color: var(--text-light);
 }
 /* User Cards & Details */
