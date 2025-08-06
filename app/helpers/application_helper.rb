@@ -44,4 +44,42 @@ module ApplicationHelper
       (image+link).html_safe
     end
   end
+
+  def breadcrumb_items
+    base = [ { name: "Dashboard", path: dashboard_path } ]
+    case controller_name
+    when "items"
+      base<<{ name: "Items", path: items_path }
+      case action_name
+      when "show"
+        base<<{ name: @item.name, path: item_path(@item) }
+      when "audit"
+        base<<{ name: @item.name, path: item_path(@item) }
+        base<<{ name: "Audit", path: audit_item_path(@item) }
+      end
+    when "subscriptions"
+      base<<{ name: "Subscriptions", path: subscriptions_path }
+      case action_name
+      when "show"
+        base<<{ name: @subscription.name, path: subscription_path(@subscription) }
+      when "audit"
+        base<<{ name: @subscription.name, path: subscription_path(@subscription) }
+        base<<{ name: "Audit", path: audit_subscription_path(@subscription) }
+      end
+    when "dashboard"
+      case action_name
+      when "settings"
+        base<<{ name: "Settings", path: settings_path }
+      when "management"
+        base<<{ name: "User management", path: user_management_path }
+      end
+    when "users"
+      case action_name
+      when "show"
+        base<<{ name: "User management", path: user_management_path }
+        base<<{ name: @user.user_name, path: user_path(@user) }
+      end
+    end
+    base
+  end
 end

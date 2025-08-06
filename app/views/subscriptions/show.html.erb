@@ -1,29 +1,27 @@
-<div>
-   <%cache @subscription do%>
-      <h1><%= @subscription.name%></h1>
-   <%end%>
-   <div id = "Informatii">
-      <%= t("subscriptions.price_description.#{@subscription.plan_type}",
-       cost: @subscription.base_cost,
-       currency: current_user.preferred_currency) %>
-         <p><%= t("subscriptions.expire_description")%> <%= @subscription.expires_on%>.</p>
-   </div>
-   <div>
-      <div class = "button-group">
-         <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover"%>
-         <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover"%>
-      </div>
+<div class = "m-4"> 
+  <%cache @subscription do%>
+    <h1><%= @subscription.name%></h1>
+  <%end%>
+  <div id = "Informatii">
+    <%= t("subscriptions.price_description.#{@subscription.plan_type}",
+      cost: @subscription.base_cost,
+      currency: current_user.preferred_currency) %>
+      <p><%= t("subscriptions.expire_description")%> <%= @subscription.expires_on%>.</p>
+    </div>
+    <div>
+        <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover"%>
+        <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover"%>
       <div class = "top-buttons">
-         <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
-         <% unless @subscription.subscribers.exists?(user_id: current_user.id) %>
-            <%=render "form_notice", subscription: @subscription %>
-         <% else %>
-            <%= button_to t("actions.unsubscribe"), subscription_subscriber_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?"} %>
-         <%end%>
+        <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
+        <% unless @subscription.subscribers.exists?(user_id: current_user.id) %>
+          <%=render "form_notice", subscription: @subscription %>
+        <% else %>
+          <%= button_to t("actions.unsubscribe"), subscription_subscriber_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?"} %>
+        <%end%>
       </div> 
-   </div>
+    </div>
+  </div>
 </div>
-
 <h2 style = "text-align:center"><%= t("audit.title")%></h2>
 
 <div id = "Table">

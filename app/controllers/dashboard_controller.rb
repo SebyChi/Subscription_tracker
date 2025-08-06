@@ -7,7 +7,7 @@ class DashboardController < ApplicationController
         @sum_subscriptions = Subscription.monthly_subscription(Subscription.all)
     end
 
-    def setting
+    def settings
     end
 
     def management
