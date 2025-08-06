@@ -36,6 +36,7 @@ ro:
     edit: "Editează"
     delete: "Șterge"
     unsubscribe: "Dezabonează-te"
+    dashboard: "Dashboard"
   items:
     name: "Produse"
     total: "Total produse: "

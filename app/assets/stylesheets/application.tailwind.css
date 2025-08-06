@@ -28,7 +28,7 @@ a:hover, #Table a:hover {
 h1, h2, h3 {
   font-weight: 700;
   margin-bottom: 1rem;
-  @apply text-4xl;
+  @apply text-3xl;
   color: var(--text-light);
   font-family: "Montserrat", sans-serif !important;
 }
@@ -39,6 +39,7 @@ h1, h2, h3 {
   justify-content: space-between;
   align-items: baseline;
   margin-bottom: 1.5rem;
+  padding: 5px;
 }
 .header-row h2, .header-row h3 {
   margin: 0;

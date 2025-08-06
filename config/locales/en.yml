@@ -66,6 +66,7 @@ en:
     edit: "Edit"
     delete: "Delete"
     unsubscribe: "Unsubscribe"
+    dashboard: "Dashboard"
   items:
     name: "Items"
     total: "Total items: "
