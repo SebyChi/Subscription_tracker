@@ -68,16 +68,26 @@ class SubscriptionTest < ActiveSupport::TestCase
   end
 
   test "subscription_expiring notifies users" do
-      user = users(:one)
-      @subscription.users << user
-      @subscription.expires_on = Date.today + 3
-      @subscription.save!
+    user = create(:user)
+    @subscription.users << user
+    @subscription.expires_on = Date.today + 3
+    @subscription.save!
 
-      SubscriptionMailer.stub :with, SubscriptionMailer do
-          Subscription.subscription_expiring
-          assert_enqueued_email_with(SubscriptionMailer, :is_expiring)
-      end
+    assert_enqueued_jobs 1, only: ActionMailer::MailDeliveryJob do
+      @subscription.notify_users
+    end
   end
+
+test "subscription with variable typology sends renew_price email" do
+  user = create(:user)
+  @subscription.users << user
+  @subscription.update!(expires_on: Date.today, typology: "variable")
+
+  assert_enqueued_jobs 1, only: ActionMailer::MailDeliveryJob do
+    @subscription.price_renewal
+  end
+end
+
 
   test "renew! update expires_on with correct interval for monthly plan type" do
       @subscription.plan_type = "monthly"

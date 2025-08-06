@@ -25,6 +25,9 @@ class Subscription < ApplicationRecord
   def self.renew_subscription
     where("expires_on = ?", Date.today).find_each do |subscription|
       subscription.renew!
+      if subscription.typology == "variable"
+        subscription.price_renewal
+      end
     end
   end
 
@@ -55,6 +58,12 @@ end
   def notify_users
     users.find_each do |user|
       SubscriptionMailer.with(subscription: self, user: user).is_expiring.deliver_later
+    end
+  end
+
+  def price_renewal
+    users.find_each do |user|
+      SubscriptionMailer.with(subscription: self, user: user).renew_price.deliver_later
     end
   end
 end
