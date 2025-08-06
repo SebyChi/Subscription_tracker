@@ -29,6 +29,7 @@
           <th><%= t("subscriptions.expiry_date")%></th>
           <th><%= t("items.price")%></th>
           <th><%= t("subscriptions.subscribed")%>?</th>
+          <th><%= t("subscriptions.typology")%></th>
         </tr>
       </thead>
 
@@ -42,9 +43,14 @@
               <%= "#{subscription.base_cost} #{current_user.preferred_currency} / " +(subscription.plan_type == "monthly" ? "month" :subscription.plan_type == "yearly" ? "year" : "") %>
           </td>
           <td><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
+          <td><%= subscription.typology&.humanize%></td>
         </tr>
         <%end%>
       </tbody>
 
     </table>
+    <%@sum_subscriptions = Subscription.monthly_subscription(@subscriptions)%>
+    <p><%= t("text.total_cost",
+      category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions, 
+      preferred_currency: current_user.preferred_currency&.humanize)%></p>
   </div>

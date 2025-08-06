@@ -5,6 +5,7 @@ class SubscriptionsController < ApplicationController
     @query = Subscription.ransack(params[:q])
     @categories = Subscription.distinct.pluck(:category).compact
     @subscriptions = filtered_subscriptions(@query.result(distinct: true))
+    @selected_category = params[:category]
   end
 
   def show; end

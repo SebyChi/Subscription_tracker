@@ -45,6 +45,7 @@ en:
     insight: "Insights"
   text:
     password_forget: "Forgot password?"
+    total_cost: "The total cost for the %{category} is %{sum_subscriptions} %{preferred_currency} per month"
   auth:
     login: "Login"
     signup: "Create account"

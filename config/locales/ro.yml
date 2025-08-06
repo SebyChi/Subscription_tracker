@@ -15,6 +15,7 @@ ro:
     welcome: "Bun venit"
   text:
     password_forget: "Ai uitat parola?"
+    total_cost: "Costul total pentru %{category} este %{sum_subscriptions} %{preferred_currency} pe luna."
   auth:
     login: "Autentificare"
     signup: "Creează cont"

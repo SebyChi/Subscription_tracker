@@ -25,6 +25,15 @@
 .sidebar-link:focus {
   @apply bg-[var(--highlight)] text-[var(--primary-bg)] scale-[1.1] no-underline outline-none;
 }
+.pulse-on-idle {
+  @apply animate-pulse;
+}
+
+.pulse-on-idle:hover,
+.pulse-on-idle:focus,
+.pulse-on-idle:active {
+  animation: none;
+}
 
 .sidebar-toggle-btn {
   @apply fixed top-[1rem] left-[1rem] z-[110] bg-transparent p-0 border-none cursor-pointer transition-transform duration-300 ease-in-out;
