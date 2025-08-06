@@ -432,14 +432,14 @@ button:hover {
 
 .forms {
   background-color: #2A2E45;
-  padding: 2rem;
+  padding: 1rem;
   border-radius: 12px;
   box-shadow: 0 0 10px rgba(0,0,0,0.3);
   max-width: 500px;
   margin: 4rem auto;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
   color: white;
   width: 100%;
   box-sizing: border-box;

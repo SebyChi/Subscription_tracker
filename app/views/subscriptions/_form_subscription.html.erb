@@ -27,5 +27,8 @@
     <%= form.label :plan_type, t("subscriptions.reccurence")%>
     <%= form.select :plan_type, options_for_select(subscription_type)%>
   </div>
+  <div class="form-group">
+    <%= form.label :typology, t("subscriptions.typology")%>
+    <%= form.select :plan_type, options_for_select(subscription_typology)%>
   <%= form.submit t("actions.save"), class: "btn-save"%>
 <%end%>

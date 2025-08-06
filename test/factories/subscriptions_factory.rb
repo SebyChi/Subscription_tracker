@@ -6,5 +6,6 @@ FactoryBot.define do
     plan_type { "monthly" }
     category { "entertainment" }
     currency { "EUR" }
+    typology { "Fixed" }
   end
 end

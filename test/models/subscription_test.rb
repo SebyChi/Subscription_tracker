@@ -21,6 +21,11 @@ class SubscriptionTest < ActiveSupport::TestCase
       assert_not @subscription.valid?
   end
 
+  test "is invalid without typology" do
+    @subscription.typology = nil
+    assert_not @subscription.valid?
+  end
+
   test "is invalid without expires_on" do
       @subscription.expires_on = nil
       assert_not @subscription.valid?

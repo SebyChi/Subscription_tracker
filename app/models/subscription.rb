@@ -1,5 +1,5 @@
 class Subscription < ApplicationRecord
-  validates :name, :cost, :expires_on, :plan_type, :category, :currency, presence: true
+  validates :name, :cost, :expires_on, :plan_type, :category, :currency, :typology, presence: true
   validates :cost, numericality: { greater_than_or_equal_to: 0 }
 
   has_many :subscribers, dependent: :destroy

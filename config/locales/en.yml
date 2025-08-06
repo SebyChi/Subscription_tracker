@@ -98,6 +98,7 @@ en:
     expire_description: "The subscription expires on"
     currency: "Currency"
     reccurence: "Reccurence"
+    typology: "Typology"
   audit:  
     title: "List of the last 10 modifications"
     self_title: "List of modifications for"

@@ -65,6 +65,11 @@ module ApplicationHelper
       when "audit"
         base<<{ name: @subscription.name, path: subscription_path(@subscription) }
         base<<{ name: "Audit", path: audit_subscription_path(@subscription) }
+      when "new"
+        base<<{ name: "New subscription", path: new_subscription_path }
+      when "edit"
+        base<<{ name: @subscription.name, path: subscription_path(@subscription) }
+        base<<{ name: "Edit", path: edit_subscription_path(@subscription) }
       end
     when "dashboard"
       case action_name

@@ -29,4 +29,11 @@ module SubscriptionsHelper
         [ "GBP", "gbp" ]
         ]
     end
+
+    def subscription_typology
+      [
+        [ "Fixed", "fixed" ],
+        [ "Variable", "variable" ]
+      ]
+    end
 end

@@ -12,7 +12,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
         category: "entertainment",
         expires_on: Date.today + 30,
         plan_type: "monthly",
-        currency: "USD"
+        currency: "USD",
+        typology: "Fixed"
       }
     }
     @invalid_subscription_params = {

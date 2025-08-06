@@ -68,6 +68,7 @@ ro:
     expire_description: "Abonamentul expiră pe"
     currency: "Monedă"
     reccurence: "Recurență"
+    typology: "Tipologie"
   audit:  
     title: "Lista ultimelor 10 modificări"
     self_title: "Lista modificărilor pentru"
