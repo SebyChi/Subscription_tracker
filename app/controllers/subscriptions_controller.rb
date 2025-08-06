@@ -14,7 +14,6 @@ class SubscriptionsController < ApplicationController
   def create
     @subscription = Subscription.new(subscription_params)
     assign_base_cost
-
     if @subscription.save
       redirect_to @subscription
     else

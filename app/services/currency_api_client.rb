@@ -9,7 +9,10 @@ class CurrencyApiClient
     cache_key = "exchange_rates_#{base_currency.upcase}"
 
     Rails.cache.fetch(cache_key, expires_in: 6.hours) do
+      puts "Fetching rates for #{base_currency}"
       api_key = Rails.application.credentials[:exchange_api_key] || ENV["RAILS_ENV"]
+      puts "API key present: #{!api_key.blank?}"
+
       raise "Missing EXCHANGE_API_KEY" if api_key.blank?
 
       response = get("/#{api_key}/latest/#{base_currency}")
