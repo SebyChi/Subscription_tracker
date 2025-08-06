@@ -16,15 +16,18 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
 
   </head>
 
   <body class = "font-sans">
-  <% unless ([ "sessions", "users"].include?(controller_name) || (controller_name == "dashboard" && action_name == "show")) %>
-    <%= render "shared/top_buttons" %>
+  <% unless (
+    [ "sessions", "users"].include?(controller_name) || 
+    (["items", "subscriptions"].include?(controller_name) && 
+    ["audit", "edit", "new", "show"].include?(action_name))) 
+  %>
+    <%= render "shared/sidebar" %>
   <% end %>
 
     
