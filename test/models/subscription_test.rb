@@ -4,7 +4,7 @@ class SubscriptionTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
   include ActionMailer::TestHelper
   def setup
-    @subscription = build(:subscription, cost: 100, currency: "RON")
+    @subscription = build(:subscription, cost: 100, currency: "RON", base_cost: 100)
     @month = create(:monthly_expense)
   end
 
@@ -112,13 +112,14 @@ end
   end
 
   test "renew_subscription calls renew! on subscriptions expiring today" do
-      @subscription.expires_on = Date.today
-      @subscription.base_cost=100
-      @subscription.save!
+    Subscription.skip_callback(:commit, :after, :check_renewal)
+    @subscription.expires_on = Date.today
+    @subscription.base_cost=100
+    @subscription.save!
 
-      Subscription.any_instance.expects(:renew!).once
+    Subscription.any_instance.expects(:renew!).once
 
-      Subscription.renew_subscription
+    Subscription.renew_subscription
   end
 
   test "monthly_subscription returns the correct monthly costs" do

@@ -17,7 +17,7 @@ class MonthlyExpense < ApplicationRecord
   def self.update_price(subscription)
     current_month = Date.today.strftime("%B %Y")
     expense = MonthlyExpense.find_by(month: current_month)
-    expense.total_paid += subscription.base_cost
-    expense.save!
+    expense&.total_paid += subscription.base_cost
+    expense&.save!
   end
 end

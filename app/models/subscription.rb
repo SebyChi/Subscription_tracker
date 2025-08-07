@@ -8,6 +8,8 @@ class Subscription < ApplicationRecord
 
   has_paper_trail
 
+  after_commit :check_renewal, on: :create
+
   def self.ransackable_attributes(auth_object = nil)
     [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology", "base_cost" ]
   end
@@ -23,7 +25,7 @@ class Subscription < ApplicationRecord
   end
 
   def self.renew_subscription
-    where("expires_on = ?", Date.today).find_each do |subscription|
+    where("expires_on = ?", Date.current).find_each do |subscription|
       subscription.renew!
       MonthlyExpense.update_price(subscription)
       if subscription.typology == "variable"
@@ -66,5 +68,10 @@ end
     users.find_each do |user|
       SubscriptionMailer.with(subscription: self, user: user).renew_price.deliver_later
     end
+  end
+
+  private
+  def check_renewal
+    Subscription.renew_subscription
   end
 end
