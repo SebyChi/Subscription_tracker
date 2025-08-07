@@ -25,6 +25,7 @@ class Subscription < ApplicationRecord
   def self.renew_subscription
     where("expires_on = ?", Date.today).find_each do |subscription|
       subscription.renew!
+      MonthlyExpense.update_price(subscription)
       if subscription.typology == "variable"
         subscription.price_renewal
       end
