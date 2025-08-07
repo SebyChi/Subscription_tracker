@@ -7,7 +7,7 @@
     class="sidebar-toggle-btn pulse-on-idle "
   >
     <%= image_tag "chatgpt_image.png", alt: "Menu", class: "icon toggle-icon" %>
-  </button>
+</button>
 <aside id="default-sidebar" class="sidebar transition-transform left-0 top-0 -translate-x-full bg-base-300" aria-label="Sidebar">
   <ul class="sidebar-list">
     <li class="sidebar-item">
@@ -25,8 +25,7 @@
       </li>
     <% end %>
     <li class="sidebar-item">
-      <%= image_tag "logout_image.png", alt: "Logout", class: "sidebar-icon" %>
-      <%= link_to t("auth.logout"), destroy_session_path, method: :delete, data: { confirm: "Are you sure?" }, class: "sidebar-link" %>
+      <%= logout %>
     </li>
   </ul>
 </aside>

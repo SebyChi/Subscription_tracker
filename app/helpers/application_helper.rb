@@ -45,6 +45,12 @@ module ApplicationHelper
     end
   end
 
+  def logout
+    image = image_tag "logout_image.png", alt: "Logout", class: "sidebar-icon"
+    link = link_to t("auth.logout"), destroy_session_path, method: :delete, data: { confirm: "Are you sure?" }, class: "sidebar-link"
+    (image+link).html_safe
+  end
+
   def breadcrumb_items
     base = [ { name: "Dashboard", path: dashboard_path } ]
     case controller_name

@@ -179,6 +179,16 @@ button:hover {
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+.sorter{
+  background-color: var(--highlight);
+  color: var(--primary-bg) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.sorter:hover {
+  text-decoration: none !important;
+}
 #Table tr:nth-child(even) {
   background-color: var(--primary-bg);
 }

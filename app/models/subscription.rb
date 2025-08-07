@@ -9,7 +9,7 @@ class Subscription < ApplicationRecord
   has_paper_trail
 
   def self.ransackable_attributes(auth_object = nil)
-    [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology" ]
+    [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology", "base_cost" ]
   end
 
   def self.ransackable_associations(auth_object = nil)

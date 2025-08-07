@@ -21,12 +21,22 @@
     <table>
       <thead>
         <tr>
-          <th><%= t("items.name_table")%></th>
-          <th><%= t("items.category")%></th>
-          <th><%= t("subscriptions.expiry_date")%></th>
-          <th><%= t("items.price")%></th>
-          <th><%= t("subscriptions.subscribed")%>?</th>
-          <th><%= t("subscriptions.typology")%></th>
+          <th onclick="location.href='<%= sort_url(@query, :name, {} )%>'">
+            <%= t("items.name_table") %>
+          </th>
+          <th onclick="location.href='<%= sort_url(@query, :category)%>'">
+            <%= t("items.category")%>
+          </th>
+          <th onclick="location.href='<%= sort_url(@query, :expires_on)%>'">
+            <%= t("subscriptions.expiry_date")%>
+          </th>
+          <th onclick="location.href='<%= sort_url(@query, :base_cost)%>'">
+            <%= t("items.price")%>
+          </th>
+          <th><%= t("subscriptions.subscribed")%></th>
+          <th onclick="location.href='<%= sort_url(@query, :typology)%>'">
+            <%= t("subscriptions.typology")%>
+          </th>
         </tr>
       </thead>
 
