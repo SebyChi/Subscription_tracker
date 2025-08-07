@@ -86,6 +86,7 @@ en:
     purchased_on: "Purchase date"
     purchase_statement: "The product was bought at"
     price_statement: "The price for the product was"
+    created_at: "Created at"
   subscriptions: 
     name: "Subscriptions"
     total: "Total subscriptions"

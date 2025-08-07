@@ -55,6 +55,7 @@ ro:
     purchased_on: "Data achiziției"
     purchase_statement: "Produsul a fost cumpărat la"
     price_statement: "Prețul produsului a fost"
+    created_at: "Creat la data"
   subscriptions: 
     name: "Abonamente"
     total: "Total abonamente"

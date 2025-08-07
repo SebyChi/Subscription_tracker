@@ -46,7 +46,8 @@ class ItemTest < ActiveSupport::TestCase
     test "ransackable attributes" do
         expected_attributes = [
             "amount", "category", "created_at", "id", "name",
-            "purchased_on", "serial_number", "updated_at", "value"
+            "purchased_on", "serial_number", "updated_at", "value",
+            "base_cost"
     ]
         assert_equal expected_attributes, Item.ransackable_attributes
     end

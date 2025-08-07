@@ -12,7 +12,7 @@ class Item < ApplicationRecord
   end
 
   def self.ransackable_attributes(auth_object = nil)
-    [ "amount", "category", "created_at", "id", "name", "purchased_on", "serial_number", "updated_at", "value" ]
+    [ "amount", "category", "created_at", "id", "name", "purchased_on", "serial_number", "updated_at", "value", "base_cost" ]
   end
 
   def self.ransackable_associations(auth_object = nil)
