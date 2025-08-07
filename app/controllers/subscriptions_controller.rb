@@ -4,8 +4,10 @@ class SubscriptionsController < ApplicationController
   def index
     @query = Subscription.ransack(params[:q])
     @categories = Subscription.distinct.pluck(:category).compact
+    @typologies = Subscription.distinct.pluck(:typology).compact
     @subscriptions = filtered_subscriptions(@query.result(distinct: true))
     @selected_category = params[:category]
+    @selected_typology = params[:typology]
   end
 
   def show; end

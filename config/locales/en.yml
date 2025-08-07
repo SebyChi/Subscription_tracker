@@ -45,6 +45,7 @@ en:
     insight: "Insights"
   text:
     password_forget: "Forgot password?"
+    filter: "Filter"
     total_cost: "The total cost for the %{category} is %{sum_subscriptions} %{preferred_currency} per month"
   auth:
     login: "Login"
@@ -76,6 +77,7 @@ en:
     search_params: "Search by name, category or serial number"
     category_filter: "Filter by category"
     all_category: "All Categories"
+    all_typology: "All Typologies"
     add: "Add a new item"
     name_table: "Name"
     serial: "Serial number"

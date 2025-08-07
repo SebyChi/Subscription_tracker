@@ -57,7 +57,7 @@ class SubscriptionTest < ActiveSupport::TestCase
   test "ransackable attributes" do
       expected_attributes = [
           "name", "cost", "expires_on", "category",
-          "plan_type", "currency"
+          "plan_type", "currency", "typology"
       ]
       assert_equal expected_attributes, Subscription.ransackable_attributes
   end
