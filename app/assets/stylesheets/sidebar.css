@@ -1,91 +1,46 @@
 .sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 15vw;
-  background-color: var(--secondary-bg);
-  padding: 2rem 1.5rem 1.5rem 1.5rem;
-  box-sizing: border-box;
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  z-index: 100;
-  overflow-y: auto;
+  @apply fixed top-0 left-0 h-screen w-[15vw] bg-[var(--secondary-bg)] p-[2rem_1.5rem_1.5rem_1.5rem] box-border border-r border-[var(--border-color)] flex flex-col z-[100] overflow-y-auto;
 }
 
 /* Make sure toggle doesn't overlap first element */
 .sidebar-list {
-  margin-top: 120px; /* pushes list down to avoid overlap with toggle */
-  list-style: none;
-  padding: 0;
-  margin-bottom: 0;
+  @apply mt-[120px] list-none p-0 mb-0;
 }
 
 .sidebar-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
+  @apply flex items-center gap-[0.75rem] mb-[1rem];
 }
 
 .sidebar-icon {
-  width: 35px;
-  height: 35px;
-  object-fit: contain;
+  @apply w-[35px] h-[35px] object-contain;
 }
 
 .sidebar-link {
-  color: var(--text-light);
-  font-weight: 600;
-  font-size: 1.1rem;
-  padding: 0.5rem 0.75rem;
-  display: block;
-  border-radius: 4px;
-  text-decoration: none;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  @apply text-[var(--text-light)] font-semibold text-[1.1rem] pt-[0.5rem] pr-[0.75rem] pb-[0.5rem] pl-[0.75rem] block rounded-[4px] no-underline transition-transform duration-300 ease-in-out;
 }
 
 .sidebar-link:hover,
 .sidebar-link:focus {
-  background-color: var(--highlight);
-  color: var(--primary-bg);
-  transform: scale(1.1);
-  text-decoration: none;
-  outline: none;
+  @apply bg-[var(--highlight)] text-[var(--primary-bg)] scale-[1.1] no-underline outline-none;
 }
 
 .sidebar-toggle-btn {
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
-  z-index: 110;
-  background: transparent;
-  padding: 0;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.3s ease;
+  @apply fixed top-[1rem] left-[1rem] z-[110] bg-transparent p-0 border-none cursor-pointer transition-transform duration-300 ease-in-out;
 }
 
 .sidebar-toggle-btn:hover,
 .sidebar-toggle-btn:focus {
-  background-color: transparent !important; /* Prevent background on hover */
-  outline: none;
+  @apply bg-transparent outline-none;
 }
 
 .sidebar-toggle-btn .toggle-icon {
-  width: 100px;
-  height: 100px;
-  transition: transform 0.3s ease;
-  background-color: transparent; /* Ensure the image itself doesn't get styled */
+  @apply w-[100px] h-[100px] transition-transform duration-300 ease-in-out bg-transparent;
 }
 
 .sidebar-toggle-btn:hover .toggle-icon {
-  transform: scale(1.1) rotate(5deg);
-  background-color: transparent; /* Make sure image stays clean */
+  @apply scale-[1.1] rotate-[5deg] bg-transparent;
 }
 
 .icon {
-  width: 90px;
-  height: 90px;
+  @apply w-[90px] h-[90px];
 }
