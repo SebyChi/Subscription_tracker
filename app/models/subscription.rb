@@ -34,10 +34,6 @@ class Subscription < ApplicationRecord
     end
   end
 
-  def self.calculate_base_cost (preferred_currency, subscription, rates: nil)
-    subscription.base_cost = CurrencyConverter.convert(subscription.cost, subscription.currency, preferred_currency, rates: rates)
-  end
-
   def renew!
     new_date = case plan_type
     when "monthly" then expires_on + 1.month
@@ -46,17 +42,14 @@ class Subscription < ApplicationRecord
     update!(expires_on: new_date) if new_date
   end
 
-  def self.monthly_subscription (subscriptions)
-    monthly_costs = subscriptions.map do |sub|
-    case sub.plan_type
-    when "yearly"   then sub.base_cost.to_f / 12
-    when "monthly"  then sub.base_cost.to_f
-    else 0
+  def convert_monthly
+    case self.plan_type
+    when "yearly"
+      self.base_cost = self.cost.to_f / 12
+    when "monthly"
+      self.base_cost = self.cost.to_f
     end
   end
-  return 0 if monthly_costs.empty?
-  monthly_costs.sum.round(2)
-end
 
   def notify_users
     users.find_each do |user|

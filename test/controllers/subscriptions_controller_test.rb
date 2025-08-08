@@ -89,7 +89,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update with valid params" do
-    Subscription.stubs(:calculate_base_cost).returns(true)
+    Subscription.stubs(:convert_monthly).returns(true)
 
     patch subscription_path(@subscription), params: @valid_subscription_params
 
@@ -101,7 +101,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not update with invalid params" do
-    Subscription.stubs(:calculate_base_cost).returns(true)
+    Subscription.stubs(:convert_monthly).returns(true)
 
     patch subscription_path(@subscription), params: @invalid_subscription_params
 

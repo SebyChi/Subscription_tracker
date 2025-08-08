@@ -23,10 +23,8 @@ module SubscriptionsHelper
 
     def subscription_currency
         [
-        [ "RON", "ron" ],
         [ "EUR", "eur" ],
-        [ "USD", "usd" ],
-        [ "GBP", "gbp" ]
+        [ "USD", "usd" ]
         ]
     end
 

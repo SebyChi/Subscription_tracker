@@ -47,14 +47,6 @@ class SubscriptionTest < ActiveSupport::TestCase
       assert_not @subscription.valid?
   end
 
-  test "calculate_base_cost converts cost to preferred currency" do
-      preferred_currency = "EUR"
-      @subscription.cost = 190
-      test_rates = { "EUR" => 0.21 }
-      Subscription.calculate_base_cost(preferred_currency, @subscription, rates: test_rates)
-      assert_equal 39.9, @subscription.base_cost
-  end
-
   test "ransackable attributes" do
       expected_attributes = [
           "name", "cost", "expires_on", "category",
@@ -122,26 +114,16 @@ end
     Subscription.renew_subscription
   end
 
-  test "monthly_subscription returns the correct monthly costs" do
-      yearly_sub = Subscription.new(plan_type: "yearly", base_cost: 120)
-      monthly_sub = Subscription.new(plan_type: "monthly", base_cost: 15)
-      daily_sub = Subscription.new(plan_type: "daily", base_cost: 5)
-
-      subscriptions = [ yearly_sub, monthly_sub, daily_sub ]
-
-      expected_yearly = 120 / 12
-      expected_monthly = 15
-      expected_unknown = 0
-
-      expected_total = (expected_yearly + expected_monthly + expected_unknown).round(2) # 68.5
-
-      actual_total = Subscription.monthly_subscription(subscriptions)
-
-      assert_equal expected_total, actual_total
+  test "convert monthly calculates cost correctly for monthly" do
+    @subscription.plan_type = "monthly"
+    @subscription.convert_monthly
+    assert_equal @subscription.base_cost, 100
   end
 
-  test "monthly_subscription returns 0 for empty subscriptions" do
-      actual_total = Subscription.monthly_subscription([])
-      assert_equal 0, actual_total
+  test "convert monthly calculates cost correcty for yearly" do
+    @subscription.plan_type = "yearly"
+    @subscription.cost = 12
+    @subscription.convert_monthly
+    assert_equal @subscription.base_cost, 1
   end
 end

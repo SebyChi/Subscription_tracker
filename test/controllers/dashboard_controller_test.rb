@@ -37,7 +37,7 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
   test "should calculate the base cost of all subscriptions" do
     get dashboard_path
 
-    expected_val = Subscription.monthly_subscription(Subscription.all)
+    expected_val = Subscription.sum(:base_cost)
 
     assert_equal expected_val, assigns(:sum_subscriptions)
   end

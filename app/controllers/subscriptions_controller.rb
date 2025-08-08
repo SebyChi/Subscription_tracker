@@ -16,7 +16,7 @@ class SubscriptionsController < ApplicationController
 
   def create
     @subscription = Subscription.new(subscription_params)
-    assign_base_cost
+    @subscription.convert_monthly
     if @subscription.save
       redirect_to @subscription
     else
@@ -26,7 +26,7 @@ class SubscriptionsController < ApplicationController
 
   def update
     @subscription.assign_attributes(subscription_params)
-    assign_base_cost
+    @subscription.convert_monthly
     if @subscription.save
       redirect_to @subscription
     else
@@ -47,10 +47,6 @@ class SubscriptionsController < ApplicationController
 
   def subscription_params
     params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology)
-  end
-
-  def assign_base_cost
-    @subscription.base_cost = Subscription.calculate_base_cost(current_user.preferred_currency, @subscription)
   end
 
   def filtered_subscriptions(subscriptions)
