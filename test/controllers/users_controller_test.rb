@@ -47,11 +47,9 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
       }
 
       @user.reload
-      @subscription.reload
       @item.reload
 
       assert_equal "GBP", @user.preferred_currency
-      assert_equal 200, @subscription.base_cost
       assert_equal 100, @item.base_cost
 
       assert_response :redirect

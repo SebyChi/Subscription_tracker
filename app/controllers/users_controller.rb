@@ -70,17 +70,9 @@ class UsersController < ApplicationController
   end
 
   def update_price_ranges
-    Subscription.find_each do |sub|
-      new_cost = CurrencyConverter.convert(sub.cost, sub.currency, current_user.preferred_currency)
-      sub.update_column(:base_cost, new_cost)
-    end
     Item.find_each do |item|
       new_cost = CurrencyConverter.convert(item.value, "RON", current_user.preferred_currency)
       item.update_column(:base_cost, new_cost)
-    end
-    MonthlyExpense.find_each do |month|
-      new_cost = CurrencyConverter.convert(month.total_paid, @currency, current_user.preferred_currency)
-      month.update_column(:total_paid, new_cost)
     end
   end
 end

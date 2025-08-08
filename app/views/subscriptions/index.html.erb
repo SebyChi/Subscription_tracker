@@ -56,8 +56,10 @@
       </tbody>
 
     </table>
-    <%@sum_subscriptions = @subscriptions&.sum(:base_cost)%>
-    <p><%= t("text.total_cost",
-      category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions, 
-      preferred_currency: current_user.preferred_currency&.humanize)%></p>
+    <%@sum_subscriptions_eur = @subscriptions&.where(currency: "eur")&.sum(:base_cost)%>
+    <%@sum_subscriptions_usd = @subscriptions&.where(currency: "usd")&.sum(:base_cost)%>
+    <p><%= t("text.total_cost_euro",
+      category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions_eur, )%></p>
+    <p><%= t("text.total_cost_usd",
+      category: @selected_category&.humanize, sum_subscriptions: @sum_subscriptions_usd)%></p>
   </div>

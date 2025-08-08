@@ -37,10 +37,14 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
   test "should calculate the base cost of all subscriptions" do
     get dashboard_path
 
-    expected_val = Subscription.sum(:base_cost)
+    expected_val = 0
+    Subscription.find_each do |sub|
+      expected_val += CurrencyConverter.convert(sub.base_cost.to_f, sub.currency, @user.preferred_currency)
+    end
 
     assert_equal expected_val, assigns(:sum_subscriptions)
   end
+
 
   test "should take me to settings page" do
     get settings_path

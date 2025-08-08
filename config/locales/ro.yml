@@ -16,7 +16,8 @@ ro:
   text:
     password_forget: "Ai uitat parola?"
     filter: "Filtrare"
-    total_cost: "Costul total pentru %{category} este %{sum_subscriptions} %{preferred_currency} pe luna."
+    total_cost_usd: "Costul total pentru %{category} este %{sum_subscriptions} usd pe luna"
+    total_cost_euro: "Costul total pentru %{category} este %{sum_subscriptions} euro pe luna"
   auth:
     login: "Autentificare"
     signup: "Creează cont"

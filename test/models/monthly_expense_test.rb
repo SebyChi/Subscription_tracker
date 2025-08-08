@@ -40,14 +40,20 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
 
-  test "current month gets added the correct amount for subscription" do
+  test "current month gets added the correct converted amount for subscription" do
     @subscription.expires_on = Date.today
     @subscription.base_cost = 100
+    @subscription.currency = "USD"
     @subscription.save!
+
     @month.total_paid = 0
     @month.save!
-    Subscription.renew_subscription
+
+    CurrencyConverter.stub :convert, 90.0 do
+      Subscription.renew_subscription
+    end
+
     @month.reload
-    assert_equal @month.total_paid, 100
+    assert_equal 90.0, @month.total_paid
   end
 end
