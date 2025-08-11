@@ -2,7 +2,6 @@
   @apply fixed top-0 left-0 h-screen w-[15vw] bg-[var(--secondary-bg)] p-[2rem_1.5rem_1.5rem_1.5rem] box-border border-r border-[var(--border-color)] flex flex-col z-[100] overflow-y-auto;
 }
 
-/* Make sure toggle doesn't overlap first element */
 .sidebar-list {
   @apply mt-[120px] list-none p-0 mb-0;
 }

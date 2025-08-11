@@ -71,7 +71,6 @@ h1, h2, h3 {
   right: 1rem;
 }
 
-/* Forms */
 label {
   color: var(--text-light);
   font-weight: 600;
@@ -110,7 +109,6 @@ textarea:focus {
   gap: 1rem;
 }
 
-/* Buttons */
 input[type="submit"],
 button {
   background-color: var(--highlight);
@@ -154,7 +152,6 @@ button:hover {
   background-color: #00B89C;
 }
 
-/* Tables */
 #Table {
   overflow-x: auto;
   margin-top: 20px;
@@ -195,7 +192,6 @@ button:hover {
   border-radius: 8px;
 }
 
-/* Icons */
 .top-corner-icon {
   position: fixed;
   top: 1rem;
@@ -259,7 +255,6 @@ button:hover {
   outline: none;
 }
 
-/* Main Content & Dashboard */
 .main-content {
   text-align: center;
   padding: 2rem;
@@ -267,7 +262,7 @@ button:hover {
   min-height: 100vh;
   color: var(--text-light);
 }
-/* User Cards & Details */
+
 .user-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -344,11 +339,11 @@ button:hover {
 }
 .icon-align {
   vertical-align: middle;
-  height: 48px; /* Adjust based on your text size */
+  height: 48px; 
   width: auto;
-  margin-right: 1px; /* spacing between image and text */
+  margin-right: 1px; 
 }
-/* Settings */
+
 .settings-page {
   background-color: #1e1f2b;
   color: #ffffff;
