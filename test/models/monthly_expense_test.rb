@@ -30,15 +30,22 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
     assert_not @month.valid?
   end
 
-  test "new month created a month with the correct name and year" do
+  test "creates a new month with correct name/year and sums yearly subscription costs" do
+    MonthlyExpense.delete_all
+
+    yearly1 = create(:subscription, plan_type: "yearly", base_cost: 100, currency: "RON")
+    yearly2 = create(:subscription, plan_type: "yearly", base_cost: 50, currency: "RON")
+
     Date.stub :today, Date.new(2025, 8, 1) do
       MonthlyExpense.new_month
     end
-    expected_month_year = Date.today.strftime("%B %Y")
-    assert_equal MonthlyExpense.last.month, expected_month_year
-    assert_equal MonthlyExpense.last.total_paid, 0
-  end
 
+    expected_month_year = "August 2025"
+    expense = MonthlyExpense.last.reload
+
+    assert_equal expected_month_year, expense.month
+    assert_equal 150.0, expense.total_paid
+  end
 
   test "current month gets added the correct converted amount for subscription" do
     @subscription.expires_on = Date.today

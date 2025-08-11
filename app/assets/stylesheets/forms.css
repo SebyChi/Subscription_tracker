@@ -46,7 +46,7 @@ textarea:focus {
 
 input[type="submit"],
 button {
-  @apply bg-[var(--highlight)] text-[var(--primary-bg)] border-none p-[10px_16px] font-semibold rounded-sm cursor-pointer min-w-[100px] w-auto;
+  @apply bg-[var(--highlight)] text-[var(--primary-bg)] border-none p-[10px_16px] font-semibold  text-sm rounded-sm cursor-pointer min-w-[100px] w-auto;
   transition: background-color 0.3s ease;
 }
 

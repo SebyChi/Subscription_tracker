@@ -12,6 +12,11 @@ class MonthlyExpense < ApplicationRecord
       current_month_year = Date.today.strftime("%B %Y")
       MonthlyExpense.create!(month: current_month_year, total_paid: 0)
     end
+    Subscription.where("plan_type = ?", "yearly").find_each do |sub|
+      expense = MonthlyExpense.last
+      expense.total_paid += CurrencyConverter.convert(sub.base_cost, sub.currency, "RON")
+      expense.save!
+    end
   end
 
   def self.update_price(subscription)
