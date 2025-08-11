@@ -63,3 +63,16 @@
     <p><%= t("text.total_cost_usd",
       category: @selected_category&.humanize, sum_subscriptions: @sum_subscriptions_usd)%></p>
   </div>
+<h2>Subscription Costs by Category</h2>
+<div class="bg-gray-900 p-4 rounded-lg shadow-md">
+  <%= pie_chart @chart_data,
+        donut: true,
+        legend: "bottom",
+        library: {
+            backgroundColor: "red",
+          }
+         %>
+</div>
+
+
+

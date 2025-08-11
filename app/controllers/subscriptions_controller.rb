@@ -2,6 +2,8 @@ class SubscriptionsController < ApplicationController
   before_action :set_subscription, only: %i[ show edit update destroy audit ]
 
   def index
+    @subs = Subscription.all
+    @chart_data = @subs.group(:category).sum(:base_cost)
     @query = Subscription.ransack(params[:q])
     @categories = Subscription.distinct.pluck(:category).compact
     @typologies = Subscription.distinct.pluck(:typology).compact
