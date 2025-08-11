@@ -1,0 +1,26 @@
+.btn-save {
+  @apply w-full bg-[#00E6C3] text-[#1E2235] font-bold border-none p-[0.75rem] rounded-lg cursor-pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-save:hover {
+  @apply bg-[#00ccb0];
+}
+
+.button-with-icon {
+  @apply flex items-center;
+}
+
+.edit-delete-button {
+  @apply flex justify-between items-baseline;
+}
+.top-buttons,
+.button-group {
+  @apply flex justify-between gap-[1rem] p-[2rem];
+}
+.button-group {
+  @apply justify-end absolute top-[1rem] right-[1rem];
+}
+.back-button {
+  @apply absolute top-[1rem] right-[1rem];  
+}

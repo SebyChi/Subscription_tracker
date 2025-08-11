@@ -1,0 +1,30 @@
+.top-corner-icon {
+  @apply fixed top-[1rem] left-[1rem] w-[100px] h-[100px] cursor-default z-[1000] justify-center items-center flex;
+}
+
+.icon {
+  @apply w-[100px] h-[100px] rounded-lg block;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.icon-small {
+  @apply w-[25px] h-[25px] rounded-lg inline-block align-middle;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.image-button {
+  @apply bg-none border-none p-0;
+}
+
+.image-button:hover .icon {
+  @apply scale-105 shadow-[0_4px_12px_rgba(0,0,0,0.2)] opacity-[0.9];
+}
+
+.image-button:hover,
+.image-button:focus {
+  @apply outline-none shadow-none bg-none;
+}
+
+.icon-align {
+  @apply align-middle h-[48px] w-auto mr-[1px];
+}

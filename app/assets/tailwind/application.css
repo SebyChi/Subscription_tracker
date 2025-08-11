@@ -2,4 +2,11 @@
 @import "../stylesheets/application.tailwind.css";
 @import "../stylesheets/dashboard.css";
 @import "../stylesheets/sidebar.css";
+@import "../stylesheets/table.css";
+@import "../stylesheets/user_cards.css";
+@import "../stylesheets/data_controller.css";
+@import "../stylesheets/forms.css";
+@import "../stylesheets/search_bar.css";
+@import "../stylesheets/image.css";
+@import "../stylesheets/buttons.css";
 @tailwind utilities;

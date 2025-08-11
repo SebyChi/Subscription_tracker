@@ -16,7 +16,7 @@
         <h2><%= t("subscriptions.total")%></h2>
         <p><%= @subscriptions_count%></p>
         <h2><%= t("subscriptions.total_cost")%></h2>
-        <p><%= @sum_subscriptions%> <%= current_user.preferred_currency%>/month</p>
+        <p><%= @sum_subscriptions.to_f.round(2)%> <%= current_user.preferred_currency%>/month</p>
       </div>
       <%end%>
     </div>
