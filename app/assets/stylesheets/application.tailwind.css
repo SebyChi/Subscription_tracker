@@ -1,23 +1,20 @@
-:root {
-  --primary-bg: #1E1E2F;
-  --secondary-bg: #2A2E45;
-  --highlight: #00D1B2;
-  --text-light: #F5F7FA;
-  --border-color: #4C566A;
+@layer base {
+  :root {
+    --primary-bg: #1E1E2F;
+    --secondary-bg: #2A2E45;
+    --highlight: #00D1B2;
+    --text-light: #F5F7FA;
+    --border-color: #4C566A;
+    --font-sans: 'Montserrat', sans-serif;
+  }
 }
 
-/* Utility */
-.alert {
-  opacity: 1;
-  transition: opacity 0.6s;
-}
-/* Base */
 body {
   background-color: var(--primary-bg);
   color: var(--text-light);
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-sans);
   min-height: 100vh;
-  font-size: 1rem;
+  font-size: 1.5rem;
   line-height: 1.6;
 }
 a, #Table a {
@@ -32,9 +29,9 @@ h1, h2, h3 {
   font-weight: 700;
   margin-bottom: 1rem;
   color: var(--text-light);
+  font-family: "Montserrat", sans-serif !important;
 }
 
-/* Layout */
 .header-row {
   text-align: center;
   display: flex;
@@ -54,7 +51,7 @@ h1, h2, h3 {
   margin-left: auto;
   display: flex;
   justify-content: flex-end;
-  gap: 0.5rem;
+  gap: 20px;
 }
 .top-buttons,
 .button-group {
@@ -74,7 +71,6 @@ h1, h2, h3 {
   right: 1rem;
 }
 
-/* Forms */
 label {
   color: var(--text-light);
   font-weight: 600;
@@ -113,7 +109,6 @@ textarea:focus {
   gap: 1rem;
 }
 
-/* Buttons */
 input[type="submit"],
 button {
   background-color: var(--highlight);
@@ -157,7 +152,6 @@ button:hover {
   background-color: #00B89C;
 }
 
-/* Tables */
 #Table {
   overflow-x: auto;
   margin-top: 20px;
@@ -198,7 +192,6 @@ button:hover {
   border-radius: 8px;
 }
 
-/* Icons */
 .top-corner-icon {
   position: fixed;
   top: 1rem;
@@ -243,66 +236,6 @@ button:hover {
   background: none;
 }
 
-/* Sidebar */
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 250px;
-  background-color: var(--secondary-bg);
-  padding: 2rem 1.5rem;
-  box-sizing: border-box;
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  z-index: 100;
-  overflow-y: auto;
-}
-.sidebar ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.sidebar ul li {
-  margin-bottom: 1rem;
-}
-.sidebar ul li:last-child {
-  margin-bottom: 0;
-}
-.sidebar ul li a {
-  color: var(--text-light);
-  font-weight: 600;
-  font-size: 1.1rem;
-  padding: 0.5rem 0.75rem;
-  display: block;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
-}
-.sidebar ul li a:hover,
-.sidebar ul li a:focus {
-  background-color: var(--highlight);
-  color: var(--primary-bg);
-  text-decoration: none;
-  outline: none;
-}
-.sidebar-item {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.sidebar-icon {
-  width: 35px;
-  height: 35px;
-  object-fit: contain;
-}
-.sidebar-link {
-  color: var(--text-light);
-  font-weight: 600;
-  font-size: 1.1rem;
-  text-decoration: none;
-}
 .link-hover {
   color: var(--text-light);
   font-weight: 600;
@@ -322,68 +255,14 @@ button:hover {
   outline: none;
 }
 
-/* Main Content & Dashboard */
 .main-content {
   text-align: center;
   padding: 2rem;
   box-sizing: border-box;
   min-height: 100vh;
-  background-color: var(--primary-bg);
   color: var(--text-light);
-}
-.dashboard-page {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding-top: 4rem;
-}
-.stat-cards {
-  display: flex;
-  gap: 2rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 2rem;
-  width: 100%;
-  max-width: 900px;
-}
-.card-button {
-  all: unset;
-  display: block;
-  flex: 1 1 250px;
-  min-width: 250px;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-}
-.card-button:hover {
-  text-decoration: none;
-}
-.stat-cards .card {
-  background-color: var(--secondary-bg);
-  color: var(--text-light);
-  padding: 2rem;
-  border-radius: 12px;
-  text-align: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-  border: 2px solid transparent;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-  position: relative;
-}
-.card.card-items:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 15px 4px var(--highlight);
-  border-color: var(--highlight);
-  background-color: #37415e;
-}
-.card.card-subscriptions:hover{
-  transform: translateY(-5px);
-  box-shadow: 0 0 15px 4px red;
-  border-color: red;
-  background-color: #37415e;
 }
 
-/* User Cards & Details */
 .user-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -437,6 +316,7 @@ button:hover {
   flex-direction: column;
   gap: 1.25rem;
 }
+
 .user-details h2 {
   font-size: 1.5rem;
   border-bottom: 1px solid var(--border-color);
@@ -459,11 +339,11 @@ button:hover {
 }
 .icon-align {
   vertical-align: middle;
-  height: 48px; /* Adjust based on your text size */
+  height: 48px; 
   width: auto;
-  margin-right: 1px; /* spacing between image and text */
+  margin-right: 1px; 
 }
-/* Settings */
+
 .settings-page {
   background-color: #1e1f2b;
   color: #ffffff;

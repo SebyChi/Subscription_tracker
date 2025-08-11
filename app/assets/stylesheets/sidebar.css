@@ -1,0 +1,45 @@
+.sidebar {
+  @apply fixed top-0 left-0 h-screen w-[15vw] bg-[var(--secondary-bg)] p-[2rem_1.5rem_1.5rem_1.5rem] box-border border-r border-[var(--border-color)] flex flex-col z-[100] overflow-y-auto;
+}
+
+.sidebar-list {
+  @apply mt-[120px] list-none p-0 mb-0;
+}
+
+.sidebar-item {
+  @apply flex items-center gap-[0.75rem] mb-[1rem];
+}
+
+.sidebar-icon {
+  @apply w-[35px] h-[35px] object-contain;
+}
+
+.sidebar-link {
+  @apply text-[var(--text-light)] font-semibold text-[1.1rem] pt-[0.5rem] pr-[0.75rem] pb-[0.5rem] pl-[0.75rem] block rounded-[4px] no-underline transition-transform duration-300 ease-in-out;
+}
+
+.sidebar-link:hover,
+.sidebar-link:focus {
+  @apply bg-[var(--highlight)] text-[var(--primary-bg)] scale-[1.1] no-underline outline-none;
+}
+
+.sidebar-toggle-btn {
+  @apply fixed top-[1rem] left-[1rem] z-[110] bg-transparent p-0 border-none cursor-pointer transition-transform duration-300 ease-in-out;
+}
+
+.sidebar-toggle-btn:hover,
+.sidebar-toggle-btn:focus {
+  @apply bg-transparent outline-none;
+}
+
+.sidebar-toggle-btn .toggle-icon {
+  @apply w-[100px] h-[100px] transition-transform duration-300 ease-in-out bg-transparent;
+}
+
+.sidebar-toggle-btn:hover .toggle-icon {
+  @apply scale-[1.1] rotate-[5deg] bg-transparent;
+}
+
+.icon {
+  @apply w-[90px] h-[90px];
+}

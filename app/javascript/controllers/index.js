@@ -1,4 +1,5 @@
-import { application } from "controllers/application"
-import { eagerLoadControllersFrom } from "@hotwired/stimulus-loading"
+import { application } from "./application"
 
-eagerLoadControllersFrom("controllers", application)
+
+import PreferencesController from "./preferences_controller"
+application.register("preferences", PreferencesController)
