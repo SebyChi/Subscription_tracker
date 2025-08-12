@@ -56,12 +56,9 @@
       </tbody>
 
     </table>
-    <%@sum_subscriptions_eur = @subscriptions&.where(currency: "eur")&.sum(:base_cost)%>
-    <%@sum_subscriptions_usd = @subscriptions&.where(currency: "usd")&.sum(:base_cost)%>
-    <p><%= t("text.total_cost_euro",
-      category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions_eur, )%></p>
-    <p><%= t("text.total_cost_usd",
-      category: @selected_category&.humanize, sum_subscriptions: @sum_subscriptions_usd)%></p>
-  </div>
-<h2>Subscription Costs by Category</h2>
-<%= pie_chart @chart_data, donut: true, colors: ["#2A2E45", "#00D1B2"], library: {backgroundColor: "#1E1E2F"}%>
+    <% @sum_subscriptions = @subscriptions&.sum(:base_cost)%>
+    <p><%= t("text.total_cost",
+      category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions, )%></p>
+    <div class="p-[5rem]">
+    <%= pie_chart @chart_data, donut: true, suffix: " RON",  colors: ["#00D1B2", "#4C566A"]%>
+    </div>

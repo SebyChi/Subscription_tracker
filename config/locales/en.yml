@@ -46,8 +46,7 @@ en:
   text:
     password_forget: "Forgot password?"
     filter: "Filter"
-    total_cost_usd: "The total cost for the %{category} is %{sum_subscriptions} usd per month"
-    total_cost_euro: "The total cost for the %{category} is %{sum_subscriptions} euro per month"
+    total_cost: "The total cost for the %{category} is %{sum_subscriptions} RON per month"
   auth:
     login: "Login"
     signup: "Create account"

@@ -3,7 +3,7 @@
 }
 
 .stat-cards {
-  @apply flex gap-[2rem] flex-wrap justify-center max-w-[900px];
+  @apply flex gap-[1rem] p-[2rem] flex-wrap justify-center max-w-screen;
 }
 
 .card-button {

@@ -1,5 +1,52 @@
 <%= render "shared/sidebar"%>
-  <div class = " main-content dashboard-page"> 
+  <div class = "dashboard-page"> 
+   <div class = "w-[80vw] font-bold mt-20 bg-[#1e1f2b]">
+<%= line_chart @chart_data, library: {
+  scales: {
+    x: {
+      grid: {
+        color: "rgb(0,209,178)",
+        lineWidth: 1,
+        drawTicks: false
+      },
+      ticks: {
+        color: "#F5F7FA",
+        font: { size: 14}
+      }
+    },
+    y: {
+      grid: {
+        color: "rgb(0,209,178)",
+        lineWidth: 1
+      },
+      ticks: {
+        color: "#F5F7FA",
+        font: { size: 14}
+      }
+    }
+  },
+  plugins: {
+    legend: {
+      labels: {
+        color: "#F5F7FA",
+        font: { size: 14}
+      }
+    },
+    title: {
+      display: true,
+      text: "Price variation over months",
+      color: "#F5F7FA",
+      font: {
+        size: 18,
+      },
+      padding: {
+        top: 10,
+        bottom: 30
+      }
+    }
+  }
+} %>
+</div>
     <div class = "stat-cards">
       <%= link_to items_path, class: "card-button" do%>
       <div class = "card-items">
