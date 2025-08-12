@@ -4,7 +4,7 @@
   <%end%>
   <div id = "Informatii">
     <%= t("subscriptions.price_description.#{@subscription.plan_type}",
-      cost: @subscription.base_cost,
+      cost: @subscription.cost,
       currency: current_user.preferred_currency) %>
       <p><%= t("subscriptions.expire_description")%> <%= @subscription.expires_on%>.</p>
     </div>

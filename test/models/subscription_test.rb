@@ -4,7 +4,7 @@ class SubscriptionTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
   include ActionMailer::TestHelper
   def setup
-    @subscription = build(:subscription, cost: 100, currency: "RON", base_cost: 100)
+    @subscription = build(:subscription, cost: 100, currency: "USD", base_cost: 100)
     @month = create(:monthly_expense)
   end
 
@@ -117,13 +117,13 @@ end
   test "convert monthly calculates cost correctly for monthly" do
     @subscription.plan_type = "monthly"
     @subscription.convert_monthly
-    assert_equal @subscription.base_cost, 100
+    assert_equal @subscription.base_cost, 435.43
   end
 
   test "convert monthly calculates cost correcty for yearly" do
     @subscription.plan_type = "yearly"
     @subscription.cost = 12
     @subscription.convert_monthly
-    assert_equal @subscription.base_cost, 1
+    assert_equal @subscription.base_cost, 4.35
   end
 end

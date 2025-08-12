@@ -46,8 +46,9 @@ class Subscription < ApplicationRecord
     case self.plan_type
     when "yearly"
       self.base_cost = self.cost.to_f / 12
+      self.base_cost = CurrencyConverter.convert(self.base_cost, self.currency, "RON")
     when "monthly"
-      self.base_cost = self.cost.to_f
+      self.base_cost = CurrencyConverter.convert(self.cost, self.currency, "RON")
     end
   end
 
@@ -64,6 +65,7 @@ class Subscription < ApplicationRecord
   end
 
   private
+
   def check_renewal
     Subscription.renew_subscription
   end
