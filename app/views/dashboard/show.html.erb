@@ -1,70 +1,30 @@
 <%= render "shared/sidebar"%>
   <div class = "dashboard-page"> 
-   <div class = "w-[80vw] font-bold mt-20 bg-[#1e1f2b]">
-<%= line_chart @chart_data, library: {
-  scales: {
-    x: {
-      grid: {
-        color: "rgb(0,209,178)",
-        lineWidth: 1,
-        drawTicks: false
-      },
-      ticks: {
-        color: "#F5F7FA",
-        font: { size: 14}
-      }
-    },
-    y: {
-      grid: {
-        color: "rgb(0,209,178)",
-        lineWidth: 1
-      },
-      ticks: {
-        color: "#F5F7FA",
-        font: { size: 14}
-      }
-    }
-  },
-  plugins: {
-    legend: {
-      labels: {
-        color: "#F5F7FA",
-        font: { size: 14}
-      }
-    },
-    title: {
-      display: true,
-      text: "Price variation over months",
-      color: "#F5F7FA",
-      font: {
-        size: 18,
-      },
-      padding: {
-        top: 10,
-        bottom: 30
-      }
-    }
-  }
-} %>
-</div>
-    <div class = "stat-cards">
-      <%= link_to items_path, class: "card-button" do%>
-      <div class = "card-items">
-        <h1><%= t("items.name") %></h1>
-        <h2><%= t("items.total")%></h2>
-        <p><%= @items_count%></p>
-        <h2><%= t("items.total_value")%></h2>
-        <p><%= @sum_item%> <%= current_user.preferred_currency%></p>
+  <%= render "line_chart"%>
+    <div class = "flex justify-between gap-8 mt-6 w-[60vw]">
+      <div class = "bg-[#1e1f2b] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
+        <p class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("subscriptions.total_cost")%></p>
+        <h2 class="text-[#F5F7FA] text-xl text-center">
+          <%= @sum_subscriptions.to_f.round(2)%> RON
+        </h2>
+        <%= change_det%>
+        <p class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("cards.compare")%></p>
       </div>
-      <%end%>
-      <%= link_to subscriptions_path, class: "card-button" do%>
-      <div class = "card-subscriptions">
-        <h1><%= t("subscriptions.name")%></h1>
-        <h2><%= t("subscriptions.total")%></h2>
-        <p><%= @subscriptions_count%></p>
-        <h2><%= t("subscriptions.total_cost")%></h2>
-        <p><%= @sum_subscriptions.to_f.round(2)%> <%= current_user.preferred_currency%>/month</p>
+      
+      <div class="bg-[#1e1f2b] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
+      <h2 class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("cards.percent")%></h2>
+      <div class="flex items-center mb-2">
+        <%= arrow_type%>
       </div>
-      <%end%>
+      <p class="text-[#F5F7FA] text-md text-center">
+        <%= t("cards.months")%>
+      </p>
+    </div>
+
+    <div class="bg-[#1e1f2b] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
+      <p class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("items.total_value")%></p>
+      <h2 class="text-[#F5F7FA] text-sm text-center">
+        <%= @sum_item.to_f.round(2)%> <%=current_user.preferred_currency.humanize%>
+      </h2>
     </div>
   </div>

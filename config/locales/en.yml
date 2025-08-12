@@ -28,6 +28,10 @@
 #       enabled: "ON"
 
 en:
+  cards: 
+    percent: "Percent Change"
+    months: "Over the last two months"
+    compare: "Compared to last month"
   settings:
     user: "Manage User"
     notification: "Toggle notifications"
@@ -72,7 +76,7 @@ en:
   items:
     name: "Items"
     total: "Total items: "
-    total_value: "The total value is: "
+    total_value: "Total Items Cost "
     search: "Search items"
     search_params: "Search by name, category or serial number"
     category_filter: "Filter by category"
@@ -90,7 +94,7 @@ en:
   subscriptions: 
     name: "Subscriptions"
     total: "Total subscriptions"
-    total_cost: "The total cost is"
+    total_cost: "Total Subscriptions Cost"
     add: "Add a new subscription"
     search: "Search subscriptions"
     search_params: "Search"
