@@ -11,7 +11,9 @@ class SubscriptionsController < ApplicationController
     @chart_data = @subscriptions&.group(:category).sum(:base_cost)
   end
 
-  def show; end
+  def show
+    @price_data = @subscription.price_histories.order(:recorded_on).pluck(:recorded_on, :price).to_h
+  end
   def edit; end
   def new; @subscription = Subscription.new; end
 

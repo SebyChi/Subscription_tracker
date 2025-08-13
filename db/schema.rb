@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_13_060419) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_13_064539) do
   create_table "abonamentes", force: :cascade do |t|
     t.string "name"
     t.float "cost"
@@ -88,6 +88,15 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_13_060419) do
     t.decimal "base_cost"
   end
 
+  create_table "price_histories", force: :cascade do |t|
+    t.integer "subscription_id", null: false
+    t.decimal "price"
+    t.date "recorded_on"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["subscription_id"], name: "index_price_histories_on_subscription_id"
+  end
+
   create_table "products", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -151,6 +160,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_13_060419) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "price_histories", "subscriptions"
   add_foreign_key "sessions", "users"
   add_foreign_key "subscribers", "subscriptions"
   add_foreign_key "subscribers", "users"

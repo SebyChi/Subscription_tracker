@@ -4,11 +4,13 @@ class Subscription < ApplicationRecord
 
   has_many :subscribers, dependent: :destroy
   has_many :users, through: :subscribers
+  has_many :price_histories, dependent: :destroy
   has_one_attached :featured_image
 
   has_paper_trail
 
   after_commit :check_renewal, on: [ :create, :update ]
+  after_update :record_price_change
 
   def self.ransackable_attributes(auth_object = nil)
     [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology", "base_cost" ]
@@ -72,5 +74,14 @@ class Subscription < ApplicationRecord
     Subscription.renew_subscription
   ensure
     @renewal = false
+  end
+
+  def record_price_change
+    if saved_change_to_base_cost?
+      self.price_histories.create!(
+        price: base_cost_was,
+        recorded_on: Date.today
+      )
+    end
   end
 end

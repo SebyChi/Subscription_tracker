@@ -79,7 +79,7 @@ ro:
     reccurence: "Recurență"
     typology: "Tipologie"
   audit:  
-    title: "Lista ultimelor 10 modificări"
+    title: "Lista ultimelor 5 modificări"
     self_title: "Lista modificărilor pentru"
     date: "Dată"
     modifications: "Modificare"

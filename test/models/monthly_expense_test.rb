@@ -48,6 +48,8 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "current month gets added the correct converted amount for subscription" do
+    MonthlyExpense.delete_all
+    @month = MonthlyExpense.create!(month_name: Date.today.strftime("%B %Y"))
     @subscription.expires_on = Date.today
     @subscription.base_cost = 100
     @subscription.currency = "USD"
@@ -56,11 +58,12 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
     @month.total_paid = 0
     @month.save!
 
-    CurrencyConverter.stub :convert, 90.0 do
+    CurrencyApiClient.stub(:get_rates, ->(_base_currency = nil) { { "RON" => 0.9 } }) do
       Subscription.renew_subscription
     end
 
+
     @month.reload
-    assert_equal 90.0, @month.total_paid
+    assert_equal 90, @month.total_paid
   end
 end

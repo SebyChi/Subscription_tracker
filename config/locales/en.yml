@@ -108,7 +108,7 @@ en:
     reccurence: "Reccurence"
     typology: "Typology"
   audit:  
-    title: "List of the last 10 modifications"
+    title: "List of the last 5 modifications"
     self_title: "List of modifications for"
     date: "Date"
     modifications: "Modification"

@@ -35,7 +35,7 @@
          </tr>
       </thead>
       <tbody>
-         <% @subscription.versions.order("created_at DESC").limit(10).each do |version|%>
+         <% @subscription.versions.order("created_at DESC").limit(5).each do |version|%>
             <tr>
                <td><%= User.find_by(email_address: version.whodunnit)&.user_name%></td>
                <td><%= version.whodunnit%></td>
@@ -50,3 +50,5 @@
 <br>
 
 <%= link_to t("audit.see_all"), audit_subscription_path(@subscription), class: "link-hover"%>
+
+<%= render "chart_subscription"%>
