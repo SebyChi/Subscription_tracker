@@ -9,11 +9,18 @@ class SubscriptionsController < ApplicationController
     @selected_category = params[:category]
     @selected_typology = params[:typology]
     @chart_data = @subscriptions&.group(:category).sum(:base_cost)
+    @data = Subscription.includes(:price_histories).map do |sub|
+      {
+        name: "#{sub.category.humanize} - #{sub.name}",
+        data: sub.price_histories.order(:recorded_on).map { |ph| [ ph.recorded_on, ph.price ] }.to_h
+      }
+    end
   end
 
   def show
     @price_data = @subscription.price_histories.order(:recorded_on).pluck(:recorded_on, :price).to_h
   end
+
   def edit; end
   def new; @subscription = Subscription.new; end
 

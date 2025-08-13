@@ -7,16 +7,16 @@ a:hover, #Table a:hover {
 }
 
 #Table {
-  @apply overflow-x-auto mt-[20px] font-[var(--font-sans)];
+  @apply overflow-x-auto mt-[10px] font-[var(--font-sans)] rounded-2xl;
 }
 
 #Table table {
-  @apply w-full border-collapse bg-[var(--secondary-bg)] text-[var(--text-light)] text-[0.9rem];
+  @apply w-full border-collapse bg-[var(--secondary-bg)] text-[var(--text-light)] text-[1rem];
 }
 
 #Table th,
 #Table td {
-  @apply border-solid border-[var(--border-color)] border p-[10px_12px] text-left text-lg;
+  @apply border-solid border-[var(--border-color)] border p-[6px_6px] text-left text-lg;
 }
 
 #Table th {

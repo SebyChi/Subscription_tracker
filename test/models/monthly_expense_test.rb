@@ -58,10 +58,11 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
     @month.total_paid = 0
     @month.save!
 
-    CurrencyApiClient.stub(:get_rates, ->(_base_currency = nil) { { "RON" => 0.9 } }) do
+    Rails.cache.clear
+
+    CurrencyConverter.stub(:convert, ->(amount, _, _) { amount * 0.9 }) do
       Subscription.renew_subscription
     end
-
 
     @month.reload
     assert_equal 90, @month.total_paid

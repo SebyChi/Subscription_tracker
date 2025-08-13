@@ -1,6 +1,6 @@
 <h1 style= "text-align:center;"><%= t("subscriptions.name")%></h1>
 
-<div class="header-row gap-8">
+<div class="header-row gap-8 m-5 rounded-2xl">
   <%= link_to t("subscriptions.add"), new_subscription_path, class: "link-hover"%>
     <%= search_form_for @query, url: subscriptions_path, method: :get, class: "search-bar" do |form| %>
       <div>
@@ -15,8 +15,8 @@
       </div>
     <% end %>
 </div>
-  <div id = "Table">
-    <table>
+  <div id = "Table" class = "w-[100%] flex justify-between m-5">
+    <table >
       <thead>
         <tr>
           <th onclick="location.href='<%= sort_url(@query, :name, {} )%>'">
@@ -54,9 +54,11 @@
       </tbody>
 
     </table>
-    <% @sum_subscriptions = @subscriptions&.sum(:base_cost)%>
-    <p><%= t("text.total_cost",
+      <%= pie_chart @chart_data, width: "550px", download: true, donut: true, suffix: " RON",  colors: ["#00D1B2", "#FF6F61", "#3B82F6", "#F5A623"], dataset: {borderColor: "#2C3E50"}%>
+</div>
+ <% @sum_subscriptions = @subscriptions&.sum(:base_cost)%>
+    <p class = "ml-5"><%= t("text.total_cost",
       category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions, )%></p>
-    <div class="p-[5rem]">
-    <%= pie_chart @chart_data, donut: true, suffix: " RON",  colors: ["#00D1B2", "#FF6F61", "#3B82F6", "#F5A623"], dataset: {borderColor: "#2C3E50"}%>
-    </div>
+  <div class = "dashboard-page">
+    <%= render "multi_line_subscription"%>
+  </div>
