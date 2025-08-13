@@ -1,8 +1,7 @@
 <h1 style= "text-align:center;"><%= t("subscriptions.name")%></h1>
 
-<div class="header-row">
+<div class="header-row gap-8">
   <%= link_to t("subscriptions.add"), new_subscription_path, class: "link-hover"%>
-  <div>
     <%= search_form_for @query, url: subscriptions_path, method: :get, class: "search-bar" do |form| %>
       <div>
         <%= form.label :name_or_category_cont, t("subscriptions.search") %>
@@ -12,10 +11,9 @@
        <%= render "shared/multi_level_dropdown" %>
       </div>
       <div>
-        <%= form.submit t("actions.search") %>
+        <%= form.submit t("actions.search"), class: "flex "%>
       </div>
     <% end %>
-  </div>
 </div>
   <div id = "Table">
     <table>
@@ -60,5 +58,5 @@
     <p><%= t("text.total_cost",
       category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions, )%></p>
     <div class="p-[5rem]">
-    <%= pie_chart @chart_data, donut: true, suffix: " RON",  colors: ["#00D1B2", "#4C566A"]%>
+    <%= pie_chart @chart_data, donut: true, suffix: " RON",  colors: ["#00D1B2", "#FF6F61", "#3B82F6", "#F5A623"], dataset: {borderColor: "#2C3E50"}%>
     </div>

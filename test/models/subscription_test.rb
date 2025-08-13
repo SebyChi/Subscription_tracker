@@ -116,14 +116,24 @@ end
 
   test "convert monthly calculates cost correctly for monthly" do
     @subscription.plan_type = "monthly"
-    @subscription.convert_monthly
+    @subscription.cost = 100
+    @subscription.currency = "USD"
+
+    CurrencyApiClient.stub :get_rates, { "RON" => 4.3543 } do
+      @subscription.convert_monthly
+    end
+
     assert_equal @subscription.base_cost, 435.43
   end
 
   test "convert monthly calculates cost correcty for yearly" do
     @subscription.plan_type = "yearly"
-    @subscription.cost = 12
-    @subscription.convert_monthly
-    assert_equal @subscription.base_cost, 4.35
+    @subscription.cost = 52
+    @subscription.currency = "USD"
+
+    CurrencyApiClient.stub :get_rates, { "RON" => 4.35 } do
+      @subscription.convert_monthly
+    end
+      assert_in_delta 18.85, @subscription.base_cost, 0.01
   end
 end

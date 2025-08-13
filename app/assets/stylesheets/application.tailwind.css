@@ -26,7 +26,7 @@ h1, h2, h3 {
 }
 
 .link-hover {
-  @apply text-[var(--text-light)] font-semibold text-[1.1rem] p-[0.5rem_0.75rem] inline-block rounded-sm bg-transparent border-none no-underline;
+  @apply text-[var(--text-light)] font-semibold text-[1.1rem] inline-block rounded-sm bg-transparent border-none no-underline;
   transition: background-color 0.3s ease;
 }
 

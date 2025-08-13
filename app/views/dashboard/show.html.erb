@@ -24,7 +24,7 @@
     <div class="bg-[#1e1f2b] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
       <p class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("items.total_value")%></p>
       <h2 class="text-[#F5F7FA] text-sm text-center">
-        <%= @sum_item.to_f.round(2)%> <%=current_user.preferred_currency.humanize%>
+        <%= Item.sum(:base_cost).to_f.round(2)%> <%=current_user.preferred_currency.humanize%>
       </h2>
     </div>
   </div>

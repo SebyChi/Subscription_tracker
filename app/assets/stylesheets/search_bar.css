@@ -1,10 +1,7 @@
 .search-bar input[type="text"],
+.search-bar input[type="submit"],
 .search-bar input[type="search"] {
-  @apply max-w-[200px] p-[6px_8px] text-sm bg-[var(--secondary-bg)] text-[var(--text-light)] border border-solid border-[var(--border-color)] rounded-sm;
-}
-
-.search-bar input[type="submit"] {
-  @apply bg-[var(--highlight)] text-[var(--primary-bg)] border-none p-[6px_12px] font-semibold text-sm cursor-pointer;
+  @apply max-w-[200px] p-[10px_4px] text-sm bg-[var(--secondary-bg)] text-[var(--text-light)] border border-solid border-[var(--border-color)] rounded-sm;
 }
 
 .search-bar input[type="submit"]:hover {
@@ -12,5 +9,5 @@
 }
 
 .search-bar {
-  @apply ml-auto flex justify-end gap-[20px];
+  @apply ml-auto flex justify-end gap-8
 }

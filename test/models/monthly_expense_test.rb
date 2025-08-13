@@ -3,7 +3,7 @@ require "test_helper"
 class MonthlyExpenseTest < ActiveSupport::TestCase
   def setup
     @month = create(:monthly_expense)
-    @month2 = MonthlyExpense.create(month: "August")
+    @month2 = MonthlyExpense.create(month_name: "August")
     @subscription = create(:subscription)
   end
 
@@ -26,7 +26,7 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "is invalid without month" do
-    @month.month = nil
+    @month.month_name = nil
     assert_not @month.valid?
   end
 
@@ -43,7 +43,7 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
     expected_month_year = "August 2025"
     expense = MonthlyExpense.last.reload
 
-    assert_equal expected_month_year, expense.month
+    assert_equal expected_month_year, expense.month_name
     assert_equal 150.0, expense.total_paid
   end
 

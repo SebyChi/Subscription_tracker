@@ -8,7 +8,7 @@ class Subscription < ApplicationRecord
 
   has_paper_trail
 
-  after_commit :check_renewal, on: :create
+  after_commit :check_renewal, on: [ :create, :update ]
 
   def self.ransackable_attributes(auth_object = nil)
     [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology", "base_cost" ]
@@ -67,6 +67,10 @@ class Subscription < ApplicationRecord
   private
 
   def check_renewal
+    return if @renewal
+    @renewal = true
     Subscription.renew_subscription
+  ensure
+    @renewal = false
   end
 end
