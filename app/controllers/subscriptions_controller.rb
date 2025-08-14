@@ -1,3 +1,4 @@
+
 class SubscriptionsController < ApplicationController
   before_action :set_subscription, only: %i[ show edit update destroy audit ]
 
@@ -9,10 +10,20 @@ class SubscriptionsController < ApplicationController
     @selected_category = params[:category]
     @selected_typology = params[:typology]
     @chart_data = @subscriptions&.group(:category).sum(:base_cost)
-    @data = Subscription.includes(:price_histories).map do |sub|
+    @data = Subscription.includes(:price_histories)
+                        .group_by(&:category)
+                        .map do |category, subs|
+      monthly_totals = subs.flat_map { |sub|
+        sub.price_histories.map { |ph| [ ph.recorded_on.beginning_of_month, ph.price ] }
+      }.group_by(&:first) # group by month
+
+      summed_by_month = monthly_totals.transform_values do |entries|
+        entries.map(&:last).sum
+      end
+
       {
-        name: "#{sub.category.humanize} - #{sub.name}",
-        data: sub.price_histories.order(:recorded_on).map { |ph| [ ph.recorded_on, ph.price ] }.to_h
+        name: category.humanize,
+        data: summed_by_month.sort.to_h
       }
     end
   end
