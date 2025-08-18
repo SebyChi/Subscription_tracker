@@ -1,6 +1,6 @@
 
 class SubscriptionsController < ApplicationController
-  before_action :set_subscription, only: %i[ show edit update destroy audit ]
+  before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit ]
 
   def index
     @query = Subscription.ransack(params[:q])
@@ -44,6 +44,8 @@ class SubscriptionsController < ApplicationController
       render :new, status: :unprocessable_entity
     end
   end
+
+  def advanced_edit; end
 
   def update
     @subscription.assign_attributes(subscription_params)

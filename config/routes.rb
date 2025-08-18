@@ -22,6 +22,7 @@ end
 resources :subscriptions do
   member do
     get :version, to: "subscriptions#audit", as: :audit
+    get :advanced_edit, to: "subscriptions#advanced_edit", as: :advanced_edit
   end
 
   resources :subscribers, only: [ :create, :destroy ]

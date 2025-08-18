@@ -76,6 +76,10 @@ module ApplicationHelper
       when "edit"
         base<<{ name: @subscription.name, path: subscription_path(@subscription) }
         base<<{ name: "Edit", path: edit_subscription_path(@subscription) }
+      when "advanced_edit"
+        base<<{ name: @subscription.name, path: subscription_path(@subscription) }
+        base<<{ name: "Edit", path: edit_subscription_path(@subscription) }
+        base<<{ name: "Advanced Edit", path: advanced_edit_subscription_path(@subscription) }
       end
     when "dashboard"
       case action_name

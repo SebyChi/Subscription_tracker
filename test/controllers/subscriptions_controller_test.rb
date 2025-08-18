@@ -120,4 +120,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_no_match "TestSub", response.body
   end
+
+  test "advanced edit takes user to the correct page" do
+    get advanced_edit_subscription_path(@subscription)
+    assert_response :success
+  end
 end

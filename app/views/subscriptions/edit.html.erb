@@ -1,4 +1,6 @@
-    <div class = "button-group">
-    <%= link_to "Cancel", subscription_path(@subscription), class: "link-hover"%>
-    </div>
-    <%= render "form_subscription", subscription: @subscription%>
+<% content_for :top_actions do%>
+  <%= link_to t("actions.cancel"), subscription_path(@subscription), class: "link-hover left-[1rem] absolute mt-5"%>
+  <%= link_to t("actions.adv_edit"), advanced_edit_subscription_path(@subscription), class: "link-hover right-[1rem] absolute mt-5"%>
+<% end %>
+
+<%= render "essentials_form", subscription: @subscription%>

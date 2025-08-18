@@ -34,6 +34,7 @@ ro:
     user_name: "Nume utilizator"
     currency: "Moneda preferată"
   actions:
+    adv_edit: "Editare avansata"
     back_button: "Înapoi"
     settings: "Setări"
     manage_users: "Gestionează utilizatori"

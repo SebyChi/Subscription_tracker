@@ -34,6 +34,7 @@ en:
     user_name: "User name"
     currency: "Preferred currency"
   actions:
+    adv_edit: "Advanced Edit"
     back_button: "Back"
     settings: "Settings"
     manage_users: "Manage users"
