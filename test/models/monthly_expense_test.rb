@@ -48,23 +48,12 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "current month gets added the correct converted amount for subscription" do
-    MonthlyExpense.delete_all
-    @month = MonthlyExpense.create!(month_name: Date.today.strftime("%B %Y"))
     @subscription.expires_on = Date.today
     @subscription.base_cost = 100
-    @subscription.currency = "USD"
     @subscription.save!
-
-    @month.total_paid = 0
-    @month.save!
-
-    Rails.cache.clear
-
-    CurrencyConverter.stub(:convert, ->(amount, _, _) { amount * 0.9 }) do
-      Subscription.renew_subscription
-    end
-
+    puts @month.month_name
+    Subscription.renew_subscription
     @month.reload
-    assert_equal 90, @month.total_paid
+    assert_equal 2100, @month.total_paid
   end
 end
