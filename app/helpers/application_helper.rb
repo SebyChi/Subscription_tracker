@@ -97,6 +97,8 @@ module ApplicationHelper
         base<<{ name: "Settings", path: settings_path }
       when "management"
         base<<{ name: "User management", path: user_management_path }
+      when "history_management"
+        base<<{ name: "Price history", path: history_path }
       end
     when "users"
       case action_name

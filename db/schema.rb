@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_18_102437) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_19_103108) do
   create_table "abonamentes", force: :cascade do |t|
     t.string "name"
     t.float "cost"
@@ -78,6 +78,17 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_18_102437) do
     t.string "category"
     t.date "purchased_on"
     t.decimal "base_cost", precision: 10, scale: 2
+  end
+
+  create_table "monthly_expense_items", force: :cascade do |t|
+    t.integer "monthly_expense_id", null: false
+    t.decimal "cost"
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.date "paid_on"
+    t.string "currency"
+    t.index ["monthly_expense_id"], name: "index_monthly_expense_items_on_monthly_expense_id"
   end
 
   create_table "monthly_expenses", force: :cascade do |t|
@@ -159,6 +170,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_18_102437) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "monthly_expense_items", "monthly_expenses"
   add_foreign_key "price_histories", "subscriptions"
   add_foreign_key "sessions", "users"
   add_foreign_key "subscribers", "subscriptions"

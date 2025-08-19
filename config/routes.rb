@@ -28,6 +28,8 @@ resources :subscriptions do
   resources :subscribers, only: [ :create, :destroy ]
 end
 
+resources :monthly_expenses
+
 resources :subscribers, only: [ :create ] do
   collection do
     post :subscriber_all

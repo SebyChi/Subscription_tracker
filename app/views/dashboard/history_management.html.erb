@@ -1,16 +1,30 @@
+<h1 class="text-center p-1">History of prices</h1>
+
 <div id="Table">
   <table>
     <thead>
       <tr>
         <th>Name</th>
         <th>Model</th>
+        <th>Old price</th>
+        <th>Modify</th>
       </tr>
     </thead>
     <tbody>
       <% @subscriptions.each do |sub|%>
         <tr>
           <td><%= sub.name%></td>
-          <td><%= sub.category%></td>
+          <td><%= sub.class%></td>
+          <td><%= sub.cost%> <%= sub.currency.upcase%></td>
+          <td><%= link_to "See history"%> </td>
+        </tr>
+      <%end%>
+      <% @months.each do |month|%>
+        <tr>
+          <td><%= month.month_name%></td>
+          <td><%= month.class%></td>
+          <td><%= month.total_paid%> RON</td>
+          <td><%= link_to "See history"%></td>
         </tr>
       <%end%>
     </tbody>
