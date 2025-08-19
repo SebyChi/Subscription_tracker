@@ -5,6 +5,16 @@ module ApplicationHelper
     (image+link).html_safe
   end
 
+  def history_page?
+    if request.path.include?("history")
+      redirect_to_dashboard
+    else
+      image = image_tag "history_image.png", alt: t("titles.history"), class: "sidebar-icon"
+      link = link_to t("titles.history"), history_path, class: "sidebar-link"
+      (image+link).html_safe
+    end
+  end
+
   def settings_page?
       if request.path.include?("settings")
         redirect_to_dashboard

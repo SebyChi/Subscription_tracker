@@ -137,6 +137,10 @@ GEM
     groupdate (6.7.0)
       activesupport (>= 7.1)
     hashdiff (1.2.0)
+    hotwire-rails (0.1.3)
+      rails (>= 6.0.0)
+      stimulus-rails
+      turbo-rails
     httparty (0.23.1)
       csv
       mini_mime (>= 1.0.0)
@@ -459,6 +463,7 @@ DEPENDENCIES
   dotenv-rails (~> 3.1)
   factory_bot_rails
   groupdate
+  hotwire-rails
   httparty
   importmap-rails
   jbuilder
