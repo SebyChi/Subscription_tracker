@@ -1,8 +1,18 @@
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Model</th>
-    </tr>
-  </thead>
-</table>
+<div id="Table">
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Model</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @subscriptions.each do |sub|%>
+        <tr>
+          <td><%= sub.name%></td>
+          <td><%= sub.category%></td>
+        </tr>
+      <%end%>
+    </tbody>
+  </table>
+</div>

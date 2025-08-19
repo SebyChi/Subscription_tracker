@@ -7,8 +7,13 @@ class CurrencyConverter
       return amount
     end
 
-    rates ||= CurrencyApiClient.get_rates(from_currency)
+    rates ||= CurrencyApiClient.get_rates(from_currency.upcase)
     rate = rates[to_currency.upcase]
+
+    unless rate
+      Rails.logger.warn("Missing conversion rate for #{to_currency}")
+    end
+
 
     return amount unless rate
     amount * rate
