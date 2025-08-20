@@ -1,5 +1,5 @@
 .forms {
-  @apply bg-[#2A2E45] p-[1rem] rounded-xl shadow-[0_0_1opx_rgba(0,0,0,0.3)] max-w-lg m-[4rem_auto] flex flex-col gap-[1rem] text-white w-full box-border text-center;
+  @apply bg-[var(--secondary-bg)] p-[1rem] rounded-xl shadow-[0_0_1opx_rgba(0,0,0,0.3)] max-w-lg m-[4rem_auto] flex flex-col gap-[1rem] text-white w-full box-border text-center;
 }
 
 .form-group {
@@ -15,7 +15,7 @@
 }
 
 .date-selects select {
-  @apply flex-auto p-[0.75rem] rounded-md bg-[#1E2235] text-white box-border;
+  @apply flex-auto p-[0.75rem] rounded-md bg-[var(--fourth-bg)] text-white box-border;
 }
 
 label {
@@ -29,7 +29,7 @@ input[type="email"],
 input[type="password"],
 select,
 textarea {
-  @apply bg-[#1E2235] text-[var(--text-light)] border-solid border border-[var(--border-color)] rounded-sm max-w-3xs box-border text-sm w-full p-[0.75rem];
+  @apply bg-[var(--fourth-bg)] text-[var(--text-light)] border-solid border border-[var(--border-color)] rounded-sm max-w-3xs box-border text-sm w-full p-[0.75rem];
   transition: border-color 0.3s ease;
 }
 

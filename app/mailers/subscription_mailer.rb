@@ -1,6 +1,5 @@
 class SubscriptionMailer < ApplicationMailer
   include Rails.application.routes.url_helpers
-  default_url_options[:host] = "localhost:3000"
 
   def is_expiring
     @subscription = params[:subscription]

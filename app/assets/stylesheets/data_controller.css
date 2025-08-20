@@ -1,14 +1,14 @@
 [data-controller="preferences"] button {
-  @apply bg-[#00dbc4] w-[300px] h-[60px] p-[12px_24px] text-[1.1rem] text-[var(--third-bg)] font-semibold rounded-lg cursor-pointer block m-[0_auto];
+  @apply bg-[var(--highlight)] w-[300px] h-[60px] p-[12px_24px] text-[1.1rem] text-[var(--third-bg)] font-semibold rounded-lg cursor-pointer block m-[0_auto];
   transition: background-color 0.2s ease;
 }
 
 [data-controller="preferences"] button:hover {
-  @apply bg-[#00bfa5];
+  @apply bg-[var(--highlight)];
 }
 
 [data-preferences-target="panel"] {
-  @apply mt-[2rem] bg-[#2a2e45] p-[2rem] rounded-xl flex flex-col gap-[1.5rem] max-w-lg ml-auto mr-auto;
+  @apply mt-[2rem] bg-[var(--secondary-bg)] p-[2rem] rounded-xl flex flex-col gap-[1.5rem] max-w-lg ml-auto mr-auto;
 }
 
 [data-preferences-target="panel"].hidden {
@@ -20,7 +20,7 @@
 }
 
 [data-preferences-target="panel"] label {
-  @apply text-[#cfd8dc] text-base;
+  @apply text-[var(--text-light)] text-base;
 }
 
 [data-preferences-target="panel"] select {
@@ -28,10 +28,10 @@
 }
 
 [data-preferences-target="panel"] input[type="submit"] {
-  @apply bg-[#00dbc4] text-[var(--third-bg)] border-none p-[0.75rem] rounded-lg font-semibold cursor-pointer mt-[1rem];
+  @apply bg-[var(--highlight)] text-[var(--third-bg)] border-none p-[0.75rem] rounded-lg font-semibold cursor-pointer mt-[1rem];
   transition: background-color 0.2s ease;
 }
 
 [data-preferences-target="panel"] input[type="submit"]:hover {
-  @apply bg-[#00bfa5];
+  @apply bg-[var(--highlight)];
 }

@@ -1,5 +1,5 @@
 .btn-save {
-  @apply w-full bg-[#00E6C3] text-[#1E2235] font-bold border-none p-[0.75rem] rounded-lg cursor-pointer;
+  @apply w-full bg-[#00E6C3] text-[var(--fourth-bg)] font-bold border-none p-[0.75rem] rounded-lg cursor-pointer;
   transition: background-color 0.2s ease;
 }
 
