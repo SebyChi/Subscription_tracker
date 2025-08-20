@@ -31,7 +31,7 @@ class MonthlyExpense < ApplicationRecord
   def add_subscription(subscription)
     self.expenses.create!(
       name: subscription.name,
-      cost: subscription.cost,
+      cost: subscription.base_cost,
       currency: subscription.currency,
       paid_on: Date.today
     )

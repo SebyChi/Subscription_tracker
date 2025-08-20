@@ -37,4 +37,19 @@ class ExpensesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to history_path
     follow_redirect!
   end
+
+  test "destroy deletes subscription and removes its price from the total" do
+    assert_difference("Expense.count", -1) do
+      delete monthly_expense_expense_path(@month, @expense)
+    end
+
+    assert_equal 1980, @month.reload.total_paid
+  end
+
+  test "update changes the monthly value" do
+    patch monthly_expense_expense_path(@month, @expense), params: @valid_expense_params
+
+    @month.reload
+    assert_equal 2010, @month.total_paid
+  end
 end
