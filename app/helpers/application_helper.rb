@@ -90,7 +90,6 @@ module ApplicationHelper
         base<<{ name: @subscription.name, path: subscription_path(@subscription) }
         base<<{ name: "Edit", path: edit_subscription_path(@subscription) }
         base<<{ name: "Advanced Edit", path: advanced_edit_subscription_path(@subscription) }
-
       end
     when "dashboard"
       case action_name
@@ -106,6 +105,18 @@ module ApplicationHelper
       when "show"
         base<<{ name: "User management", path: user_management_path }
         base<<{ name: @user.user_name, path: user_path(@user) }
+      end
+    when "price_histories"
+      case action_name
+      when "index"
+        base<<{ name: "Price history", path: history_path }
+        base<<{ name: @subscription.name, path: subscription_price_histories_path(@subscription) }
+      end
+    when "expenses"
+      case action_name
+      when "index"
+        base<<{ name: "Price history", path: history_path }
+        base<<{ name: @month.month_name, path: monthly_expense_expenses_path(@month) }
       end
     end
     base

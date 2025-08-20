@@ -1,15 +1,14 @@
-
   class SubscriptionsController < ApplicationController
     before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit ]
 
     def index
-      @query = Subscription.ransack(params[:q])
-      @categories = Subscription.distinct.pluck(:category).compact
-      @typologies = Subscription.distinct.pluck(:typology).compact
-      @subscriptions = filtered_subscriptions(@query.result(distinct: true))
-      @selected_category = params[:category]
-      @selected_typology = params[:typology]
-      @chart_data = @subscriptions&.group(:category).sum(:base_cost)
+        @query = Subscription.ransack(params[:q])
+        @categories = Subscription.distinct.pluck(:category).compact
+        @typologies = Subscription.distinct.pluck(:typology).compact
+        @subscriptions = filtered_subscriptions(@query.result(distinct: true))
+        @selected_category = params[:category]
+        @selected_typology = params[:typology]
+        @chart_data = @subscriptions&.group(:category).sum(:base_cost)
       @data = Subscription.includes(:price_histories)
                           .group_by(&:category)
                           .map do |category, subs|
