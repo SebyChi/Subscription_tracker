@@ -8,7 +8,11 @@ class CurrencyApiClient
   def self.get_rates(base_currency = "USD")
     cache_key = "exchange_rates_#{base_currency.upcase}"
 
+<<<<<<< Updated upstream
     Rails.cache.fetch(cache_key, expires_in: 24.hours) do
+=======
+    Rails.cache.fetch(cache_key, expires_in: 6.hours) do
+>>>>>>> Stashed changes
       api_key = Rails.application.credentials[:exchange_api_key] || ENV["RAILS_ENV"]
 
       raise "Missing EXCHANGE_API_KEY" if api_key.blank?

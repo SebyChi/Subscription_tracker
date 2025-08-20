@@ -11,7 +11,6 @@
 }
 
 .date-selects {
-<<<<<<< HEAD
   @apply flex gap-[0.5rem] w-full;
 }
 
@@ -30,12 +29,7 @@ input[type="email"],
 input[type="password"],
 select,
 textarea {
-<<<<<<< HEAD
-  @apply bg-[var(--fourth-bg)] text-[var(--text-light)] border-solid border border-[var(--border-color)] rounded-sm max-w-3xs box-border text-sm w-full p-[0.75rem];
-=======
-  @apply bg-[#1E2235] text-[var(--text-light)] border-solid border border-[var(--border-color)] rounded-sm box-border text-sm p-[0.75rem] w-auto;
->>>>>>> 14051a6 (Added real data and made a way to change price history)
-  transition: border-color 0.3s ease;
+@apply bg-[var(--fourth-bg)] text-[var(--text-light)] border-solid border border-[var(--border-color)] rounded-sm max-w-3xs box-border text-sm w-full p-[0.75rem];
 }
 
 input[type="text"]:focus,

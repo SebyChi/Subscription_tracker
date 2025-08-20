@@ -23,7 +23,12 @@ class MonthlyExpense < ApplicationRecord
   def self.update_price(subscription)
     current_month = Date.today.strftime("%B %Y")
     expense = MonthlyExpense.find_by(month_name: current_month)
+<<<<<<< Updated upstream
     expense&.total_paid += subscription.base_cost
+=======
+    converted_cost = CurrencyConverter.convert(subscription.base_cost, subscription.currency, "RON")
+    expense&.total_paid += converted_cost
+>>>>>>> Stashed changes
     expense&.save!
     expense.add_subscription(subscription)
   end
