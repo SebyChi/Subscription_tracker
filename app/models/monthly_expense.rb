@@ -22,12 +22,8 @@ class MonthlyExpense < ApplicationRecord
   def self.update_price(subscription)
     current_month = Date.today.strftime("%B %Y")
     expense = MonthlyExpense.find_by(month_name: current_month)
-  # Debugging
-  puts "Found expense for current month: #{expense.inspect}"
-  puts "Initial total_paid: #{expense.total_paid.inspect}"
     converted_cost = CurrencyConverter.convert(subscription.base_cost, subscription.currency, "RON")
     expense&.total_paid += converted_cost
-      puts "Updated total_paid: #{expense.total_paid.inspect}"
     expense&.save!
   end
 end

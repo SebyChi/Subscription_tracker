@@ -1,5 +1,5 @@
 [data-controller="preferences"] button {
-  @apply bg-[#00dbc4] w-[300px] h-[60px] p-[12px_24px] text-[1.1rem] text-[#1e1f2b] font-semibold rounded-lg cursor-pointer block m-[0_auto];
+  @apply bg-[#00dbc4] w-[300px] h-[60px] p-[12px_24px] text-[1.1rem] text-[var(--third-bg)] font-semibold rounded-lg cursor-pointer block m-[0_auto];
   transition: background-color 0.2s ease;
 }
 
@@ -24,11 +24,11 @@
 }
 
 [data-preferences-target="panel"] select {
-  @apply bg-[#1e1f2b] text-[#ffffff] border-solid border border-[#4e526a] rounded-md p-[0.5rem] text-base;
+  @apply bg-[var(--third-bg)] text-[#ffffff] border-solid border border-[#4e526a] rounded-md p-[0.5rem] text-base;
 }
 
 [data-preferences-target="panel"] input[type="submit"] {
-  @apply bg-[#00dbc4] text-[#1e1f2b] border-none p-[0.75rem] rounded-lg font-semibold cursor-pointer mt-[1rem];
+  @apply bg-[#00dbc4] text-[var(--third-bg)] border-none p-[0.75rem] rounded-lg font-semibold cursor-pointer mt-[1rem];
   transition: background-color 0.2s ease;
 }
 

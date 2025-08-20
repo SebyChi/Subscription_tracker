@@ -2,28 +2,28 @@
   <div class = "dashboard-page"> 
   <%= render "line_chart"%>
     <div class = "flex justify-between gap-8 mt-6 w-[60vw]">
-      <div class = "bg-[#1e1f2b] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
-        <p class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("subscriptions.total_cost")%></p>
-        <h2 class="text-[#F5F7FA] text-xl text-center">
+      <div class = "bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
+        <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("subscriptions.total_cost")%></p>
+        <h2 class="text-[var(--text-light)] text-xl text-center">
           <%= @sum_subscriptions.to_f.round(2)%> RON
         </h2>
         <%= change_det%>
-        <p class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("cards.compare")%></p>
+        <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("cards.compare")%></p>
       </div>
       
-      <div class="bg-[#1e1f2b] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
-      <h2 class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("cards.percent")%></h2>
+      <div class="bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
+      <h2 class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("cards.percent")%></h2>
       <div class="flex items-center mb-2">
         <%= arrow_type%>
       </div>
-      <p class="text-[#F5F7FA] text-md text-center">
+      <p class="text-[var(--text-light)] text-md text-center">
         <%= t("cards.months")%>
       </p>
     </div>
 
-    <div class="bg-[#1e1f2b] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
-      <p class="text-[#F5F7FA] text-lg font-semibold mb-2"><%= t("items.total_value")%></p>
-      <h2 class="text-[#F5F7FA] text-sm text-center">
+    <div class="bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[#4C566A] w-full">
+      <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("items.total_value")%></p>
+      <h2 class="text-[var(--text-light)] text-sm text-center">
         <%= Item.sum(:base_cost).to_f.round(2)%> <%=current_user.preferred_currency.humanize%>
       </h2>
     </div>

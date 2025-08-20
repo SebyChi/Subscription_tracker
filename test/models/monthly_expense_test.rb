@@ -51,7 +51,6 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
     @subscription.expires_on = Date.today
     @subscription.base_cost = 100
     @subscription.save!
-    puts @month.month_name
     Subscription.renew_subscription
     @month.reload
     assert_equal 2100, @month.total_paid
