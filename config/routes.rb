@@ -30,9 +30,9 @@ resources :subscriptions do
 end
 
 resources :monthly_expenses do
-  resources :monthy_expense_items, only: [ :index, :update]
+  resources :expenses, only: [ :index, :update, :destroy ]
 end
-  
+
 
 resources :subscribers, only: [ :create ] do
   collection do

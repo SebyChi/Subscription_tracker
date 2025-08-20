@@ -1,6 +1,6 @@
 require "test_helper"
 
-class PriceHistoryControllerTest < ActionDispatch::IntegrationTest
+class PriceHistoriesControllerTest < ActionDispatch::IntegrationTest
   def setup
     @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@gmail.com")
     @subscription = create(:subscription)
@@ -26,5 +26,12 @@ class PriceHistoryControllerTest < ActionDispatch::IntegrationTest
 
     follow_redirect!
     assert_response :success
+  end
+
+  test "should not update with invalid params" do
+    patch subscription_price_history_path(@subscription, @price_history), params: @invalid_history_params
+
+    assert_redirected_to history_path
+    follow_redirect!
   end
 end

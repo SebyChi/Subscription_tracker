@@ -1,6 +1,6 @@
 <%= content_for :top_actions do %>
   <%= link_to t("actions.back_button"), :back, class: "link-hover left-[1rem] absolute ml-5"%>
-<%end%>
+<% end %>
 
 <h1 class = "m-5 text-center p-2"><%= @subscription.name%></h1>
 
@@ -22,7 +22,7 @@
           <td><%= history.id%></td>
           <td><%= history.price%> RON</td>
           <td><%= history.recorded_on%></td>
-          <%= form_with model: history do |form|%>
+          <%= form_with model: [@subscription, history] do |form|%>
             <td>
               <div class = "date-selects">
                 <%= form.date_select :recorded_on%>
@@ -32,8 +32,8 @@
                 <%= form.text_field :price%> RON
             </td>
             <td><%= form.submit "Save"%></td>
-          <%end%>
+          <% end %>
         </tr>
-      <%end%>
+      <% end %>
     </tbody>
   </table>

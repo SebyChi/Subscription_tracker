@@ -1,7 +1,7 @@
 <% content_for :top_actions do %>
   <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover left-[1rem] absolute ml-5"%>
   <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover right-[1rem] absolute m-5"%>
-<%end%>
+<% end %>
 
   <h1 class = "m-5"><%= @subscription.name%></h1>
 
@@ -17,7 +17,7 @@
         <%=render "form_notice", subscription: @subscription %>
       <% else %>
         <%= button_to t("actions.unsubscribe"), subscription_subscriber_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?"} %>
-      <%end%>
+      <% end %>
     </div> 
   </div>
 </div>
@@ -43,7 +43,7 @@
                <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
                <td><%= version.event%></td>
             </tr>
-         <%end%>
+         <% end %>
       </tbody>
    </table>
 

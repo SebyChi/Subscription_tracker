@@ -27,8 +27,10 @@
     [ "sessions", "users"].include?(controller_name) || 
     (["items", "subscriptions"].include?(controller_name) && 
     ["audit", "edit", "new", "show"].include?(action_name))|| 
-    (["subscriptions"].include?(controller_name) &&
-    ["price_history"].include?(action_name))) 
+    (["price_histories"].include?(controller_name) &&
+    ["index"].include?(action_name)) ||
+    (["expenses"].include?(controller_name) &&
+    ["index"].include?(action_name))) 
   %>
     <%= render "shared/sidebar" %>
   <% end %>

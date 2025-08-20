@@ -1,7 +1,7 @@
 <div class = "m-4">
   <%cache @item do%>
     <h1><%= @item.name%>-<%= @item.serial_number%></h1>
-  <%end%>
+  <% end %>
   <div id = "Informatii">
     <p><%= t("items.purchase_statement")%> <%= @item.purchased_on%>.</p>
     <p><%= t("items.price_statement")%> <%= @item.base_cost%> <%= current_user.preferred_currency%>.</p>
@@ -39,7 +39,7 @@
           <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
           <td><%= version.event%></td>
         </tr>
-      <%end%>
+      <% end %>
     </tbody>
   </table>
 </div>

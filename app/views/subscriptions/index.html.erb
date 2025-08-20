@@ -50,7 +50,7 @@
           <td class = "text-center"><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
           <td class = "text-center"><%= subscription.typology&.humanize%></td>
         </tr>
-        <%end%>
+        <% end %>
       </tbody>
 
     </table>
