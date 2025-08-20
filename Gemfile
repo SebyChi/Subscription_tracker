@@ -29,6 +29,8 @@ gem "ransack"
 
 gem "chartkick"
 
+gem "lucide-rails"
+
 gem "groupdate"
 
 gem "whenever", require: false

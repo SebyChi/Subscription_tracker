@@ -12,18 +12,10 @@ module DashboardHelper
 
   def arrow_type
     if percent_change.positive?
-      icon = <<-HTML
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-400 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
-        </svg>
-      HTML
+      icon = lucide_icon "arrow-up", class: "h-6 w-6 mr-1 text-red-400"
       color = "text-red-400"
     else
-      icon = <<-HTML
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6" />
-        </svg>
-      HTML
+      icon = lucide_icon "arrow-down", class: "h-6 w-6 mr-1 text-green-400"
       color = "text-green-400"
     end
 
@@ -39,18 +31,10 @@ module DashboardHelper
 
   def change_det
     if change.positive?
-      icon = <<-HTML
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-400 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
-        </svg>
-        HTML
-        color = "text-red-400"
+      icon = lucide_icon "arrow-up", class: "h-6 w-6 mr-1 text-red-400"
+      color = "text-red-400"
     else
-      icon = <<-HTML
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6" />
-        </svg>
-      HTML
+      icon = lucide_icon "arrow-down", class: "h-6 w-6 mr-1 text-green-400"
       color = "text-green-400"
     end
 

@@ -5,7 +5,6 @@ FactoryBot.define do
     password { "securepassword" }
     password_confirmation { "securepassword" }
     preferred_currency { "RON" }
-    role { "staff" }
 
     trait :admin do
       role { "admin" }

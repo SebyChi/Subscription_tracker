@@ -59,8 +59,13 @@ class UserTest < ActiveSupport::TestCase
     assert @user.admin?
   end
 
+  test "validates contributor" do
+    @user.role = "contributor"
+    assert @user.contributor?
+  end
+
   test "doesnt validate admin" do
-    @user.role = "staff"
+    @user.role = "viewer"
     assert_not @user.admin?
   end
 
@@ -73,8 +78,8 @@ class UserTest < ActiveSupport::TestCase
     assert_equal @user3.preferred_currency, "USD"
   end
 
-  test "role is set to staff after creation" do
-    assert_equal @user3.role, "staff"
+  test "role is set to viewer after creation" do
+    assert_equal @user3.role, "viewer"
   end
 
   test "role doesnt get overwritten when creating" do
