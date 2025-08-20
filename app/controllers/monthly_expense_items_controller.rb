@@ -1,0 +1,2 @@
+class MonthlyExpenseItemsController < ApplicationController
+end

@@ -1,0 +1,39 @@
+<%= content_for :top_actions do %>
+  <%= link_to t("actions.back_button"), :back, class: "link-hover left-[1rem] absolute ml-5"%>
+<%end%>
+
+<h1 class = "m-5 text-center p-2"><%= @subscription.name%></h1>
+
+<div id = "Table" class = "w-[98%] rounded-xl m-5">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Old cost</th>
+        <th>Old date</th>
+        <th>New date</th>
+        <th>New price</th>
+        <th>Save</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @subscription.price_histories.order("recorded_on DESC").each do |history|%>
+        <tr>
+          <td><%= history.id%></td>
+          <td><%= history.price%> RON</td>
+          <td><%= history.recorded_on%></td>
+          <%= form_with model: history do |form|%>
+            <td>
+              <div class = "date-selects">
+                <%= form.date_select :recorded_on%>
+              </div>
+            </td>
+            <td>
+                <%= form.text_field :price%> RON
+            </td>
+            <td><%= form.submit "Save"%></td>
+          <%end%>
+        </tr>
+      <%end%>
+    </tbody>
+  </table>

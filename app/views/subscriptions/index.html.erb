@@ -41,14 +41,14 @@
       <tbody>
         <% @subscriptions.each do |subscription|%>
         <tr onclick="location.href='<%=subscription_path(subscription.id)%>'">
-          <td><%=subscription.name%></td>
-          <td><%= subscription.category.humanize%>
-          <td><%= subscription.expires_on%></td>
-          <td>
+          <td class = "text-center"><%=subscription.name%></td>
+          <td class = "text-center"><%= subscription.category.humanize%>
+          <td class = "text-center"><%= subscription.expires_on%></td>
+          <td class = "text-right">
             <%= "#{subscription.cost} #{subscription.currency} / " +(subscription.plan_type == "monthly" ? "month" :subscription.plan_type == "yearly" ? "year" : "") %>
           </td>
-          <td><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
-          <td><%= subscription.typology&.humanize%></td>
+          <td class = "text-center"><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
+          <td class = "text-center"><%= subscription.typology&.humanize%></td>
         </tr>
         <%end%>
       </tbody>

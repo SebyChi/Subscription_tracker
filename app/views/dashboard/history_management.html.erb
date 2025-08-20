@@ -6,7 +6,7 @@
       <tr>
         <th>Name</th>
         <th>Model</th>
-        <th>Old price</th>
+        <th>Price</th>
         <th>Modify</th>
       </tr>
     </thead>
@@ -16,7 +16,7 @@
           <td><%= sub.name%></td>
           <td><%= sub.class%></td>
           <td><%= sub.cost%> <%= sub.currency.upcase%></td>
-          <td><%= link_to "See history"%> </td>
+          <td><%= link_to "See history", subscription_price_histories_path(sub)%> </td>
         </tr>
       <%end%>
       <% @months.each do |month|%>

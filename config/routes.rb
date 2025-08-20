@@ -26,9 +26,11 @@ resources :subscriptions do
   end
 
   resources :subscribers, only: [ :create, :destroy ]
+  resources :price_histories, only: [ :index, :update ]
 end
 
 resources :monthly_expenses
+resources :monthly_expense_items
 
 resources :subscribers, only: [ :create ] do
   collection do

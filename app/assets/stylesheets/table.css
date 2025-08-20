@@ -16,7 +16,7 @@ a:hover, #Table a:hover {
 
 #Table th,
 #Table td {
-  @apply border-solid border-[var(--border-color)] border p-[12px_12px] text-left text-lg;
+  @apply border-solid border-[var(--border-color)] border p-[12px_12px] text-lg;
 }
 
 #Table th {
