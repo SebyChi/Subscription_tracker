@@ -1,3 +1,5 @@
+const { transform } = require('esbuild')
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
@@ -9,6 +11,16 @@ module.exports = {
   ],
   theme: {
     extend: {
+      keyframes: {
+        big:{
+          '0%, 100%': {transform: 'scale(1)'},
+          '25%, 75%': {transform: 'scale(2.5)'},
+          '50%': {transform: 'scale(5)'},
+        },
+      },
+      animation:{
+        'big-pulse': 'big 1s linear infinite',
+      },
       fontFamily: {
         sans: ['Montserrat', 'sans-serif'],
       },

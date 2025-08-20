@@ -12,7 +12,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
         category: "entertainment",
         expires_on: Date.today + 30,
         plan_type: "monthly",
-        currency: "USD"
+        currency: "USD",
+        typology: "Fixed"
       }
     }
     @invalid_subscription_params = {
@@ -88,7 +89,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update with valid params" do
-    Subscription.stubs(:calculate_base_cost).returns(true)
+    Subscription.stubs(:convert_monthly).returns(true)
 
     patch subscription_path(@subscription), params: @valid_subscription_params
 
@@ -100,7 +101,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not update with invalid params" do
-    Subscription.stubs(:calculate_base_cost).returns(true)
+    Subscription.stubs(:convert_monthly).returns(true)
 
     patch subscription_path(@subscription), params: @invalid_subscription_params
 
@@ -118,5 +119,10 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     follow_redirect!
 
     assert_no_match "TestSub", response.body
+  end
+
+  test "advanced edit takes user to the correct page" do
+    get advanced_edit_subscription_path(@subscription)
+    assert_response :success
   end
 end

@@ -8,7 +8,6 @@ class CurrencyConverter
     end
 
     rates ||= CurrencyApiClient.get_rates(from_currency)
-
     rate = rates[to_currency.upcase]
 
     return amount unless rate

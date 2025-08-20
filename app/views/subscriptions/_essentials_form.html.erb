@@ -1,0 +1,7 @@
+<%= form_with model: subscription, local: true, html: {class: "forms"} do |form| %>
+  <div class="form-group">
+    <%= form.label :cost, t("items.price")%>
+    <%= form.text_field :cost%>
+  </div> 
+  <%= form.submit t("actions.save"), class: "btn-save"%>
+<% end %>

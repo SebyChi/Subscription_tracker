@@ -22,6 +22,7 @@ end
 resources :subscriptions do
   member do
     get :version, to: "subscriptions#audit", as: :audit
+    get :advanced_edit, to: "subscriptions#advanced_edit", as: :advanced_edit
   end
 
   resources :subscribers, only: [ :create, :destroy ]
@@ -35,7 +36,7 @@ resources :subscribers, only: [ :create ] do
 end
 
   get "/dashboard", to: "dashboard#show", as: :dashboard
-  get "/settings", to: "dashboard#setting", as: :settings
+  get "/settings", to: "dashboard#settings", as: :settings
   get "/user_management", to: "dashboard#management", as: :user_management
   get "/welcome", to: "application#welcome", as: :welcome
   get "/main", to: "application#main", as: :main

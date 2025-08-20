@@ -1,0 +1,56 @@
+.forms {
+  @apply bg-[var(--secondary-bg)] p-[1rem] rounded-xl shadow-[0_0_1opx_rgba(0,0,0,0.3)] max-w-lg m-[4rem_auto] flex flex-col gap-[1rem] text-white w-full box-border text-center;
+}
+
+.form-group {
+  @apply w-full flex flex-col gap-[0.5rem] items-center;
+}
+
+.form-group label {
+  @apply w-full text-base;
+}
+
+.date-selects {
+  @apply flex gap-[0.5rem] w-full;
+}
+
+.date-selects select {
+  @apply flex-auto p-[0.75rem] rounded-md bg-[var(--fourth-bg)] text-white box-border;
+}
+
+label {
+  @apply text-[var(--text-light)] font-semibold inline-block mb-[0.25rem];
+}
+
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+  @apply bg-[var(--fourth-bg)] text-[var(--text-light)] border-solid border border-[var(--border-color)] rounded-sm max-w-3xs box-border text-sm w-full p-[0.75rem];
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus,
+textarea:focus {
+  @apply bg-[var(--primary-bg)] outline-none border-[var(--highlight)];
+}
+.edit-create-form {
+  @apply p-[1rem] flex gap-[1rem];
+}
+
+input[type="submit"],
+button {
+  @apply bg-[var(--highlight)] text-[var(--primary-bg)] border-none p-[10px_16px] font-semibold  text-sm rounded-sm cursor-pointer min-w-[100px] w-auto;
+  transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover,
+button:hover {
+  @apply bg-[#00B89C];
+}

@@ -24,10 +24,21 @@
 
     <thead>
       <tr>
-        <th><%= t("items.name_table")%></th>
-        <th><%= t("items.serial")%></th>
-        <th><%= t("items.category")%></th>
-        <th><%= t("items.price")%></th>
+        <th onclick="location.href='<%= sort_url(@query, :name)%>'">
+          <%= t("items.name_table")%>
+        </th>
+        <th onclick="location.href='<%= sort_url(@query, :serial_number)%>'">
+          <%= t("items.serial")%>
+        </th>
+        <th onclick="location.href='<%= sort_url(@query, :created_at)%>'">
+          <%= t("items.created_at")%>
+        </th>
+        <th onclick="location.href='<%= sort_url(@query, :category)%>'">
+          <%= t("items.category")%>
+        </th>
+        <th onclick="location.href='<%= sort_url(@query, :base_cost)%>'">
+          <%= t("items.price")%>
+        </th>
       </tr>
     </thead>
 
@@ -36,6 +47,7 @@
       <tr onclick="location.href='<%=item_path(item.id)%>'">
         <td><%= item.name%></td>
         <td><%= item.serial_number%></td>
+        <td><%= item.created_at.in_time_zone.strftime("%Y-%m-%d %H:%M:%S %Z")%></td>
         <td><%= item.category.humanize%></td>
         <td><%= item.base_cost%> <%= current_user.preferred_currency%></td>
       </tr>

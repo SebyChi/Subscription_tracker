@@ -1,0 +1,4 @@
+<% content_for :top_actions do%>
+  <%= link_to "Cancel", subscription_path(@subscription), class: "link-hover left-[1rem] absolute mt-5"%>
+<% end %>
+<%= render "form_subscription", subscription: @subscription%>

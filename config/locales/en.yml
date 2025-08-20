@@ -1,33 +1,8 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
+  cards: 
+    percent: "Percent Change"
+    months: "Over the last two months"
+    compare: "Compared to last month"
   settings:
     user: "Manage User"
     notification: "Toggle notifications"
@@ -45,6 +20,8 @@ en:
     insight: "Insights"
   text:
     password_forget: "Forgot password?"
+    filter: "Filter"
+    total_cost: "The total cost for the %{category} is %{sum_subscriptions} RON per month"
   auth:
     login: "Login"
     signup: "Create account"
@@ -57,6 +34,7 @@ en:
     user_name: "User name"
     currency: "Preferred currency"
   actions:
+    adv_edit: "Advanced Edit"
     back_button: "Back"
     settings: "Settings"
     manage_users: "Manage users"
@@ -66,14 +44,16 @@ en:
     edit: "Edit"
     delete: "Delete"
     unsubscribe: "Unsubscribe"
+    dashboard: "Dashboard"
   items:
     name: "Items"
     total: "Total items: "
-    total_value: "The total value is: "
+    total_value: "Total Items Cost "
     search: "Search items"
     search_params: "Search by name, category or serial number"
     category_filter: "Filter by category"
     all_category: "All Categories"
+    all_typology: "All Typologies"
     add: "Add a new item"
     name_table: "Name"
     serial: "Serial number"
@@ -82,24 +62,25 @@ en:
     purchased_on: "Purchase date"
     purchase_statement: "The product was bought at"
     price_statement: "The price for the product was"
+    created_at: "Created at"
   subscriptions: 
     name: "Subscriptions"
     total: "Total subscriptions"
-    total_cost: "The total cost is"
+    total_cost: "Total Subscriptions Cost"
     add: "Add a new subscription"
     search: "Search subscriptions"
     search_params: "Search"
     expiry_date: "Expiry date"
     notification: "Subscribed"
     price_description:
-      weekly: "The subscription costs %{cost} %{currency} per week."
       monthly: "The subscription costs %{cost} %{currency} per month."
       yearly: "The subscription costs %{cost} %{currency} per year."
     expire_description: "The subscription expires on"
     currency: "Currency"
     reccurence: "Reccurence"
+    typology: "Typology"
   audit:  
-    title: "List of the last 10 modifications"
+    title: "List of the last 5 modifications"
     self_title: "List of modifications for"
     date: "Date"
     modifications: "Modification"

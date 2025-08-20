@@ -1,32 +1,31 @@
-<div>
-   <%cache @subscription do%>
-      <h1><%= @subscription.name%></h1>
-   <%end%>
-   <div id = "Informatii">
-      <%= t("subscriptions.price_description.#{@subscription.plan_type}",
-       cost: @subscription.base_cost,
-       currency: current_user.preferred_currency) %>
-         <p><%= t("subscriptions.expire_description")%> <%= @subscription.expires_on%>.</p>
-   </div>
-   <div>
-      <div class = "button-group">
-         <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover"%>
-         <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover"%>
-      </div>
-      <div class = "top-buttons">
-         <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
-         <% unless @subscription.subscribers.exists?(user_id: current_user.id) %>
-            <%=render "form_notice", subscription: @subscription %>
-         <% else %>
-            <%= button_to t("actions.unsubscribe"), subscription_subscriber_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?"} %>
-         <%end%>
-      </div> 
-   </div>
+<% content_for :top_actions do %>
+  <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover left-[1rem] absolute ml-5"%>
+  <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover right-[1rem] absolute m-5"%>
+<%end%>
+
+  <h1 class = "m-5"><%= @subscription.name%></h1>
+
+  <div id = "Informatii" class = "m-5">
+    <%= t("subscriptions.price_description.#{@subscription.plan_type}",
+      cost: @subscription.cost,
+      currency: @subscription.currency) %>
+    <p><%= t("subscriptions.expire_description")%> <%= @subscription.expires_on%>.</p>
+  </div>
+    <div>
+      <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
+      <% unless @subscription.subscribers.exists?(user_id: current_user.id) %>
+        <%=render "form_notice", subscription: @subscription %>
+      <% else %>
+        <%= button_to t("actions.unsubscribe"), subscription_subscriber_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?"} %>
+      <%end%>
+    </div> 
+  </div>
 </div>
 
-<h2 style = "text-align:center"><%= t("audit.title")%></h2>
+<%= render "chart_subscription"%>
 
-<div id = "Table">
+<h2 class = "pt-[2rem] text-center"><%= t("audit.title")%></h2>
+<div id = "Table" class = "w-[98%] rounded-xl m-5">
    <table>
       <thead>
          <tr>
@@ -37,7 +36,7 @@
          </tr>
       </thead>
       <tbody>
-         <% @subscription.versions.order("created_at DESC").limit(10).each do |version|%>
+         <% @subscription.versions.order("created_at DESC").limit(5).each do |version|%>
             <tr>
                <td><%= User.find_by(email_address: version.whodunnit)&.user_name%></td>
                <td><%= version.whodunnit%></td>
@@ -47,8 +46,8 @@
          <%end%>
       </tbody>
    </table>
-</div>
 
 <br>
 
 <%= link_to t("audit.see_all"), audit_subscription_path(@subscription), class: "link-hover"%>
+</div>

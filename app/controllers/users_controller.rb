@@ -3,6 +3,7 @@ class UsersController < ApplicationController
   before_action :set_user, only: [ :destroy, :update, :edit, :show ]
 
   def preference_update
+    @currency = current_user.preferred_currency
     if current_user.update(preferred_currency: params[:user][:preferred_currency])
       update_price_ranges
     end
@@ -69,10 +70,6 @@ class UsersController < ApplicationController
   end
 
   def update_price_ranges
-    Subscription.find_each do |sub|
-      new_cost = CurrencyConverter.convert(sub.cost, sub.currency, current_user.preferred_currency)
-      sub.update_column(:base_cost, new_cost)
-    end
     Item.find_each do |item|
       new_cost = CurrencyConverter.convert(item.value, "RON", current_user.preferred_currency)
       item.update_column(:base_cost, new_cost)

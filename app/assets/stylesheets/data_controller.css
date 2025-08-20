@@ -1,0 +1,37 @@
+[data-controller="preferences"] button {
+  @apply bg-[var(--highlight)] w-[300px] h-[60px] p-[12px_24px] text-[1.1rem] text-[var(--third-bg)] font-semibold rounded-lg cursor-pointer block m-[0_auto];
+  transition: background-color 0.2s ease;
+}
+
+[data-controller="preferences"] button:hover {
+  @apply bg-[var(--highlight)];
+}
+
+[data-preferences-target="panel"] {
+  @apply mt-[2rem] bg-[var(--secondary-bg)] p-[2rem] rounded-xl flex flex-col gap-[1.5rem] max-w-lg ml-auto mr-auto;
+}
+
+[data-preferences-target="panel"].hidden {
+  @apply hidden;
+}
+
+[data-preferences-target="panel"] div {
+  @apply flex flex-col gap-[0.5rem];
+}
+
+[data-preferences-target="panel"] label {
+  @apply text-[var(--text-light)] text-base;
+}
+
+[data-preferences-target="panel"] select {
+  @apply bg-[var(--third-bg)] text-[#ffffff] border-solid border border-[#4e526a] rounded-md p-[0.5rem] text-base;
+}
+
+[data-preferences-target="panel"] input[type="submit"] {
+  @apply bg-[var(--highlight)] text-[var(--third-bg)] border-none p-[0.75rem] rounded-lg font-semibold cursor-pointer mt-[1rem];
+  transition: background-color 0.2s ease;
+}
+
+[data-preferences-target="panel"] input[type="submit"]:hover {
+  @apply bg-[var(--highlight)];
+}

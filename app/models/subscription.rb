@@ -1,15 +1,19 @@
 class Subscription < ApplicationRecord
-  validates :name, :cost, :expires_on, :plan_type, :category, :currency, presence: true
+  validates :name, :cost, :expires_on, :plan_type, :category, :currency, :typology, presence: true
   validates :cost, numericality: { greater_than_or_equal_to: 0 }
 
   has_many :subscribers, dependent: :destroy
   has_many :users, through: :subscribers
+  has_many :price_histories, dependent: :destroy
   has_one_attached :featured_image
 
   has_paper_trail
 
+  after_commit :check_renewal, on: [ :create, :update ]
+  after_update :record_price_change
+
   def self.ransackable_attributes(auth_object = nil)
-    [ "name", "cost", "expires_on", "category", "plan_type", "currency" ]
+    [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology", "base_cost" ]
   end
 
   def self.ransackable_associations(auth_object = nil)
@@ -23,40 +27,61 @@ class Subscription < ApplicationRecord
   end
 
   def self.renew_subscription
-    where("expires_on = ?", Date.today).find_each do |subscription|
+    where("expires_on = ?", Date.current).find_each do |subscription|
       subscription.renew!
+      MonthlyExpense.update_price(subscription)
+      if subscription.typology == "variable"
+        subscription.price_renewal
+      end
     end
-  end
-
-  def self.calculate_base_cost (preferred_currency, subscription, rates: nil)
-    subscription.base_cost = CurrencyConverter.convert(subscription.cost, subscription.currency, preferred_currency, rates: rates)
   end
 
   def renew!
     new_date = case plan_type
-    when "weekly"  then expires_on + 1.week
     when "monthly" then expires_on + 1.month
     when "yearly"  then expires_on + 1.year
     end
     update!(expires_on: new_date) if new_date
   end
 
-  def self.monthly_subscription (subscriptions)
-    monthly_costs = subscriptions.map do |sub|
-    case sub.plan_type
-    when "weekly"   then sub.base_cost.to_f * 4.35
-    when "yearly"   then sub.base_cost.to_f / 12
-    when "monthly"  then sub.base_cost.to_f
-    else 0
+  def convert_monthly
+    case self.plan_type
+    when "yearly"
+      self.base_cost = self.cost.to_f / 12
+      self.base_cost = CurrencyConverter.convert(self.base_cost, self.currency, "RON")
+    when "monthly"
+      self.base_cost = CurrencyConverter.convert(self.cost, self.currency, "RON")
     end
   end
-  return 0 if monthly_costs.empty?
-  monthly_costs.sum.round(2)
-end
 
   def notify_users
     users.find_each do |user|
       SubscriptionMailer.with(subscription: self, user: user).is_expiring.deliver_later
+    end
+  end
+
+  def price_renewal
+    users.find_each do |user|
+      SubscriptionMailer.with(subscription: self, user: user).renew_price.deliver_later
+    end
+  end
+
+  private
+
+  def check_renewal
+    return if @renewal
+    @renewal = true
+    Subscription.renew_subscription
+  ensure
+    @renewal = false
+  end
+
+  def record_price_change
+    if saved_change_to_base_cost?
+      self.price_histories.create!(
+        price: base_cost_was,
+        recorded_on: Date.today
+      )
     end
   end
 end

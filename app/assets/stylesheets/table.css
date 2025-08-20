@@ -1,0 +1,36 @@
+a, #Table a {
+  @apply text-[var(--highlight)] no-underline font-semibold;
+}
+
+a:hover, #Table a:hover {
+  @apply underline;
+}
+
+#Table {
+  @apply overflow-x-auto mt-[10px] font-[var(--font-sans)] rounded-2xl;
+}
+
+#Table table {
+  @apply w-full border-collapse bg-[var(--secondary-bg)] text-[var(--text-light)] text-[1rem];
+}
+
+#Table th,
+#Table td {
+  @apply border-solid border-[var(--border-color)] border p-[12px_12px] text-left text-lg;
+}
+
+#Table th {
+  @apply bg-[var(--highlight)] text-[var(--primary-bg)] font-bold uppercase tracking-wider;
+}
+
+#Table tr:nth-child(even) {
+  @apply bg-[var(--primary-bg)];
+}
+
+#Table tr:hover {
+  @apply bg-[#00B89C] cursor-pointer text-[var(--text-light)];
+}
+
+.table-wrap {
+  @apply max-w-[900px] m-0 p-[1rem] rounded-lg;
+}

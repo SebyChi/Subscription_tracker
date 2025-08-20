@@ -1,0 +1,49 @@
+<div class = "w-[98%] font-bold mt-5 bg-[var(--third-bg)] border border-[var(--border-color)] rounded-xl">
+  <%= line_chart @data, download: true, height: "400px", library: {
+    scales: {
+      x: {
+        grid: {
+          color: "rgb(0,209,178)",
+          lineWidth: 1,
+          drawTicks: true
+        },
+        ticks: {
+          color: "#F5F7FA",
+          font: { size: 16}
+        }
+      },
+      y: {
+        grid: {
+          color: "rgb(0,209,178)",
+          lineWidth: 1
+        },
+        ticks: {
+          color: "#F5F7FA",
+          font: { size: 16}
+        }
+      }
+    },
+    plugins: {
+      legend: {
+        labels: {
+          color: "#F5F7FA",
+          font: { size: 16}
+        }
+      },
+      title: {
+        display: true,
+        text: "Price variation over months",
+        color: "#F5F7FA",
+        font: {
+          size: 20,
+        },
+        padding: {
+          top: 10,
+          left: 30,
+          right:30,
+          bottom: 30
+        }
+      }
+    }
+} %>
+</div>

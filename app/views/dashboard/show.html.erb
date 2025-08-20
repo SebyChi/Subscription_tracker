@@ -1,23 +1,30 @@
 <%= render "shared/sidebar"%>
-  <div class = " main-content dashboard-page"> 
-    <div class = "stat-cards">
-      <%= link_to items_path, class: "card-button" do%>
-      <div class = "card-items">
-        <h1><%= t("items.name") %></h1>
-        <h2><%= t("items.total")%></h2>
-        <p><%= @items_count%></p>
-        <h2><%= t("items.total_value")%></h2>
-        <p><%= @sum_item%> <%= current_user.preferred_currency%></p>
+  <div class = "dashboard-page"> 
+  <%= render "line_chart"%>
+    <div class = "flex justify-between gap-8 mt-6 w-[60vw]">
+      <div class = "bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full">
+        <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("subscriptions.total_cost")%></p>
+        <h2 class="text-[var(--text-light)] text-xl text-center">
+          <%= @sum_subscriptions.to_f.round(2)%> RON
+        </h2>
+        <%= change_det%>
+        <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("cards.compare")%></p>
       </div>
-      <%end%>
-      <%= link_to subscriptions_path, class: "card-button" do%>
-      <div class = "card-subscriptions">
-        <h1><%= t("subscriptions.name")%></h1>
-        <h2><%= t("subscriptions.total")%></h2>
-        <p><%= @subscriptions_count%></p>
-        <h2><%= t("subscriptions.total_cost")%></h2>
-        <p><%= @sum_subscriptions%> <%= current_user.preferred_currency%>/month</p>
+      
+      <div class="bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full">
+      <h2 class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("cards.percent")%></h2>
+      <div class="flex items-center mb-2">
+        <%= arrow_type%>
       </div>
-      <%end%>
+      <p class="text-[var(--text-light)] text-md text-center">
+        <%= t("cards.months")%>
+      </p>
+    </div>
+
+    <div class="bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full">
+      <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("items.total_value")%></p>
+      <h2 class="text-[var(--text-light)] text-sm text-center">
+        <%= Item.sum(:base_cost).to_f.round(2)%> <%=current_user.preferred_currency.humanize%>
+      </h2>
     </div>
   </div>

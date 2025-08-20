@@ -15,12 +15,21 @@
 }
 
 .sidebar-link {
-  @apply text-[var(--text-light)] font-semibold text-[1.1rem] pt-[0.5rem] pr-[0.75rem] pb-[0.5rem] pl-[0.75rem] block rounded-[4px] no-underline transition-transform duration-300 ease-in-out;
+  @apply text-[var(--text-light)] font-semibold text-2xl pt-[0.5rem] pr-[0.75rem] pb-[0.5rem] pl-[0.75rem] block rounded-sm no-underline transition-transform duration-300 ease-in-out;
 }
 
 .sidebar-link:hover,
 .sidebar-link:focus {
   @apply bg-[var(--highlight)] text-[var(--primary-bg)] scale-[1.1] no-underline outline-none;
+}
+.pulse-on-idle {
+  @apply animate-pulse;
+}
+
+.pulse-on-idle:hover,
+.pulse-on-idle:focus,
+.pulse-on-idle:active {
+  animation: none;
 }
 
 .sidebar-toggle-btn {

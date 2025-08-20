@@ -1,37 +1,31 @@
 <button 
-  data-drawer-target="default-sidebar" 
-  data-drawer-toggle="default-sidebar" 
-  aria-expanded="true"
-  aria-controls="default-sidebar" 
-  type="button"
-  class="sidebar-toggle-btn"
->
-  <%= image_tag "chatgpt_image.png", alt: "Menu", class: "icon toggle-icon" %>
+    data-drawer-target="default-sidebar" 
+    data-drawer-toggle="default-sidebar" 
+    aria-expanded="true"
+    aria-controls="default-sidebar" 
+    type="button"
+    class="sidebar-toggle-btn pulse-on-idle "
+  >
+    <%= image_tag "chatgpt_image.png", alt: "Menu", class: "icon toggle-icon" %>
 </button>
-
 <aside id="default-sidebar" class="sidebar transition-transform left-0 top-0 -translate-x-full bg-base-300" aria-label="Sidebar">
   <ul class="sidebar-list">
     <li class="sidebar-item">
-      <%= image_tag "items_image.png", alt: "Items", class: "sidebar-icon" %>
-      <%= link_to t("items.name"), items_path, class: "sidebar-link" %>
+      <%= items_page? %>
     </li>
     <li class="sidebar-item">
-      <%= image_tag "subscription_image.png", alt: "Subscriptions", class: "sidebar-icon" %>
-      <%= link_to t("subscriptions.name"), subscriptions_path, class: "sidebar-link" %>
+      <%= subscriptions_page? %>
     </li>
     <li class="sidebar-item">
-      <%= image_tag "settings_image.png", alt: "Settings", class: "sidebar-icon" %>
-      <%= link_to t("actions.settings"), settings_path, class: "sidebar-link" %>
+      <%= settings_page? %>
     </li>
     <% if current_user&.admin? %>
       <li class="sidebar-item">
-        <%= image_tag "users_image.png", alt: "Users", class: "sidebar-icon" %>
-        <%= link_to t("actions.manage_users"), user_management_path, class: "sidebar-link" %>
+       <%= users_page? %>
       </li>
     <% end %>
     <li class="sidebar-item">
-      <%= image_tag "logout_image.png", alt: "Logout", class: "sidebar-icon" %>
-      <%= link_to t("auth.logout"), destroy_session_path, method: :delete, data: { confirm: "Are you sure?" }, class: "sidebar-link" %>
+      <%= logout %>
     </li>
   </ul>
 </aside>

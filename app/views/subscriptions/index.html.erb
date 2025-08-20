@@ -1,34 +1,40 @@
 <h1 style= "text-align:center;"><%= t("subscriptions.name")%></h1>
 
-<div class="header-row">
+<div class="header-row gap-8 m-5 rounded-2xl">
   <%= link_to t("subscriptions.add"), new_subscription_path, class: "link-hover"%>
-  <div>
     <%= search_form_for @query, url: subscriptions_path, method: :get, class: "search-bar" do |form| %>
       <div>
         <%= form.label :name_or_category_cont, t("subscriptions.search") %>
         <%= form.search_field :name_or_category_cont, placeholder: t("subscriptions.search_params")%>
       </div>
       <div>
-        <%= label_tag :category, t("items.categoy_filter") %>
-        <%= select_tag :category, options_for_select(@categories.unshift(t("items.all_category")).map { |c| [c.humanize, c] }, params[:category]), include_blank: false %>
+       <%= render "shared/multi_level_dropdown" %>
       </div>
       <div>
-        <%= form.submit t("actions.search") %>
+        <%= form.submit t("actions.search"), class: "flex "%>
       </div>
     <% end %>
-  </div>
 </div>
-
-  <div id = "Table">
-    <table>
-
+  <div id = "Table" class = "w-[98%] flex justify-between m-5">
+    <table >
       <thead>
         <tr>
-          <th><%= t("items.name_table")%></th>
-          <th><%= t("items.category")%></th>
-          <th><%= t("subscriptions.expiry_date")%></th>
-          <th><%= t("items.price")%></th>
-          <th><%= t("subscriptions.subscribed")%>?</th>
+          <th onclick="location.href='<%= sort_url(@query, :name, {} )%>'">
+            <%= t("items.name_table") %>
+          </th>
+          <th onclick="location.href='<%= sort_url(@query, :category)%>'">
+            <%= t("items.category")%>
+          </th>
+          <th onclick="location.href='<%= sort_url(@query, :expires_on)%>'">
+            <%= t("subscriptions.expiry_date")%>
+          </th>
+          <th onclick="location.href='<%= sort_url(@query, :base_cost)%>'">
+            <%= t("items.price")%>
+          </th>
+          <th><%= t("subscriptions.subscribed")%></th>
+          <th onclick="location.href='<%= sort_url(@query, :typology)%>'">
+            <%= t("subscriptions.typology")%>
+          </th>
         </tr>
       </thead>
 
@@ -39,12 +45,20 @@
           <td><%= subscription.category.humanize%>
           <td><%= subscription.expires_on%></td>
           <td>
-              <%= "#{subscription.base_cost} #{current_user.preferred_currency} / " +(subscription.plan_type == "weekly" ? "week" :subscription.plan_type == "monthly" ? "month" :subscription.plan_type == "yearly" ? "year" : "") %>
+            <%= "#{subscription.cost} #{subscription.currency} / " +(subscription.plan_type == "monthly" ? "month" :subscription.plan_type == "yearly" ? "year" : "") %>
           </td>
           <td><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
+          <td><%= subscription.typology&.humanize%></td>
         </tr>
         <%end%>
       </tbody>
 
     </table>
+      <%= pie_chart @chart_data, width: "550px", height:"400px", download: true, donut: true, suffix: " RON",  colors: ["#00D1B2", "#FF6F61", "#3B82F6", "#F5A623"], dataset: {borderColor: "#2C3E50"}%>
+</div>
+ <% @sum_subscriptions = @subscriptions&.sum(:base_cost)%>
+    <p class = "ml-5"><%= t("text.total_cost",
+      category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions, )%></p>
+  <div class = "dashboard-page">
+    <%= render "multi_line_subscription"%>
   </div>

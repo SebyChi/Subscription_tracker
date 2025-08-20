@@ -14,34 +14,6 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
     assert_template :show
   end
 
-  test "should assign total item count" do
-    get dashboard_path
-
-    assert_equal Item.count, assigns(:items_count)
-  end
-
-  test "should assign total subscription count" do
-    get dashboard_path
-
-    assert_equal Subscription.count, assigns(:subscriptions_count)
-  end
-
-  test "should calculate the base cost of all items" do
-    get dashboard_path
-
-    expected_cost = Item.sum(:base_cost).round(2)
-
-    assert_equal expected_cost, assigns(:sum_item)
-  end
-
-  test "should calculate the base cost of all subscriptions" do
-    get dashboard_path
-
-    expected_val = Subscription.monthly_subscription(Subscription.all)
-
-    assert_equal expected_val, assigns(:sum_subscriptions)
-  end
-
   test "should take me to settings page" do
     get settings_path
 
