@@ -64,6 +64,6 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
     @subscription.save!
 
     MonthlyExpense.update_price(@subscription)
-    assert_equal @month.monthly_expense_items.last.name, @subscription.name
+    assert_equal @month.expenses.last.name, @subscription.name
   end
 end

@@ -1,9 +1,9 @@
 require "test_helper"
 
-class MonthlyExpenseItemTest < ActiveSupport::TestCase
+class ExpenseTest < ActiveSupport::TestCase
   def setup
     @month = create(:monthly_expense)
-    @expense_item = MonthlyExpenseItem.new(monthly_expense: @month, name: "Sebi",  cost: 20, paid_on: Date.today, currency: "USD")
+    @expense_item = Expense.new(monthly_expense: @month, name: "Sebi",  cost: 20, paid_on: Date.today, currency: "USD")
   end
 
   test "is valid with all attributes" do

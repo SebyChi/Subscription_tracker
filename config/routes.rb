@@ -29,8 +29,10 @@ resources :subscriptions do
   resources :price_histories, only: [ :index, :update ]
 end
 
-resources :monthly_expenses
-resources :monthly_expense_items
+resources :monthly_expenses do
+  resources :monthy_expense_items, only: [ :index, :update]
+end
+  
 
 resources :subscribers, only: [ :create ] do
   collection do

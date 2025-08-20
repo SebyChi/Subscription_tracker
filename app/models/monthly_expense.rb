@@ -1,6 +1,6 @@
 class MonthlyExpense < ApplicationRecord
   validates :month_name, :total_paid, presence: true
-  has_many :monthly_expense_items, dependent: :destroy
+  has_many :expenses, dependent: :destroy
 
   has_paper_trail
 
@@ -29,7 +29,7 @@ class MonthlyExpense < ApplicationRecord
   end
 
   def add_subscription(subscription)
-    self.monthly_expense_items.create!(
+    self.expenses.create!(
       name: subscription.name,
       cost: subscription.cost,
       currency: subscription.currency,
