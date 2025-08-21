@@ -29,8 +29,7 @@ input[type="email"],
 input[type="password"],
 select,
 textarea {
-  @apply bg-[var(--fourth-bg)] text-[var(--text-light)] border-solid border border-[var(--border-color)] rounded-sm max-w-3xs box-border text-sm w-full p-[0.75rem];
-  transition: border-color 0.3s ease;
+@apply bg-[var(--fourth-bg)] text-[var(--text-light)] border-solid border border-[var(--border-color)] rounded-sm max-w-3xs box-border text-sm w-full p-[0.75rem];
 }
 
 input[type="text"]:focus,

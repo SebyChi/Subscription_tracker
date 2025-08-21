@@ -26,7 +26,13 @@ resources :subscriptions do
   end
 
   resources :subscribers, only: [ :create, :destroy ]
+  resources :price_histories, only: [ :index, :update ]
 end
+
+resources :monthly_expenses do
+  resources :expenses, only: [ :index, :update, :destroy ]
+end
+
 
 resources :subscribers, only: [ :create ] do
   collection do
@@ -40,6 +46,7 @@ end
   get "/user_management", to: "dashboard#management", as: :user_management
   get "/welcome", to: "application#welcome", as: :welcome
   get "/main", to: "application#main", as: :main
+  get "/history", to: "dashboard#history_management", as: :history
 
   get "up", to: "rails/health#show", as: :rails_health_check
 

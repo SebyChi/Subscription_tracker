@@ -18,6 +18,7 @@ ro:
     main_title: "Inventar <br> manager"
     welcome: "Bine ai venit"
     insight: "Informații"
+    history: "Istoric"
   text:
     password_forget: "Ai uitat parola?"
     filter: "Filtru"

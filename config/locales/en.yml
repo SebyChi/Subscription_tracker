@@ -18,6 +18,7 @@ en:
     main_title: "Inventory <br> manager"
     welcome: "Welcome"
     insight: "Insights"
+    history: "History"
   text:
     password_forget: "Forgot password?"
     filter: "Filter"

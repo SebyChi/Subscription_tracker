@@ -17,9 +17,6 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
     <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartkick@5.0.1/dist/chartkick.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
     <%= javascript_importmap_tags %>
 
 
@@ -29,7 +26,11 @@
   <% unless (
     [ "sessions", "users"].include?(controller_name) || 
     (["items", "subscriptions"].include?(controller_name) && 
-    ["audit", "edit", "new", "show"].include?(action_name))) 
+    ["audit", "edit", "new", "show"].include?(action_name))|| 
+    (["price_histories"].include?(controller_name) &&
+    ["index"].include?(action_name)) ||
+    (["expenses"].include?(controller_name) &&
+    ["index"].include?(action_name))) 
   %>
     <%= render "shared/sidebar" %>
   <% end %>

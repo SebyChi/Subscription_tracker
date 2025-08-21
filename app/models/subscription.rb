@@ -9,7 +9,7 @@ class Subscription < ApplicationRecord
 
   has_paper_trail
 
-  after_commit :check_renewal, on: [ :create, :update ]
+  after_commit :check_renewal, on: [ :create ]
   after_update :record_price_change
 
   def self.ransackable_attributes(auth_object = nil)

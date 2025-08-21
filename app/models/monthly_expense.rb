@@ -1,5 +1,6 @@
 class MonthlyExpense < ApplicationRecord
   validates :month_name, :total_paid, presence: true
+  has_many :expenses, dependent: :destroy
 
   has_paper_trail
 
@@ -22,8 +23,17 @@ class MonthlyExpense < ApplicationRecord
   def self.update_price(subscription)
     current_month = Date.today.strftime("%B %Y")
     expense = MonthlyExpense.find_by(month_name: current_month)
-    converted_cost = CurrencyConverter.convert(subscription.base_cost, subscription.currency, "RON")
-    expense&.total_paid += converted_cost
+    expense&.total_paid += subscription.base_cost
     expense&.save!
+    expense.add_subscription(subscription)
+  end
+
+  def add_subscription(subscription)
+    self.expenses.create!(
+      name: subscription.name,
+      cost: subscription.base_cost,
+      currency: subscription.currency,
+      paid_on: Date.today
+    )
   end
 end

@@ -48,11 +48,18 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "current month gets added the correct converted amount for subscription" do
-    @subscription.expires_on = Date.today
-    @subscription.base_cost = 100
-    @subscription.save!
+    Subscription.delete_all
+    @subscription = create(:subscription, expires_on: Date.today, base_cost: 100)
     Subscription.renew_subscription
     @month.reload
     assert_equal 2100, @month.total_paid
+  end
+
+  test "add_subscription creates a month expense item with the right attributes" do
+    Subscription.delete_all
+    @subscription = create(:subscription, expires_on: Date.today, base_cost: 100)
+
+    MonthlyExpense.update_price(@subscription)
+    assert_equal @month.expenses.last.name, @subscription.name
   end
 end

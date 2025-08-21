@@ -4,7 +4,11 @@ class DashboardController < ApplicationController
     @sum_subscriptions = MonthlyExpense.last&.total_paid
   end
 
-  def settings
+  def settings; end
+
+  def history_management
+    @subscriptions = Subscription.all
+    @months = MonthlyExpense.all
   end
 
   def management

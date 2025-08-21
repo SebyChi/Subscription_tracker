@@ -5,6 +5,16 @@ module ApplicationHelper
     (image+link).html_safe
   end
 
+  def history_page?
+    if request.path.include?("history")
+      redirect_to_dashboard
+    else
+      image = image_tag "history_image.png", alt: t("titles.history"), class: "sidebar-icon"
+      link = link_to t("titles.history"), history_path, class: "sidebar-link"
+      (image+link).html_safe
+    end
+  end
+
   def settings_page?
       if request.path.include?("settings")
         redirect_to_dashboard
@@ -87,12 +97,26 @@ module ApplicationHelper
         base<<{ name: "Settings", path: settings_path }
       when "management"
         base<<{ name: "User management", path: user_management_path }
+      when "history_management"
+        base<<{ name: "Price history", path: history_path }
       end
     when "users"
       case action_name
       when "show"
         base<<{ name: "User management", path: user_management_path }
         base<<{ name: @user.user_name, path: user_path(@user) }
+      end
+    when "price_histories"
+      case action_name
+      when "index"
+        base<<{ name: "Price history", path: history_path }
+        base<<{ name: @subscription.name, path: subscription_price_histories_path(@subscription) }
+      end
+    when "expenses"
+      case action_name
+      when "index"
+        base<<{ name: "Price history", path: history_path }
+        base<<{ name: @month.month_name, path: monthly_expense_expenses_path(@month) }
       end
     end
     base
