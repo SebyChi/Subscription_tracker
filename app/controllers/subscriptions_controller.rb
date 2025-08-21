@@ -36,7 +36,6 @@
 
     def create
       @subscription = Subscription.new(subscription_params)
-      @subscription.convert_monthly
       if @subscription.save
         redirect_to @subscription
       else

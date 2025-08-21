@@ -4,7 +4,7 @@ class SubscriptionTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
   include ActionMailer::TestHelper
   def setup
-    @subscription = build(:subscription, cost: 100, currency: "USD", base_cost: 100)
+    @subscription = build(:subscription, cost: 100, currency: "usd", base_cost: 100)
     @month = create(:monthly_expense)
   end
 
@@ -84,10 +84,9 @@ end
 
 
   test "renew! update expires_on with correct interval for monthly plan type" do
-      @subscription.plan_type = "monthly"
+      Subscription.delete_all
+      @subscription = create(:subscription, plan_type: "monthly", expires_on: Date.today)
       old_date = Date.today
-      @subscription.expires_on = old_date
-      @subscription.save!
       @subscription.renew!
 
       assert_equal old_date + 1.month, @subscription.expires_on

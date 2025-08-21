@@ -9,8 +9,12 @@ class Subscription < ApplicationRecord
 
   has_paper_trail
 
+  attr_accessor :skip_conversion
+  attr_accessor :skip_conversion_during_renewal
+    
   after_commit :check_renewal, on: [ :create ]
   after_update :record_price_change
+  before_validation :convert_monthly, unless: -> { skip_conversion }
 
   def self.ransackable_attributes(auth_object = nil)
     [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology", "base_cost" ]
@@ -37,6 +41,8 @@ class Subscription < ApplicationRecord
   end
 
   def renew!
+    return if skip_conversion_during_renewal
+    
     new_date = case plan_type
     when "monthly" then expires_on + 1.month
     when "yearly"  then expires_on + 1.year
