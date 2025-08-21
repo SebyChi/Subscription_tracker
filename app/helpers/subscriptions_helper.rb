@@ -39,4 +39,13 @@ module SubscriptionsHelper
         [ "Variable", "variable" ]
       ]
     end
+
+    def change_status_button(subscription)
+      if subscription.status && current_user.has_permissions?
+        button = button_to t("actions.suspend"), suspend_subscription_path(subscription), method: :patch, class: "!bg-orange-500"
+      else
+        button = button_to t("actions.suspend"), suspend_subscription_path(subscription), method: :patch, class: "!bg-green-500"
+      end
+      button
+    end
 end

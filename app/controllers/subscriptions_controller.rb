@@ -1,5 +1,5 @@
   class SubscriptionsController < ApplicationController
-    before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit ]
+    before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit suspend ]
 
     def index
         @query = Subscription.ransack(params[:q])
@@ -55,6 +55,15 @@
       end
     end
 
+    def suspend
+      @subscription.status = !@subscription.status
+      if @subscription.save
+        redirect_to subscription_path(@subscription)
+      else
+        redirect_to subscription_path(@subscription)
+      end
+    end
+
     def destroy
       @subscription.destroy
       redirect_to subscriptions_path
@@ -67,7 +76,7 @@
     end
 
     def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology)
+      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology, :status)
     end
 
     def filtered_subscriptions(subscriptions)

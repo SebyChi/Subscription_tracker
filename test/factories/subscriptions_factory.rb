@@ -7,6 +7,7 @@ FactoryBot.define do
     category { "entertainment" }
     currency { "EUR" }
     typology { "Fixed" }
+    status { true }
     skip_conversion { false }
     skip_conversion_during_renewal { false }
   end

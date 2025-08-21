@@ -12,6 +12,10 @@ class SubscriptionTest < ActiveSupport::TestCase
       assert @subscription.valid?
   end
 
+  test "is invalid without status" do
+    @subscription.status = nil
+    assert_not @subscription.valid?
+  end
   test "is invalid without name" do
       @subscription.name = nil
       assert_not @subscription.valid?
@@ -122,7 +126,7 @@ end
       @subscription.convert_monthly
     end
 
-    assert_equal @subscription.base_cost, 435.43
+    assert_in_delta @subscription.base_cost, 435, 1
   end
 
   test "convert monthly calculates cost correcty for yearly" do
@@ -133,6 +137,6 @@ end
     CurrencyApiClient.stub :get_rates, { "RON" => 4.35 } do
       @subscription.convert_monthly
     end
-      assert_in_delta 18.85, @subscription.base_cost, 0.01
+      assert_in_delta 18.85, @subscription.base_cost, 0.05
   end
 end

@@ -46,6 +46,10 @@ ro:
     delete: "Șterge"
     unsubscribe: "Dezabonează-te"
     dashboard: "Tablou de bord"
+    suspend:
+      status:
+        true: 'Inactivează'
+        false: 'Activează'
   items:
     name: "Articole"
     total: "Total articole: "

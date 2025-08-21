@@ -15,7 +15,7 @@ class MonthlyExpense < ApplicationRecord
     end
     Subscription.where("plan_type = ?", "yearly").find_each do |sub|
       expense = MonthlyExpense.last
-      expense.total_paid += CurrencyConverter.convert(sub.base_cost, sub.currency, "RON")
+      expense.total_paid += sub.base_cost
       expense.save!
     end
   end

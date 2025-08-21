@@ -46,6 +46,10 @@ en:
     delete: "Delete"
     unsubscribe: "Unsubscribe"
     dashboard: "Dashboard"
+    suspend:
+      status:
+        true: 'Inactivate'
+        false: 'Activate'
   items:
     name: "Items"
     total: "Total items: "

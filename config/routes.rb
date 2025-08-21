@@ -23,6 +23,7 @@ resources :subscriptions do
   member do
     get :version, to: "subscriptions#audit", as: :audit
     get :advanced_edit, to: "subscriptions#advanced_edit", as: :advanced_edit
+    patch :suspend, to: "subscriptions#suspend", as: :suspend
   end
 
   resources :subscribers, only: [ :create, :destroy ]
@@ -32,7 +33,6 @@ end
 resources :monthly_expenses do
   resources :expenses, only: [ :index, :update, :destroy ]
 end
-
 
 resources :subscribers, only: [ :create ] do
   collection do

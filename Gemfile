@@ -29,6 +29,8 @@ gem "ransack"
 
 gem "chartkick"
 
+gem "redis"
+
 gem "lucide-rails"
 
 gem "groupdate"

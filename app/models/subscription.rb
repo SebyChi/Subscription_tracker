@@ -1,6 +1,7 @@
 class Subscription < ApplicationRecord
   validates :name, :cost, :expires_on, :plan_type, :category, :currency, :typology, presence: true
   validates :cost, numericality: { greater_than_or_equal_to: 0 }
+  validates :status, inclusion: { in: [ true, false ] }
 
   has_many :subscribers, dependent: :destroy
   has_many :users, through: :subscribers
@@ -11,7 +12,7 @@ class Subscription < ApplicationRecord
 
   attr_accessor :skip_conversion
   attr_accessor :skip_conversion_during_renewal
-    
+
   after_commit :check_renewal, on: [ :create ]
   after_update :record_price_change
   before_validation :convert_monthly, unless: -> { skip_conversion }
@@ -42,7 +43,7 @@ class Subscription < ApplicationRecord
 
   def renew!
     return if skip_conversion_during_renewal
-    
+
     new_date = case plan_type
     when "monthly" then expires_on + 1.month
     when "yearly"  then expires_on + 1.year
