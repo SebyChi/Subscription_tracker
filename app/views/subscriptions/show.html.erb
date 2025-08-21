@@ -1,6 +1,6 @@
 <% content_for :top_actions do %>
   <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover left-[1rem] absolute ml-5"%>
-  <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover right-[1rem] absolute m-5"%>
+  <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover right-[1rem] absolute m-5" if current_user.has_permissions?%>
 <% end %>
 
   <h1 class = "m-5"><%= @subscription.name%></h1>
@@ -12,7 +12,7 @@
     <p><%= t("subscriptions.expire_description")%> <%= @subscription.expires_on%>.</p>
   </div>
     <div>
-      <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
+      <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } if current_user.has_permissions?%>
       <% unless @subscription.subscribers.exists?(user_id: current_user.id) %>
         <%=render "form_notice", subscription: @subscription %>
       <% else %>

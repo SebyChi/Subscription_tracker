@@ -1,11 +1,11 @@
 module SubscriptionsHelper
     def subscription_category
         [
-        [ "Others Clients", "others_clients" ],
         [ "Others", "others" ],
         [ "Marketing", "marketing" ],
         [ "Productivity", "productivity" ],
         [ "Development & Design", "dev_&_design" ],
+        [ "Others Clients", "others_clients" ],
         [ "Software", "software" ],
         [ "Cloud Services", "cloud_services" ],
         [ "APIs / Developer Tools", "apis_dev_tools" ],

@@ -20,6 +20,10 @@ class User < ApplicationRecord
     role.humanize=="Contributor"
   end
 
+  def has_permissions?
+    self.contributor? || self.admin?
+  end
+
   after_initialize do
     self.preferred_currency ||= "RON"
   end

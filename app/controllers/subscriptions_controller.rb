@@ -5,7 +5,7 @@
         @query = Subscription.ransack(params[:q])
         @categories = Subscription.distinct.pluck(:category).compact
         @typologies = Subscription.distinct.pluck(:typology).compact
-        @subscriptions = filtered_subscriptions(@query.result(distinct: true))
+        @subscriptions = filtered_subscriptions(@query.result)
         @selected_category = params[:category]
         @selected_typology = params[:typology]
         @chart_data = @subscriptions&.group(:category).sum(:base_cost)
@@ -14,7 +14,7 @@
                           .map do |category, subs|
         monthly_totals = subs.flat_map { |sub|
           sub.price_histories.map { |ph| [ ph.recorded_on.beginning_of_month, ph.price ] }
-        }.group_by(&:first) # group by month
+        }.group_by(&:first)
 
         summed_by_month = monthly_totals.transform_values do |entries|
           entries.map(&:last).sum
