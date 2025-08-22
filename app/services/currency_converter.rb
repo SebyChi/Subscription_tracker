@@ -11,7 +11,7 @@ class CurrencyConverter
   # Convert amount from `from_currency` -> `to_currency`.
   # Returns rounded float (2 decimals) or nil on error.
   def self.convert(amount, from_currency, to_currency)
-    return amount if [amount, from_currency, to_currency].any?(&:nil?)
+    return amount if [ amount, from_currency, to_currency ].any?(&:nil?)
 
     from = from_currency.to_s.strip.upcase
     to   = to_currency.to_s.strip.upcase

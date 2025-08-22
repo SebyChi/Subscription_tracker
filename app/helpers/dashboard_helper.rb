@@ -1,7 +1,7 @@
 module DashboardHelper
   def change
-    first = MonthlyExpense.last&.total_paid.to_f
-    second = MonthlyExpense.last(2).first&.total_paid.to_f
+    first = MonthlyExpense.find_by(month_name: Date.today.strftime("%B %Y"))&.total_paid.to_f
+    second = MonthlyExpense.find_by(month_name: (Date.today-1.month).strftime("%B %Y"))&.total_paid.to_f
     (first - second).round(2)
   end
 

@@ -84,6 +84,9 @@ ro:
     currency: "Monedă"
     reccurence: "Recurență"
     typology: "Tipologie"
+    status:
+      false: "Inactiv"
+      true: "Activ"
   audit:  
     title: "Lista ultimelor 5 modificări"
     self_title: "Lista modificărilor pentru"

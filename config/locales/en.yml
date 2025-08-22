@@ -84,6 +84,9 @@ en:
     currency: "Currency"
     reccurence: "Reccurence"
     typology: "Typology"
+    status:
+      false: "Inactive"
+      true: "Active"
   audit:  
     title: "List of the last 5 modifications"
     self_title: "List of modifications for"

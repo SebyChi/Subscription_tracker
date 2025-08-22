@@ -126,7 +126,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     get advanced_edit_subscription_path(@subscription)
     assert_response :success
   end
-  
+
   test "suspend suspends subscription if it is active" do
     patch suspend_subscription_path(@subscription)
     @subscription.reload

@@ -5,7 +5,7 @@
       <div class = "bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full">
         <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("subscriptions.total_cost")%></p>
         <h2 class="text-[var(--text-light)] text-xl text-center">
-          <%= @sum_subscriptions.to_f%> RON
+          <%= @month&.total_paid%> RON
         </h2>
         <%= change_det%>
         <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("cards.compare")%></p>

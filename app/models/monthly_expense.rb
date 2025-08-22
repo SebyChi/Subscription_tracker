@@ -13,19 +13,21 @@ class MonthlyExpense < ApplicationRecord
       current_month_year = Date.today.strftime("%B %Y")
       MonthlyExpense.create!(month_name: current_month_year, total_paid: 0)
     end
-    Subscription.where("plan_type = ?", "yearly").find_each do |sub|
-      expense = MonthlyExpense.last
-      expense.total_paid += sub.base_cost
+    Subscription.where("plan_type = ? AND status = ?", "yearly", true).find_each do |sub|
+      expense = MonthlyExpense.find_by(month_name: Date.today.strftime("%B %Y"))
+      expense&.total_paid += sub.base_cost
       expense.save!
     end
   end
 
   def self.update_price(subscription)
-    current_month = Date.today.strftime("%B %Y")
-    expense = MonthlyExpense.find_by(month_name: current_month)
-    expense&.total_paid += subscription.base_cost
-    expense&.save!
-    expense.add_subscription(subscription)
+    if subscription.status
+      current_month = Date.today.strftime("%B %Y")
+      expense = MonthlyExpense.find_by(month_name: current_month)
+      expense&.total_paid += subscription.base_cost || 0
+      expense&.save!
+      expense.add_subscription(subscription)
+    end
   end
 
   def add_subscription(subscription)
