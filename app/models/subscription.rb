@@ -34,9 +34,10 @@ class Subscription < ApplicationRecord
 
   def self.renew_subscription
     where("expires_on = ?", Date.current).find_each do |subscription|
-      subscription.renew!
-      MonthlyExpense.update_price(subscription)
-      if subscription.typology == "variable"
+      if subscription.typology == "fixed"
+        subscription.renew!
+        MonthlyExpense.update_price(subscription)
+      elsif subscription.typology == "variable"
         subscription.price_renewal
       end
     end
@@ -85,6 +86,10 @@ class Subscription < ApplicationRecord
   end
 
   def record_price_change
+    if self.typology == "variable" && self.expires_on <= Date.today && saved_change_to_base_cost?
+      self.renew!
+      MonthlyExpense.update_price(self)
+    end
     if saved_change_to_base_cost?
       self.price_histories.create!(
         price: base_cost_was,

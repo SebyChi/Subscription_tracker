@@ -19,7 +19,6 @@
         summed_by_month = monthly_totals.transform_values do |entries|
           entries.map(&:last).sum
         end
-
         {
           name: category.humanize,
           data: summed_by_month.sort.to_h
@@ -83,5 +82,11 @@
       return subscriptions unless params[:category].present? && params[:category] != "All Categories"
 
       subscriptions.where(category: params[:category])
+    end
+
+    def update_redirect
+      return dashboard_path if request.path.include?("dashboard")
+
+      @subscription
     end
   end

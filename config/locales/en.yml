@@ -23,6 +23,8 @@ en:
     password_forget: "Forgot password?"
     filter: "Filter"
     total_cost: "The total cost for the %{category} is %{sum_subscriptions} RON per month"
+    not_var_update: "No more subscriptions to update"
+    var_update: "You have %{count} subscriptions to update"
   auth:
     login: "Login"
     signup: "Create account"
