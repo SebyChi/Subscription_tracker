@@ -27,11 +27,12 @@
       </h2>
     </div>
     <div class="bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full">
+      <%= lucide_icon "#{awaiting_value.any? ? 'alert-circle' : 'check-circle'}", class: "w-6 h-6 #{awaiting_value.any? ? 'text-red-500' : 'text-green-500'}" %>
       <% index = params[:index].to_i %>
       <% index = 0 if index_reset(index) %>
       <% sub = awaiting_value.offset(index).limit(1).first %>
       <% if sub %>
-      <h2 class = "text-lg! text-center">You have <%= awaiting_value.count%> subscriptions to update</h2>
+      <h2 class = "text-lg! text-center"><%= t("text.var_update", count: awaiting_value.count) %></h2>
         <% unless updated_cost?(sub) %>
           <p class = "text-xl! text-center"><%= sub.name%></p>
           <%= form_with model: sub do |form| %>
@@ -43,7 +44,7 @@
             <%= button_to "Skip", dashboard_path(index: index + 1), method: :get, params: { index: index + 1 } %>
         <% end %>
       <% else %>
-        <p>No more subscriptions to update.</p>
+        <p><%= t("text.not_var_update")%></p>
       <% end %>
     </div>
   </div>
