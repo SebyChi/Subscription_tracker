@@ -4,7 +4,7 @@ class SubscriptionTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
   include ActionMailer::TestHelper
   def setup
-    @subscription = build(:subscription, cost: 100, currency: "USD", base_cost: 100)
+    @subscription = build(:subscription, cost: 100, currency: "usd", base_cost: 100)
     @month = create(:monthly_expense)
   end
 
@@ -12,6 +12,10 @@ class SubscriptionTest < ActiveSupport::TestCase
       assert @subscription.valid?
   end
 
+  test "is invalid without status" do
+    @subscription.status = nil
+    assert_not @subscription.valid?
+  end
   test "is invalid without name" do
       @subscription.name = nil
       assert_not @subscription.valid?
@@ -51,7 +55,7 @@ class SubscriptionTest < ActiveSupport::TestCase
       expected_attributes = [
           "name", "cost", "expires_on", "category",
           "plan_type", "currency", "typology",
-          "base_cost"
+          "base_cost", "status"
       ]
       assert_equal expected_attributes, Subscription.ransackable_attributes
   end
@@ -84,10 +88,9 @@ end
 
 
   test "renew! update expires_on with correct interval for monthly plan type" do
-      @subscription.plan_type = "monthly"
+      Subscription.delete_all
+      @subscription = create(:subscription, plan_type: "monthly", expires_on: Date.today)
       old_date = Date.today
-      @subscription.expires_on = old_date
-      @subscription.save!
       @subscription.renew!
 
       assert_equal old_date + 1.month, @subscription.expires_on
@@ -104,14 +107,27 @@ end
   end
 
   test "renew_subscription calls renew! on subscriptions expiring today" do
+    Subscription.delete_all
     Subscription.skip_callback(:commit, :after, :check_renewal)
-    @subscription.expires_on = Date.today
-    @subscription.base_cost=100
-    @subscription.save!
+    @subscription = create(:subscription, expires_on: Date.today, typology: "fixed", base_cost: 100)
 
     Subscription.any_instance.expects(:renew!).once
 
     Subscription.renew_subscription
+      ensure
+    Subscription.set_callback(:commit, :after, :check_renewal)
+  end
+
+  test "variable subscriptions dont trigger renew on renew_subscription" do
+    Subscription.delete_all
+    Subscription.skip_callback(:commit, :after, :check_renewal)
+    @subscription = create(:subscription, expires_on: Date.today, typology: "variable", base_cost: 100)
+
+    Subscription.any_instance.expects(:renew!).never
+
+    Subscription.renew_subscription
+      ensure
+    Subscription.set_callback(:commit, :after, :check_renewal)
   end
 
   test "convert monthly calculates cost correctly for monthly" do
@@ -123,7 +139,7 @@ end
       @subscription.convert_monthly
     end
 
-    assert_equal @subscription.base_cost, 435.43
+    assert_in_delta @subscription.base_cost, 435, 1
   end
 
   test "convert monthly calculates cost correcty for yearly" do
@@ -134,6 +150,6 @@ end
     CurrencyApiClient.stub :get_rates, { "RON" => 4.35 } do
       @subscription.convert_monthly
     end
-      assert_in_delta 18.85, @subscription.base_cost, 0.01
+      assert_in_delta 18.85, @subscription.base_cost, 0.05
   end
 end

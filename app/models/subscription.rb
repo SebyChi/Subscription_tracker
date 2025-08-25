@@ -1,6 +1,8 @@
 class Subscription < ApplicationRecord
   validates :name, :cost, :expires_on, :plan_type, :category, :currency, :typology, presence: true
   validates :cost, numericality: { greater_than_or_equal_to: 0 }
+  validates :status, inclusion: { in: [ true, false ] }
+  attribute :status, :boolean, default: true
 
   has_many :subscribers, dependent: :destroy
   has_many :users, through: :subscribers
@@ -9,11 +11,15 @@ class Subscription < ApplicationRecord
 
   has_paper_trail
 
+  attr_accessor :skip_conversion
+  attr_accessor :skip_conversion_during_renewal
+
   after_commit :check_renewal, on: [ :create ]
   after_update :record_price_change
+  before_validation :convert_monthly, unless: -> { skip_conversion }
 
   def self.ransackable_attributes(auth_object = nil)
-    [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology", "base_cost" ]
+    [ "name", "cost", "expires_on", "category", "plan_type", "currency", "typology", "base_cost", "status" ]
   end
 
   def self.ransackable_associations(auth_object = nil)
@@ -28,15 +34,18 @@ class Subscription < ApplicationRecord
 
   def self.renew_subscription
     where("expires_on = ?", Date.current).find_each do |subscription|
-      subscription.renew!
-      MonthlyExpense.update_price(subscription)
-      if subscription.typology == "variable"
+      if subscription.typology == "fixed"
+        subscription.renew!
+        MonthlyExpense.update_price(subscription)
+      elsif subscription.typology == "variable"
         subscription.price_renewal
       end
     end
   end
 
   def renew!
+    return if skip_conversion_during_renewal
+
     new_date = case plan_type
     when "monthly" then expires_on + 1.month
     when "yearly"  then expires_on + 1.year
@@ -77,6 +86,10 @@ class Subscription < ApplicationRecord
   end
 
   def record_price_change
+    if self.typology == "variable" && self.expires_on <= Date.today && saved_change_to_base_cost?
+      self.renew!
+      MonthlyExpense.update_price(self)
+    end
     if saved_change_to_base_cost?
       self.price_histories.create!(
         price: base_cost_was,

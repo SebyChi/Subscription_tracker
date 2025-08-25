@@ -13,7 +13,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
         expires_on: Date.today + 30,
         plan_type: "monthly",
         currency: "USD",
-        typology: "Fixed"
+        typology: "Fixed",
+        status: "true"
       }
     }
     @invalid_subscription_params = {
@@ -124,5 +125,18 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test "advanced edit takes user to the correct page" do
     get advanced_edit_subscription_path(@subscription)
     assert_response :success
+  end
+
+  test "suspend suspends subscription if it is active" do
+    patch suspend_subscription_path(@subscription)
+    @subscription.reload
+    assert_not @subscription.status
+  end
+
+  test "suspend activates the subscription if it is inactive" do
+    @sub = create(:subscription, status: false)
+    patch suspend_subscription_path(@sub)
+    @sub.reload
+    assert_equal true, @sub.status
   end
 end

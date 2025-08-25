@@ -1,7 +1,7 @@
 class DashboardController < ApplicationController
   def show
     @chart_data = MonthlyExpense.group(:month_name).sum(:total_paid).sort_by { |month_str, _| Date.strptime(month_str, "%B %Y") }
-    @sum_subscriptions = MonthlyExpense.last&.total_paid
+    @month =  MonthlyExpense.find_by(month_name: Date.today.strftime("%B %Y"))
   end
 
   def settings; end

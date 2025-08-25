@@ -139,7 +139,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   test "should not update role " do
     patch user_path(@user), params: @role_user_params
     @user.reload
-    assert_equal @user.role, "staff"
+    assert_equal @user.role, "viewer"
   end
 
   test "should delete current user and redirect" do

@@ -15,7 +15,10 @@
   </div>
   <div class="user-attribute">
     <strong>Role:</strong>
-    <span><%= @user.role.humanize %></span>
+    <%= form_with model: @user do |form|%>
+      <%= form.select :role, options_for_select([["Admin", "admin"], ["Contributor", "contributor"], ["Viewer", "viewer"]])%>
+      <%= form.submit "Save"%>
+    <% end %>
   </div>
   <div class="user-attribute">
     <strong>Currency:</strong>

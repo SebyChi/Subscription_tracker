@@ -1,6 +1,19 @@
 <% content_for :top_actions do %>
-  <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover left-[1rem] absolute ml-5"%>
-  <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover right-[1rem] absolute m-5"%>
+  <div class="left-[1rem] absolute flex ">
+    <%= link_to t("actions.back_button"), subscriptions_path, class: "link-hover "%>
+    <%= link_to t("actions.edit"), edit_subscription_path(@subscription), class: "link-hover" if current_user.has_permissions?%>
+  </div>
+  <div class="right-[1rem] flex absolute top-[18px] gap-2 !font-bold">
+    <% if current_user.has_permissions? %>
+      <%= button_to t("actions.suspend.status.#{@subscription.status.to_s.downcase}"), 
+          suspend_subscription_path(@subscription), 
+          method: :patch, 
+          class: @subscription.status ? '!bg-orange-500' : '!bg-green-500' %>
+
+      <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, class: "!bg-red-500", data: { turbo_confirm: "Sunteti sigur?" } %>
+    <% end %>
+
+  </div>
 <% end %>
 
   <h1 class = "m-5"><%= @subscription.name%></h1>
@@ -12,7 +25,6 @@
     <p><%= t("subscriptions.expire_description")%> <%= @subscription.expires_on%>.</p>
   </div>
     <div>
-      <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, data: { turbo_confirm: "Sunteti sigur?" } %>
       <% unless @subscription.subscribers.exists?(user_id: current_user.id) %>
         <%=render "form_notice", subscription: @subscription %>
       <% else %>

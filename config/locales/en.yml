@@ -23,6 +23,8 @@ en:
     password_forget: "Forgot password?"
     filter: "Filter"
     total_cost: "The total cost for the %{category} is %{sum_subscriptions} RON per month"
+    not_var_update: "No more subscriptions to update"
+    var_update: "You have %{count} subscriptions to update"
   auth:
     login: "Login"
     signup: "Create account"
@@ -46,6 +48,10 @@ en:
     delete: "Delete"
     unsubscribe: "Unsubscribe"
     dashboard: "Dashboard"
+    suspend:
+      status:
+        true: 'Inactivate'
+        false: 'Activate'
   items:
     name: "Items"
     total: "Total items: "
@@ -80,6 +86,9 @@ en:
     currency: "Currency"
     reccurence: "Reccurence"
     typology: "Typology"
+    status:
+      false: "Inactive"
+      true: "Active"
   audit:  
     title: "List of the last 5 modifications"
     self_title: "List of modifications for"

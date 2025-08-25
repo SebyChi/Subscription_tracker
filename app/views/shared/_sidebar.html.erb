@@ -24,9 +24,11 @@
        <%= users_page? %>
       </li>
     <% end %>
-    <li class="sidebar-item">
-      <%= history_page?%>
-    </li>
+    <% if current_user&.has_permissions?%>
+      <li class="sidebar-item">
+        <%= history_page?%>
+      </li>
+    <% end %>
     <li class="sidebar-item">
       <%= logout %>
     </li>

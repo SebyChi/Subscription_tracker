@@ -1,11 +1,11 @@
   class SubscriptionsController < ApplicationController
-    before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit ]
+    before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit suspend ]
 
     def index
         @query = Subscription.ransack(params[:q])
         @categories = Subscription.distinct.pluck(:category).compact
         @typologies = Subscription.distinct.pluck(:typology).compact
-        @subscriptions = filtered_subscriptions(@query.result(distinct: true))
+        @subscriptions = filtered_subscriptions(@query.result)
         @selected_category = params[:category]
         @selected_typology = params[:typology]
         @chart_data = @subscriptions&.group(:category).sum(:base_cost)
@@ -14,12 +14,11 @@
                           .map do |category, subs|
         monthly_totals = subs.flat_map { |sub|
           sub.price_histories.map { |ph| [ ph.recorded_on.beginning_of_month, ph.price ] }
-        }.group_by(&:first) # group by month
+        }.group_by(&:first)
 
         summed_by_month = monthly_totals.transform_values do |entries|
           entries.map(&:last).sum
         end
-
         {
           name: category.humanize,
           data: summed_by_month.sort.to_h
@@ -36,7 +35,6 @@
 
     def create
       @subscription = Subscription.new(subscription_params)
-      @subscription.convert_monthly
       if @subscription.save
         redirect_to @subscription
       else
@@ -56,6 +54,12 @@
       end
     end
 
+    def suspend
+      @subscription.status = !@subscription.status
+      @subscription.save
+      redirect_to subscription_path(@subscription)
+    end
+
     def destroy
       @subscription.destroy
       redirect_to subscriptions_path
@@ -68,12 +72,18 @@
     end
 
     def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology)
+      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology, :status)
     end
 
     def filtered_subscriptions(subscriptions)
       return subscriptions unless params[:category].present? && params[:category] != "All Categories"
 
       subscriptions.where(category: params[:category])
+    end
+
+    def update_redirect
+      return dashboard_path if request.path.include?("dashboard")
+
+      @subscription
     end
   end

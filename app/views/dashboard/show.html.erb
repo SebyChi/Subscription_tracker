@@ -1,11 +1,11 @@
 <%= render "shared/sidebar"%>
   <div class = "dashboard-page"> 
   <%= render "line_chart"%>
-    <div class = "flex justify-between gap-8 mt-6 w-[60vw]">
+    <div class = "flex justify-between gap-8 mt-6 w-[80vw]">
       <div class = "bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full">
         <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("subscriptions.total_cost")%></p>
         <h2 class="text-[var(--text-light)] text-xl text-center">
-          <%= @sum_subscriptions.to_f.round(2)%> RON
+          <%= @month&.total_paid%> RON
         </h2>
         <%= change_det%>
         <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("cards.compare")%></p>
@@ -20,11 +20,31 @@
         <%= t("cards.months")%>
       </p>
     </div>
-
     <div class="bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full">
       <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("items.total_value")%></p>
       <h2 class="text-[var(--text-light)] text-sm text-center">
         <%= Item.sum(:base_cost).to_f.round(2)%> <%=current_user.preferred_currency.humanize%>
       </h2>
+    </div>
+    <div class="bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full">
+      <%= lucide_icon "#{awaiting_value.any? ? 'alert-circle' : 'check-circle'}", class: "w-6 h-6 #{awaiting_value.any? ? 'text-red-500' : 'text-green-500'}" %>
+      <% index = params[:index].to_i %>
+      <% index = 0 if index_reset(index) %>
+      <% sub = awaiting_value.offset(index).limit(1).first %>
+      <% if sub %>
+      <h2 class = "text-lg! text-center"><%= t("text.var_update", count: awaiting_value.count) %></h2>
+        <% unless updated_cost?(sub) %>
+          <p class = "text-xl! text-center"><%= sub.name%></p>
+          <%= form_with model: sub do |form| %>
+            <div class = "flex gap-2 m-2">
+              <%= form.text_field :cost %>
+              <%= form.submit "Save" %>
+            </div>
+          <% end %>
+            <%= button_to "Skip", dashboard_path(index: index + 1), method: :get, params: { index: index + 1 } %>
+        <% end %>
+      <% else %>
+        <p><%= t("text.not_var_update")%></p>
+      <% end %>
     </div>
   </div>

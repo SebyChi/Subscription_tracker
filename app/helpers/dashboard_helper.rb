@@ -1,7 +1,7 @@
 module DashboardHelper
   def change
-    first = MonthlyExpense.last&.total_paid.to_f
-    second = MonthlyExpense.last(2).first&.total_paid.to_f
+    first = MonthlyExpense.find_by(month_name: Date.today.strftime("%B %Y"))&.total_paid.to_f
+    second = MonthlyExpense.find_by(month_name: (Date.today-1.month).strftime("%B %Y"))&.total_paid.to_f
     (first - second).round(2)
   end
 
@@ -12,18 +12,10 @@ module DashboardHelper
 
   def arrow_type
     if percent_change.positive?
-      icon = <<-HTML
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-400 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
-        </svg>
-      HTML
+      icon = lucide_icon "arrow-up", class: "h-6 w-6 mr-1 text-red-400"
       color = "text-red-400"
     else
-      icon = <<-HTML
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6" />
-        </svg>
-      HTML
+      icon = lucide_icon "arrow-down", class: "h-6 w-6 mr-1 text-green-400"
       color = "text-green-400"
     end
 
@@ -39,18 +31,10 @@ module DashboardHelper
 
   def change_det
     if change.positive?
-      icon = <<-HTML
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-400 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 11l5-5m0 0l5 5m-5-5v12" />
-        </svg>
-        HTML
-        color = "text-red-400"
+      icon = lucide_icon "arrow-up", class: "h-6 w-6 mr-1 text-red-400"
+      color = "text-red-400"
     else
-      icon = <<-HTML
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 13l-5 5m0 0l-5-5m5 5V6" />
-        </svg>
-      HTML
+      icon = lucide_icon "arrow-down", class: "h-6 w-6 mr-1 text-green-400"
       color = "text-green-400"
     end
 
@@ -61,5 +45,25 @@ module DashboardHelper
         <span class="#{color} text-xl font-bold">#{value}</span>
       </div>
     HTML
+  end
+
+  def variable_subscriptions
+    awaiting_value&.count || 0
+  end
+
+  def updated_cost?(subscription)
+    subscription.updated_at > Date.today.beginning_of_day
+  end
+
+  def maybe_renew_subscription(subscription)
+    subscription.renew if updated_cost?(subscription)
+  end
+
+  def awaiting_value
+    Subscription.where("expires_on <= ? AND typology = ?", Date.today, "variable")
+  end
+
+  def index_reset(index)
+    index >= awaiting_value.count
   end
 end

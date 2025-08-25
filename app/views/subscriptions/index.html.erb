@@ -1,7 +1,7 @@
 <h1 style= "text-align:center;"><%= t("subscriptions.name")%></h1>
 
 <div class="header-row gap-8 m-5 rounded-2xl">
-  <%= link_to t("subscriptions.add"), new_subscription_path, class: "link-hover"%>
+  <%= link_to t("subscriptions.add"), new_subscription_path, class: "link-hover" if current_user.has_permissions?%>
     <%= search_form_for @query, url: subscriptions_path, method: :get, class: "search-bar" do |form| %>
       <div>
         <%= form.label :name_or_category_cont, t("subscriptions.search") %>
@@ -19,6 +19,7 @@
     <table >
       <thead>
         <tr>
+          <th>ID</th>
           <th onclick="location.href='<%= sort_url(@query, :name, {} )%>'">
             <%= t("items.name_table") %>
           </th>
@@ -35,20 +36,25 @@
           <th onclick="location.href='<%= sort_url(@query, :typology)%>'">
             <%= t("subscriptions.typology")%>
           </th>
+          <th onclick="locatiom.href='<%= sort_url(@query, :status)%>'">
+            Status
+          </th>
         </tr>
       </thead>
 
       <tbody>
         <% @subscriptions.each do |subscription|%>
         <tr onclick="location.href='<%=subscription_path(subscription.id)%>'">
+          <td><%= subscription.id%></td>
           <td class = "text-center"><%=subscription.name%></td>
-          <td class = "text-center"><%= subscription.category.humanize%>
+          <td class = "text-center"><%= subscription.category.humanize%></td>
           <td class = "text-center"><%= subscription.expires_on%></td>
           <td class = "text-right">
             <%= "#{subscription.cost} #{subscription.currency} / " +(subscription.plan_type == "monthly" ? "month" :subscription.plan_type == "yearly" ? "year" : "") %>
           </td>
           <td class = "text-center"><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
           <td class = "text-center"><%= subscription.typology&.humanize%></td>
+          <td class="text-center"><%= t("subscriptions.status.#{subscription.status.to_s.downcase}")%></td>
         </tr>
         <% end %>
       </tbody>
@@ -56,7 +62,7 @@
     </table>
       <%= pie_chart @chart_data, width: "550px", height:"400px", download: true, donut: true, suffix: " RON",  colors: ["#00D1B2", "#FF6F61", "#3B82F6", "#F5A623"], dataset: {borderColor: "#2C3E50"}%>
 </div>
- <% @sum_subscriptions = @subscriptions&.sum(:base_cost)%>
+ <% @sum_subscriptions = @subscriptions.where("status = ?", true)&.sum(:base_cost)%>
     <p class = "ml-5"><%= t("text.total_cost",
       category: @selected_category&.humanize,  sum_subscriptions: @sum_subscriptions, )%></p>
   <div class = "dashboard-page">
