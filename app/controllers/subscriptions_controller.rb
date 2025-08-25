@@ -56,11 +56,8 @@
 
     def suspend
       @subscription.status = !@subscription.status
-      if @subscription.save
-        redirect_to subscription_path(@subscription)
-      else
-        redirect_to subscription_path(@subscription)
-      end
+      @subscription.save
+      redirect_to subscription_path(@subscription)
     end
 
     def destroy

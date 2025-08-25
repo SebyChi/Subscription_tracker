@@ -21,7 +21,6 @@ class ItemsController < ApplicationController
 
   def create
     @item = Item.new(item_params)
-    # @item.base_cost = Item.calculate_base_cost(current_user.preferred_currency, @item)
     if @item.save
       redirect_to @item
     else
@@ -34,7 +33,6 @@ class ItemsController < ApplicationController
 
   def update
     @item.assign_attributes(item_params)
-    # @item.base_cost = Item.calculate_base_cost(current_user.preferred_currency, @item)
 
     if @item.save
       redirect_to @item

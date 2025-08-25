@@ -114,6 +114,8 @@ end
     Subscription.any_instance.expects(:renew!).once
 
     Subscription.renew_subscription
+      ensure
+    Subscription.set_callback(:commit, :after, :check_renewal)
   end
 
   test "variable subscriptions dont trigger renew on renew_subscription" do
@@ -124,6 +126,8 @@ end
     Subscription.any_instance.expects(:renew!).never
 
     Subscription.renew_subscription
+      ensure
+    Subscription.set_callback(:commit, :after, :check_renewal)
   end
 
   test "convert monthly calculates cost correctly for monthly" do
