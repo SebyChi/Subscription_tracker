@@ -46,4 +46,24 @@ module DashboardHelper
       </div>
     HTML
   end
+
+  def variable_subscriptions
+    awaiting_value&.count || 0
+  end
+
+  def updated_cost?(subscription)
+    subscription.updated_at > Date.today.beginning_of_day
+  end
+
+  def maybe_renew_subscription(subscription)
+    subscription.renew if updated_cost?(subscription)
+  end
+
+  def awaiting_value
+    Subscription.where("expires_on <= ? AND typology = ?", Date.today, "variable")
+  end
+
+  def index_reset(index)
+    index >= awaiting_value.count
+  end
 end
