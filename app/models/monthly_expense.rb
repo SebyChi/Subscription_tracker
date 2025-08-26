@@ -12,11 +12,11 @@ class MonthlyExpense < ApplicationRecord
     if Date.today.day == 1
       current_month_year = Date.today.strftime("%B %Y")
       MonthlyExpense.create!(month_name: current_month_year, total_paid: 0)
+      MonthlyExpense.add_yearly_subs
     end
-    MonthlyExpense.add_yearly_subs
   end
 
-  def add_yearly_subs
+  def self.add_yearly_subs
     Subscription.where("plan_type = ? AND status = ?", "yearly", true).find_each do |sub|
       expense = MonthlyExpense.find_by(month_name: Date.today.strftime("%B %Y"))
       expense&.total_paid += sub.base_cost

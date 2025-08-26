@@ -131,26 +131,22 @@ end
   end
 
   test "convert monthly calculates cost correctly for monthly" do
-    @subscription.plan_type = "monthly"
-    @subscription.cost = 100
-    @subscription.currency = "USD"
+    subscription = create(:subscription, plan_type: "monthly", cost: 100, currency: "USD")
 
     CurrencyConverter.stub :fetch_rate, 4.35 do
-      @subscription.convert_monthly
+      subscription.convert_monthly
     end
 
-    assert_in_delta @subscription.base_cost, 435, 1
+    assert_in_delta subscription.base_cost, 435, 1
   end
 
   test "convert monthly calculates cost correcty for yearly" do
-    @subscription.plan_type = "yearly"
-    @subscription.cost = 52
-    @subscription.currency = "USD"
+    subscription = create(:subscription, plan_type: "yearly", cost: 52, currency: "USD")
 
     CurrencyConverter.stub :fetch_rate, 4.35 do
-      @subscription.convert_monthly
+      subscription.convert_monthly
     end
-      assert_in_delta 18.85, @subscription.base_cost, 0.05
+      assert_in_delta 18.85, subscription.base_cost, 0.05
   end
 
   test "add_subscription_cost triggers MonthlyExpense.update_price only once" do
