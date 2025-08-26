@@ -14,13 +14,16 @@
 .edit-delete-button {
   @apply flex justify-between items-baseline;
 }
+
 .top-buttons,
 .button-group {
   @apply flex justify-between gap-[1rem] p-[2rem];
 }
+
 .button-group {
   @apply justify-end absolute top-[1rem] right-[1rem];
 }
+
 .back-button {
   @apply absolute top-[1rem] right-[1rem];  
 }
