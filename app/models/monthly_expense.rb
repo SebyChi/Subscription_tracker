@@ -39,7 +39,8 @@ class MonthlyExpense < ApplicationRecord
       name: subscription.name,
       cost: subscription.base_cost,
       currency: subscription.currency,
-      paid_on: Date.today
+      paid_on: Date.today,
+      category: subscription.category
     )
   end
 end

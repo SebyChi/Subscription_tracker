@@ -30,6 +30,6 @@ class ExpensesController < ApplicationController
   end
 
   def expense_params
-    params.require(:expense).permit(:cost, :name, :paid_on, :currency)
+    params.require(:expense).permit(:cost, :name, :paid_on, :currency, :category)
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_21_095118) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_26_072556) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -69,6 +69,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_21_095118) do
     t.datetime "updated_at", null: false
     t.date "paid_on"
     t.string "currency"
+    t.string "category"
     t.index ["monthly_expense_id"], name: "index_expenses_on_monthly_expense_id"
   end
 
