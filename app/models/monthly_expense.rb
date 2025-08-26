@@ -9,11 +9,10 @@ class MonthlyExpense < ApplicationRecord
   end
 
   def self.new_month
-    if Date.today.day == 1
+    return unless Date.today.day == 1
       current_month_year = Date.today.strftime("%B %Y")
       MonthlyExpense.create!(month_name: current_month_year, total_paid: 0)
       MonthlyExpense.add_yearly_subs
-    end
   end
 
   def self.add_yearly_subs

@@ -60,7 +60,7 @@
       </tbody>
 
     </table>
-      <%= pie_chart @chart_data, width: "550px", height:"400px", download: true, donut: true, suffix: " RON",  colors: ["#00D1B2", "#FF6F61", "#3B82F6", "#F5A623"], dataset: {borderColor: "#2C3E50"}%>
+      <%= pie_chart @chart_data, width: "550px", height:"400px", download: true, donut: true, suffix: " RON", dataset: {borderColor: "#2C3E50"}%>
 </div>
  <% @sum_subscriptions = @subscriptions.where("status = ?", true)&.sum(:base_cost)%>
     <p class = "ml-5"><%= t("text.total_cost",
