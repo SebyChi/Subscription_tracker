@@ -24,13 +24,13 @@ class MonthlyExpense < ApplicationRecord
   end
 
   def self.update_price(subscription)
-    if subscription.status
+    return unless subscription.status
       current_month = Date.today.strftime("%B %Y")
       expense = MonthlyExpense.find_by(month_name: current_month)
+      return if expense&.expenses&.exists?(name: subscription.name)
       expense&.total_paid += subscription.base_cost || 0
       expense&.save!
       expense&.add_subscription(subscription)
-    end
   end
 
   def add_subscription(subscription)

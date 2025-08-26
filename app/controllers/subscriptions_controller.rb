@@ -33,7 +33,10 @@
     def update
       @subscription.assign_attributes(subscription_params)
       @subscription.convert_monthly
-      if @subscription.save
+      if params[:from_dashboard]
+        @subscription.touch
+        redirect_to dashboard_path
+      elsif @subscription.save
         redirect_to @subscription
       else
         render :edit, status: :unprocessable_entity

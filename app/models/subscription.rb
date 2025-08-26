@@ -15,6 +15,7 @@ class Subscription < ApplicationRecord
 
   after_commit :add_subscription_cost, on: [ :create ]
   after_update :record_price_change
+  after_touch :update_variable
   before_validation :convert_monthly, unless: -> { skip_conversion }
 
   def self.ransackable_attributes(auth_object = nil)
@@ -83,7 +84,6 @@ class Subscription < ApplicationRecord
   end
 
   def record_price_change
-    update_variable
     if saved_change_to_base_cost?
       self.price_histories.create!(
         price: base_cost_was,
@@ -93,7 +93,7 @@ class Subscription < ApplicationRecord
   end
 
   def update_variable
-    if self.typology == "variable" && self.expires_on <= Date.today && saved_change_to_base_cost?
+    if self.typology == "variable" && self.expires_on <= Date.today
       self.renew!
       MonthlyExpense.update_price(self)
     end
