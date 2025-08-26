@@ -72,7 +72,7 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "add_yearly_subs adds base_costs to current month" do
-    Subscription.skip_callback(:commit, :after, :add_subscription_cost)
+    Subscription.reset_callbacks(:commit)
     Subscription.delete_all
     Expense.delete_all
     MonthlyExpense.delete_all

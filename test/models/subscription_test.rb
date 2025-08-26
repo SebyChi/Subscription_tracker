@@ -108,7 +108,7 @@ end
 
   test "renew_subscription calls renew! on subscriptions expiring today" do
     Subscription.delete_all
-    Subscription.skip_callback(:commit, :after, :add_subscription_cost)
+    Subscription.reset_callbacks(:commit)
     @subscription = create(:subscription, expires_on: Date.today, typology: "fixed", base_cost: 100)
 
     Subscription.any_instance.expects(:renew!).once
@@ -120,7 +120,7 @@ end
 
   test "variable subscriptions dont trigger renew on renew_subscription" do
     Subscription.delete_all
-    Subscription.skip_callback(:commit, :after, :add_subscription_cost)
+    Subscription.reset_callbacks(:commit)
     @subscription = create(:subscription, expires_on: Date.today, typology: "variable", base_cost: 100)
 
     Subscription.any_instance.expects(:renew!).never
