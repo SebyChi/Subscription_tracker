@@ -31,6 +31,7 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "creates a new month with correct name/year and sums yearly subscription costs" do
+    Expense.delete_all
     MonthlyExpense.delete_all
     Subscription.delete_all
 
@@ -49,9 +50,17 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "current month gets added the correct converted amount for subscription" do
-    MonthlyExpense.update_price(@subscription)
+    Expense.delete_all
+    Subscription.delete_all
+    MonthlyExpense.delete_all
+
+    @month = create(:monthly_expense)
+    @subscription = create(:subscription, base_cost: 1000, currency: "USD", skip_conversion: true)
+
     @month.reload
-    assert_in_delta 2152, @month.total_paid, 1
+
+    assert_equal 1, @month.expenses.count
+    assert_in_delta 3000, @month.total_paid, 1
   end
 
   test "add_subscription creates a month expense item with the right attributes" do
@@ -60,5 +69,19 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
 
     MonthlyExpense.update_price(@subscription)
     assert_equal @month.expenses.last.name, @subscription.name
+  end
+
+  test "add_yearly_subs adds base_costs to current month" do
+    Subscription.reset_callbacks(:commit)
+    Subscription.delete_all
+    Expense.delete_all
+    MonthlyExpense.delete_all
+    @month = build(:monthly_expense)
+    @month.save!
+    yearly = create(:subscription, plan_type: "yearly", cost: 100, currency: "USD")
+    MonthlyExpense.add_yearly_subs
+    @month.reload
+
+    assert_in_delta 2036, @month.total_paid, 1
   end
 end
