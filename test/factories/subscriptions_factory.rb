@@ -9,6 +9,5 @@ FactoryBot.define do
     typology { "Fixed" }
     status { true }
     skip_conversion { false }
-    skip_conversion_during_renewal { false }
   end
 end

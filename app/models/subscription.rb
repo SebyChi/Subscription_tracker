@@ -12,9 +12,8 @@ class Subscription < ApplicationRecord
   has_paper_trail
 
   attr_accessor :skip_conversion
-  attr_accessor :skip_conversion_during_renewal
 
-  after_commit :check_renewal, on: [ :create ]
+  after_commit :add_subscription_cost, on: [ :create ]
   after_update :record_price_change
   before_validation :convert_monthly, unless: -> { skip_conversion }
 
@@ -34,7 +33,7 @@ class Subscription < ApplicationRecord
 
   def self.renew_subscription
     where("expires_on = ?", Date.current).find_each do |subscription|
-      if subscription.typology == "fixed"
+      if subscription.typology == "fixed" && subscription.status == true
         subscription.renew!
         MonthlyExpense.update_price(subscription)
       elsif subscription.typology == "variable"
@@ -44,13 +43,11 @@ class Subscription < ApplicationRecord
   end
 
   def renew!
-    return if skip_conversion_during_renewal
-
     new_date = case plan_type
     when "monthly" then expires_on + 1.month
     when "yearly"  then expires_on + 1.year
     end
-    update!(expires_on: new_date) if new_date
+    update_column(:expires_on, new_date) if new_date
   end
 
   def convert_monthly
@@ -77,24 +74,28 @@ class Subscription < ApplicationRecord
 
   private
 
-  def check_renewal
+  def add_subscription_cost
     return if @renewal
     @renewal = true
-    Subscription.renew_subscription
+    MonthlyExpense.update_price(self)
   ensure
     @renewal = false
   end
 
   def record_price_change
-    if self.typology == "variable" && self.expires_on <= Date.today && saved_change_to_base_cost?
-      self.renew!
-      MonthlyExpense.update_price(self)
-    end
+    update_variable
     if saved_change_to_base_cost?
       self.price_histories.create!(
         price: base_cost_was,
         recorded_on: Date.today
       )
+    end
+  end
+
+  def update_variable
+    if self.typology == "variable" && self.expires_on <= Date.today && saved_change_to_base_cost?
+      self.renew!
+      MonthlyExpense.update_price(self)
     end
   end
 end

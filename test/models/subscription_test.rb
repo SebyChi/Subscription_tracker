@@ -108,26 +108,26 @@ end
 
   test "renew_subscription calls renew! on subscriptions expiring today" do
     Subscription.delete_all
-    Subscription.skip_callback(:commit, :after, :check_renewal)
+    Subscription.skip_callback(:commit, :after, :add_subscription_cost)
     @subscription = create(:subscription, expires_on: Date.today, typology: "fixed", base_cost: 100)
 
     Subscription.any_instance.expects(:renew!).once
 
     Subscription.renew_subscription
       ensure
-    Subscription.set_callback(:commit, :after, :check_renewal)
+    Subscription.set_callback(:commit, :after, :add_subscription_cost)
   end
 
   test "variable subscriptions dont trigger renew on renew_subscription" do
     Subscription.delete_all
-    Subscription.skip_callback(:commit, :after, :check_renewal)
+    Subscription.skip_callback(:commit, :after, :add_subscription_cost)
     @subscription = create(:subscription, expires_on: Date.today, typology: "variable", base_cost: 100)
 
     Subscription.any_instance.expects(:renew!).never
 
     Subscription.renew_subscription
       ensure
-    Subscription.set_callback(:commit, :after, :check_renewal)
+    Subscription.set_callback(:commit, :after, :add_subscription_cost)
   end
 
   test "convert monthly calculates cost correctly for monthly" do
@@ -135,7 +135,7 @@ end
     @subscription.cost = 100
     @subscription.currency = "USD"
 
-    CurrencyApiClient.stub :get_rates, { "RON" => 4.3543 } do
+    CurrencyConverter.stub :fetch_rate, 4.35 do
       @subscription.convert_monthly
     end
 
@@ -147,9 +147,42 @@ end
     @subscription.cost = 52
     @subscription.currency = "USD"
 
-    CurrencyApiClient.stub :get_rates, { "RON" => 4.35 } do
+    CurrencyConverter.stub :fetch_rate, 4.35 do
       @subscription.convert_monthly
     end
       assert_in_delta 18.85, @subscription.base_cost, 0.05
+  end
+
+  test "add_subscription_cost triggers MonthlyExpense.update_price only once" do
+    Subscription.delete_all
+    subscription = build(:subscription)
+    MonthlyExpense.expects(:update_price).once
+
+    subscription.save!
+  end
+
+  test "record_price_change creates price history only when base_cost changes" do
+    @subscription.save!
+    @subscription.cost += 10
+    @subscription.save!
+
+    assert_equal 1, @subscription.price_histories.count
+  end
+
+  test "record_price_history doesnt create a record when another value changes" do
+    @subscription.save!
+    @subscription.name = "name"
+    @subscription.save!
+
+    assert_equal 0, @subscription.price_histories.count
+  end
+
+  test "update_variable triggers renew and update_price when conditions are met" do
+    Subscription.delete_all
+    MonthlyExpense.expects(:update_price).once
+
+    subscription = build(:subscription, typology: "variable", cost: 10, expires_on: Date.today)
+    subscription.cost += 100
+    subscription.save!
   end
 end
