@@ -76,12 +76,8 @@ class Subscription < ApplicationRecord
   private
 
   def add_subscription_cost
-    return if @renewal
-    @renewal = true
     MonthlyExpense.update_price(self)
     Subscription.renew_subscription
-  ensure
-    @renewal = false
   end
 
   def record_price_change
