@@ -39,7 +39,7 @@
           <%= hidden_field_tag :from_dashboard, true %>
           <%= form.text_field :cost, class: "w-full!" %>
         <div class="flex flex-row! gap-1 mt-1">
-          <%= form.submit "Save" %>
+          <%= form. submit "Save" %>
         <% end %>
         <%= button_to "Skip", dashboard_path(index: index + 1), method: :get, params: { index: index + 1 }%>
         </div>

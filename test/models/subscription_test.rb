@@ -6,6 +6,12 @@ class SubscriptionTest < ActiveSupport::TestCase
   def setup
     @subscription = build(:subscription, cost: 100, currency: "usd", base_cost: 100)
     @month = create(:monthly_expense)
+    Subscription.delete_all
+    Subscription.reset_callbacks(:commit)
+  end
+
+  def teardown
+    Subscription.set_callback(:commit, :after, :add_subscription_cost)
   end
 
   test "is valid with all attributes" do
@@ -88,7 +94,6 @@ end
 
 
   test "renew! update expires_on with correct interval for monthly plan type" do
-      Subscription.delete_all
       @subscription = create(:subscription, plan_type: "monthly", expires_on: Date.today)
       old_date = Date.today
       @subscription.renew!
@@ -107,27 +112,21 @@ end
   end
 
   test "renew_subscription calls renew! on subscriptions expiring today" do
-    Subscription.delete_all
-    Subscription.reset_callbacks(:commit)
     @subscription = create(:subscription, expires_on: Date.today, typology: "fixed", base_cost: 100)
 
     Subscription.any_instance.expects(:renew!).once
 
     Subscription.renew_subscription
       ensure
-    Subscription.set_callback(:commit, :after, :add_subscription_cost)
   end
 
   test "variable subscriptions dont trigger renew on renew_subscription" do
-    Subscription.delete_all
-    Subscription.reset_callbacks(:commit)
     @subscription = create(:subscription, expires_on: Date.today, typology: "variable", base_cost: 100)
 
     Subscription.any_instance.expects(:renew!).never
 
     Subscription.renew_subscription
       ensure
-    Subscription.set_callback(:commit, :after, :add_subscription_cost)
   end
 
   test "convert monthly calculates cost correctly for monthly" do
@@ -150,7 +149,7 @@ end
   end
 
   test "add_subscription_cost triggers MonthlyExpense.update_price only once" do
-    Subscription.delete_all
+    Subscription.set_callback(:commit, :after, :add_subscription_cost)
     subscription = build(:subscription)
     MonthlyExpense.expects(:update_price).once
 
@@ -174,7 +173,7 @@ end
   end
 
   test "update_variable triggers renew and update_price when conditions are met" do
-    Subscription.delete_all
+    Subscription.set_callback(:commit, :after, :add_subscription_cost)
     MonthlyExpense.expects(:update_price).once
 
     subscription = build(:subscription, typology: "variable", cost: 10, expires_on: Date.today)
