@@ -33,11 +33,11 @@
 }
 
 .user-details h2 {
-  @apply text-[1.5rem] border-b-[var(--border-color)] border-solid border pb-[0.5rem] mb-[1rem];
+  @apply text-[1.5rem] border-[var(--border-color)] border-solid border pb-[0.5rem] mb-[1rem];
 }
 
 .user-attribute {
-  @apply flex justify-between border-b-[var(--border-color)] border-solid border p-[0.75rem_0];
+  @apply flex justify-between border-1 border-[var(--border-color)] p-[0.75rem_1];
 }
 
 .user-attribute span {

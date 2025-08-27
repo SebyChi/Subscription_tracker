@@ -7,11 +7,9 @@ class AddDefaultSubscriptions < ActiveRecord::Migration[8.0]
     Subscription.create!(name: "ELEVENLABS.IO", cost: 22, expires_on: Date.today, plan_type: "monthly", currency: "usd", category: "dev_&_design", typology: "fixed")
     Subscription.create!(name: "Github INC", cost: 50, expires_on: Date.today, plan_type: "monthly", currency: "usd", category: "dev_&_design", typology: "fixed")
     Subscription.create!(name: "Twilio", cost: 32.55, expires_on: Date.today, plan_type: "monthly", currency: "usd", category: "dev_&_design", typology: "fixed")
-    Subscription.create!(name: "Adobe Iulia Florea", cost: 65, expires_on: Date.today, plan_type: "monthly", currency: "eur", category: "dev_&_design", typology: "fixed")
-    Subscription.create!(name: "Adobe Cosmin Nica", cost: 29.99, expires_on: Date.today, plan_type: "monthly", currency: "eur", category: "dev_&_design", typology: "fixed")
-    Subscription.create!(name: "Adobe Paul Opricean", cost: 51.96, expires_on: Date.today, plan_type: "monthly", currency: "eur", category: "dev_&_design", typology: "fixed")
+    Subscription.create!(name: "Adobe", cost: 146.95, expires_on: Date.today, plan_type: "monthly", currency: "eur", category: "dev_&_design", typology: "variable")
     Subscription.create!(name: "Mobbin", cost: 35.98, expires_on: Date.today, plan_type: "monthly", currency: "usd", category: "dev_&_design", typology: "fixed")
-    Subscription.create!(name: "FIGMA", cost: 45, expires_on: Date.today, plan_type: "monthly", currency: "eur", category: "dev_&_design", typology: "fixed")
+    Subscription.create!(name: "FIGMA", cost: 45, expires_on: Date.today, plan_type: "monthly", currency: "eur", category: "dev_&_design", typology: "variable")
     Subscription.create!(name: "1Password", cost: 160.47, expires_on: Date.today, plan_type: "monthly", currency: "eur", category: "dev_&_design", typology: "fixed")
     Subscription.create!(name: "Bugsnag", cost: 39, expires_on: Date.today, plan_type: "monthly", currency: "usd", category: "dev_&_design", typology: "fixed")
     Subscription.create!(name: "MattterPort", cost: 20.33, expires_on: Date.today, plan_type: "monthly", currency: "eur", category: "dev_&_design", typology: "fixed")
@@ -32,8 +30,7 @@ class AddDefaultSubscriptions < ActiveRecord::Migration[8.0]
   def down
     Subscription.where(name: [
       "Digital Ocean", "Digital Ocean 2", "Google Cloud zRK734", "Google GSuite Eventya",
-      "ELEVENLABS.IO", "Github INC", "Twilio", "Adobe Iulia Florea", "Adobe Cosmin Nica",
-      "Adobe Paul Opricean", "Mobbin", "FIGMA", "1Password", "Bugsnag", "MattterPort",
+      "ELEVENLABS.IO", "Github INC", "Twilio", "Adobe", "Mobbin", "FIGMA", "1Password", "Bugsnag", "MattterPort",
       "AWS EMEA", "OPENAI Andrei", "OPENAI Ionut", "Basecamp", "Canva", "Intuit Mailchimp",
       "Microsoft", "Digi", "Vodafone", "NISRE-Apa", "Viniete masini", "Google GSuite Predeal"
     ]).destroy_all

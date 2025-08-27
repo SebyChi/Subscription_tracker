@@ -35,7 +35,7 @@ class UsersController < ApplicationController
 
   def update
     if @user.update(user_params)
-      redirect_to after_update_path, notice: "Update succesfull"
+      redirect_to after_update_path
     else
       render :edit, status: :unprocessable_entity
     end

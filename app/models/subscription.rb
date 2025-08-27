@@ -79,6 +79,7 @@ class Subscription < ApplicationRecord
     return if @renewal
     @renewal = true
     MonthlyExpense.update_price(self)
+    Subscription.renew_subscription
   ensure
     @renewal = false
   end
