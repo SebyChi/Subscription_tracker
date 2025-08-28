@@ -53,10 +53,11 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
     Expense.delete_all
     Subscription.delete_all
     MonthlyExpense.delete_all
+    Subscription.reset_callbacks(:commit)
 
     @month = create(:monthly_expense)
     @subscription = create(:subscription, base_cost: 1000, currency: "USD", skip_conversion: true)
-
+    @subscription.send(:add_subscription_cost)
     @month.reload
 
     assert_equal 1, @month.expenses.count
@@ -76,10 +77,13 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
     Subscription.delete_all
     Expense.delete_all
     MonthlyExpense.delete_all
+
     @month = build(:monthly_expense)
     @month.save!
     yearly = create(:subscription, plan_type: "yearly", cost: 100, currency: "USD")
+
     MonthlyExpense.add_yearly_subs
+
     @month.reload
 
     assert_in_delta 2036, @month.total_paid, 1

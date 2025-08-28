@@ -1,6 +1,4 @@
-<div class = "button-group">
-<%= link_to 'Back', user_management_path, class: "link-hover" %>
-</div>
+<%= link_to 'Back', user_management_path, class: "link-hover absolute left-[1rem] mt-5" %>
 <div class="main-content">
   <div class="user-details">
   <h2><%= @user.user_name %></h2>
@@ -8,10 +6,6 @@
   <div class="user-attribute">
     <strong>Email:</strong>
     <span><%= @user.email_address %></span>
-  </div>
-  <div class="user-attribute">
-    <strong>Status:</strong>
-    <span>Unknown</span>
   </div>
   <div class="user-attribute">
     <strong>Role:</strong>

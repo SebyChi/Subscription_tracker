@@ -16,6 +16,7 @@
     <% end %>
 </div>
   <div id = "Table" class = "w-[98%] flex justify-between m-5">
+    <div class=" h-[500px] overflow-auto">
     <table >
       <thead>
         <tr>
@@ -43,9 +44,9 @@
       </thead>
 
       <tbody>
-        <% @subscriptions.each do |subscription|%>
+        <% @subscriptions.each_with_index do |subscription, index|%>
         <tr onclick="location.href='<%=subscription_path(subscription.id)%>'">
-          <td><%= subscription.id%></td>
+          <td><%=index+1%></td>
           <td class = "text-center"><%=subscription.name%></td>
           <td class = "text-center"><%= subscription.category.humanize%></td>
           <td class = "text-center"><%= subscription.expires_on%></td>
@@ -60,6 +61,7 @@
       </tbody>
 
     </table>
+    </div>
       <%= pie_chart @chart_data, width: "550px", height:"400px", download: true, donut: true, suffix: " RON", dataset: {borderColor: "#2C3E50"}%>
 </div>
  <% @sum_subscriptions = @subscriptions.where("status = ?", true)&.sum(:base_cost)%>

@@ -1,12 +1,11 @@
-<div class = "user-grid">
+<div class = "flex justify-between gap-8 mt-14 m-8 w-[90vw]">
   <% @users.each do |user|%>
     <%= link_to user_path(user), class: "card-button" do%>
-    <div class = "user-card">
+    <div class = "bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-[30vw]">
       <h2><%= user.user_name%></h2>
       <p><%= user.email_address%></p>
       <div class = "badge"><%= user.role.humanize%></div>
-      <p>Status: Unknown <%= lucide_icon('check', class: 'text-green-500') %></p>
-      <p>Currency: <%= user.preferred_currency.humanize%></p>
+      <p>Currency: <%= user.preferred_currency.upcase%></p>
 
       <div class="actions mt-3">
         <%= link_to "See", user_path(user) %>
