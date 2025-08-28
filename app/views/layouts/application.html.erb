@@ -30,7 +30,8 @@
     (["price_histories"].include?(controller_name) &&
     ["index"].include?(action_name)) ||
     (["expenses"].include?(controller_name) &&
-    ["index"].include?(action_name))) 
+    ["index"].include?(action_name)) || 
+    ["application"].include?(controller_name)) 
   %>
     <%= render "shared/sidebar" %>
   <% end %>

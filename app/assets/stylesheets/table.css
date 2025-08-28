@@ -28,7 +28,7 @@ a:hover, #Table a:hover {
 }
 
 #Table tr:hover {
-  @apply bg-[#00B89C] cursor-pointer text-[var(--text-light)];
+  @apply bg-[#0090CC] cursor-pointer text-[var(--text-light)];
 }
 
 .table-wrap {
