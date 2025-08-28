@@ -8,12 +8,10 @@
         <%= form.search_field :name_or_category_cont, placeholder: t("subscriptions.search_params")%>
       </div>
       <div>
-       <%= render "shared/multi_level_dropdown" %>
-      </div>
-      <div>
-        <%= form.submit t("actions.search"), class: "flex "%>
+        <%= form.submit t("actions.search")%>
       </div>
     <% end %>
+     <%= render "shared/multi_level_dropdown" %>
 </div>
   <div id = "Table" class = "w-[98%] flex justify-between m-5">
     <div class=" h-[500px] overflow-auto">

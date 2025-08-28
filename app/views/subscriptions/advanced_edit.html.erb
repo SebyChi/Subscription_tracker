@@ -1,4 +1,6 @@
 <% content_for :top_actions do%>
-  <%= link_to "Cancel", subscription_path(@subscription), class: "link-hover left-[1rem] absolute mt-5"%>
+  <div class="left-[1rem] absolute flex gap-2">
+    <%= button_to "Back", edit_subscription_path(@subscription), method: :get%>
+  </div>
 <% end %>
 <%= render "form_subscription", subscription: @subscription%>

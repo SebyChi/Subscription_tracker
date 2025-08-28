@@ -1,6 +1,10 @@
 <% content_for :top_actions do%>
-  <%= link_to t("actions.cancel"), subscription_path(@subscription), class: "link-hover left-[1rem] absolute mt-5"%>
-  <%= link_to t("actions.adv_edit"), advanced_edit_subscription_path(@subscription), class: "link-hover right-[1rem] absolute mt-5"%>
+  <div class="left-[1rem] absolute flex gap-2">
+    <%= button_to "Back", subscription_path(@subscription), method: :get%>
+  </div>
+  <div class="right-[1rem] absolute flex gap-2">
+    <%= button_to t("actions.adv_edit"), advanced_edit_subscription_path(@subscription), method: :get%>
+  </div>
 <% end %>
 
 <%= render "essentials_form", subscription: @subscription%>
