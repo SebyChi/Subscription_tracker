@@ -36,11 +36,11 @@
       <% index = 0 if index_reset(index) %>
       <% sub = awaiting_value.offset(index).limit(1).first %>
       <% if sub %>
-        <p class = "text-xl! text-center"><%= sub.name%></p>
-        <%= form_with model: sub do |form| %>
+        <p class = "text-2xl! text-center font-extrabold!"><%= sub.name%></p>
+        <%= form_with model: sub, class: "flex flex-col!" do |form| %>
           <%= hidden_field_tag :from_dashboard, true %>
-          <%= form.text_field :cost, class: "w-full! text-right!" %>
-          <%= form.text_field :user_observation%>
+          <%= form.text_field :cost, value: "#{sub.cost} #{sub.currency.upcase}", class: "w-full! text-right!" %>
+          <%= form.text_area :user_observation, placeholder: "Add an observation", class: "h-[100px] mt-1"%>
         <div class="flex flex-row! gap-1 mt-1">
           <%= form. submit "Save" %>
         <% end %>
