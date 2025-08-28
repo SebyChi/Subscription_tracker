@@ -8,7 +8,8 @@ class PriceHistoriesControllerTest < ActionDispatch::IntegrationTest
     @valid_history_params ={
       price_history: {
         recorded_on: Date.today,
-        price: 100
+        price: 100,
+        user_observation: "aaaaaaaaaaaaaaaa"
       }
     }
 

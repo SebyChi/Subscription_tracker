@@ -15,6 +15,6 @@ class PriceHistoriesController < ApplicationController
   private
 
   def price_history_params
-    params.require(:price_history).permit(:recorded_on, :price)
+    params.require(:price_history).permit(:recorded_on, :price, :user_observation)
   end
 end

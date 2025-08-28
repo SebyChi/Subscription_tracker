@@ -18,6 +18,16 @@ class SubscriptionTest < ActiveSupport::TestCase
       assert @subscription.valid?
   end
 
+  test "is valid when user_observation is 500 characters or less" do
+    @subscription.user_observation = "a" * 500
+    assert @subscription.valid?
+  end
+
+  test "is invalid when user_observation is 501 characters or longer" do
+    @subscription.user_observation = "a" * 501
+    assert_not @subscription.valid?
+  end
+
   test "is invalid without status" do
     @subscription.status = nil
     assert_not @subscription.valid?

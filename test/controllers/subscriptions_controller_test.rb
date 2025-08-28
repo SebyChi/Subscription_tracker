@@ -14,7 +14,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
         plan_type: "monthly",
         currency: "USD",
         typology: "Fixed",
-        status: "true"
+        status: "true",
+        user_observation: "aaaaaaaaaaaaaa"
       }
     }
     @invalid_subscription_params = {

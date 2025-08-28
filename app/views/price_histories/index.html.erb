@@ -14,6 +14,7 @@
         <th>New date</th>
         <th>New price</th>
         <th>Save</th>
+        <th>Observation</th>
       </tr>
     </thead>
     <tbody>
@@ -33,6 +34,7 @@
             </td>
             <td><%= form.submit "Save"%></td>
           <% end %>
+            <td><%= history.user_observation%></td>
         </tr>
       <% end %>
     </tbody>

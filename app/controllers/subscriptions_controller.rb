@@ -34,7 +34,7 @@
       @subscription.assign_attributes(subscription_params)
       @subscription.convert_monthly
       if params[:from_dashboard]
-        @subscription.touch
+        @subscription.save
         redirect_to dashboard_path
       elsif @subscription.save
         redirect_to @subscription
@@ -61,7 +61,7 @@
     end
 
     def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology, :status)
+      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology, :status, :user_observation)
     end
 
     def filtered_subscriptions(subscriptions)

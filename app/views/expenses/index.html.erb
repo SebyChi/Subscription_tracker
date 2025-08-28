@@ -20,10 +20,10 @@
         <tr>
           <td><%= expense.id%></td>
           <td><%= expense.name%></td>
-          <td class="text-right"><%= expense.cost%> <%=expense.currency.upcase%></td>
+          <td class="text-right"><%= expense.cost%> RON</td>
           <td>
             <%= form_with model: [@month, expense] do |form|%>
-              <div class="flex items-center">
+              <div class="flex justify-end">
                 <div class="me-3">
                   <%= form.text_field :cost%>
                 </div>

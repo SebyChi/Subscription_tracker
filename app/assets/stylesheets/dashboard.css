@@ -2,33 +2,7 @@
   @apply flex flex-col items-center justify-center;
 }
 
-.stat-cards {
-  @apply flex gap-[1rem] p-[2rem] flex-wrap justify-center max-w-screen;
-}
+.card-dashboard {
+  @apply bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-full;
 
-.card-button {
-  @apply block flex-[1_1_auto] cursor-pointer no-underline decoration-inherit h-[20vh] w-[20vw] backdrop-blur-[8px];
-}
-
-.card-button:hover {
-  @apply no-underline;
-}
-
-.stat-cards .card-subscriptions {
-  @apply bg-[var(--secondary-bg)] text-[var(--text-light)] p-[2rem] rounded-xl bg-[linear-gradient(to_bottom,rgba(0,127,255,0.6),transparent_100%)] text-center border-2 border-transparent relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.stat-cards .card-items {
-  @apply bg-[var(--secondary-bg)] text-[var(--text-light)] p-[2rem] rounded-xl bg-[linear-gradient(to_bottom,var(--highlight),transparent_100%)] text-center border-2 border-transparent relative;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.card-items:hover {
-  @apply transform -translate-y-[5px] scale-105 shadow-[0_0_15px_4px_var(--highlight)] border-[var(--highlight)] bg-[#37415e];
-}
-
-
-.card-subscriptions:hover {
-  @apply transform -translate-y-[5px] scale-105 shadow-[0_0_15px_4px_#007FFF] border-[#007FFF] bg-[#003f7f];
 }
