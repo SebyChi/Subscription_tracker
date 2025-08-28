@@ -49,4 +49,8 @@ h1, h2, h3 {
   @apply text-[2rem] font-semibold mb-[1rem] text-center;
 }
 
+.left-buttons{
+  @apply left-[1rem] absolute flex gap-2;
+}
+
 

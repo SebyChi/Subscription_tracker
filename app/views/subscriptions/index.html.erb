@@ -13,10 +13,10 @@
     <% end %>
      <%= render "shared/multi_level_dropdown" %>
 </div>
-  <div id = "Table" class = "w-[98%] flex justify-between m-5">
+  <div id = "Table" class = "flex justify-between">
     <div class=" h-[500px] overflow-auto">
     <table >
-      <thead>
+      <thead class="sticky top-0">
         <tr>
           <th>ID</th>
           <th onclick="location.href='<%= sort_url(@query, :name, {} )%>'">
@@ -45,15 +45,15 @@
         <% @subscriptions.each_with_index do |subscription, index|%>
         <tr onclick="location.href='<%=subscription_path(subscription.id)%>'">
           <td><%=index+1%></td>
-          <td class = "text-center"><%=subscription.name%></td>
-          <td class = "text-center"><%= subscription.category.humanize%></td>
-          <td class = "text-center"><%= subscription.expires_on%></td>
-          <td class = "text-right">
+          <td><%=subscription.name%></td>
+          <td><%= subscription.category.humanize%></td>
+          <td><%= subscription.expires_on%></td>
+          <td class="text-right!">
             <%= "#{subscription.cost} #{subscription.currency} / " +(subscription.plan_type == "monthly" ? "month" :subscription.plan_type == "yearly" ? "year" : "") %>
           </td>
-          <td class = "text-center"><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
-          <td class = "text-center"><%= subscription.typology&.humanize%></td>
-          <td class="text-center"><%= t("subscriptions.status.#{subscription.status.to_s.downcase}")%></td>
+          <td><%= current_user.subscriptions.exists?(subscription.id) ? "Subscribed" : "Not subscribed"%>
+          <td><%= subscription.typology&.humanize%></td>
+          <td><%= t("subscriptions.status.#{subscription.status.to_s.downcase}")%></td>
         </tr>
         <% end %>
       </tbody>

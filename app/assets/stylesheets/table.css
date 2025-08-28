@@ -7,7 +7,7 @@ a:hover, #Table a:hover {
 }
 
 #Table {
-  @apply overflow-x-auto mt-[10px] font-[var(--font-sans)] rounded-2xl;
+  @apply overflow-auto mt-[10px] font-[var(--font-sans)] w-[98%] rounded-xl m-5;
 }
 
 #Table table {
@@ -16,7 +16,7 @@ a:hover, #Table a:hover {
 
 #Table th,
 #Table td {
-  @apply border-solid border-[var(--border-color)] border p-[12px_12px] text-lg;
+  @apply border-solid border-[var(--border-color)] border p-[12px_12px] text-lg text-center;
 }
 
 #Table th {
