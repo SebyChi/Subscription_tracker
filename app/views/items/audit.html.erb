@@ -1,8 +1,9 @@
+<% content_for :top_actions do %>
+  <div class="left-buttons">
+    <%= button_to t("actions.back"), item_path(@item), method: :get%>
+  </div>
+<% end %>
 <h1 style = "text-align:center;"><%= t("audit.self_title")%> <%= @item.name%></h1>
-
-<div class = "button-group">
-    <%= link_to t("actions.back_button"), :back, class: "link-hover"%>
-</div>
 
 <div id = "Table">
   <table>

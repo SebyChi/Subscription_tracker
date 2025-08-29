@@ -3,16 +3,15 @@
     <%= button_to t("actions.back_button"), subscriptions_path, method: :get%>
     <%= button_to t("actions.edit"), edit_subscription_path(@subscription), method: :get if current_user.has_permissions?%>
   </div>
-  <div class="right-[1rem] flex absolute top-[18px] gap-2 !font-bold">
+  <div class="right-[1rem] flex absolute gap-2 !font-bold">
     <% if current_user.has_permissions? %>
       <%= button_to t("actions.suspend.status.#{@subscription.status.to_s.downcase}"), 
           suspend_subscription_path(@subscription), 
           method: :patch, 
           class: @subscription.status ? '!bg-orange-500' : '!bg-green-500' %>
 
-      <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, class: "!bg-red-500", data: { turbo_confirm: "Sunteti sigur?" } %>
+      <%= button_to t("actions.delete"), subscription_path(@subscription), method: :delete, class: "!bg-red-500", data: { turbo_confirm: "Are you sure?" } %>
     <% end %>
-
   </div>
 <% end %>
 
@@ -35,7 +34,7 @@
 <%= render "chart_subscription"%>
 
 <h2 class = "pt-[2rem] text-center"><%= t("audit.title")%></h2>
-<div id = "Table" class = "w-[98%] rounded-xl m-5">
+<div id = "Table">
    <table>
       <thead>
          <tr>
@@ -56,8 +55,6 @@
          <% end %>
       </tbody>
    </table>
-
-<br>
-
-<%= link_to t("audit.see_all"), audit_subscription_path(@subscription), class: "link-hover"%>
+  <br>
+    <%= link_to t("audit.see_all"), audit_subscription_path(@subscription), class: "link-hover hover:text-[var(--primary-bg)]! no-underline!"%>
 </div>

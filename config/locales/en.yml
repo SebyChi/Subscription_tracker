@@ -50,7 +50,7 @@ en:
     dashboard: "Dashboard"
     suspend:
       status:
-        true: 'Inactivate'
+        true: 'Deactivate'
         false: 'Activate'
   items:
     name: "Items"
