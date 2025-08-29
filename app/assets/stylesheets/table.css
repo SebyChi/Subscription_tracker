@@ -14,6 +14,10 @@ a:hover, #Table a:hover {
   @apply w-full border-collapse bg-[var(--secondary-bg)] text-[var(--text-light)] text-[1rem];
 }
 
+#Table thead {
+  @apply sticky top-0;
+}
+
 #Table th,
 #Table td {
   @apply border-solid border-[var(--border-color)] border p-[12px_12px] text-lg text-center;
