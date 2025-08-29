@@ -7,7 +7,7 @@ class CurrencyConverter
   CACHE_TTL = 24.hours
 
   def self.convert(amount, from_currency, to_currency)
-    return amount if [amount, from_currency, to_currency].any?(&:nil?)
+    return amount if [ amount, from_currency, to_currency ].any?(&:nil?)
 
     from = from_currency.to_s.strip.upcase
     to   = to_currency.to_s.strip.upcase

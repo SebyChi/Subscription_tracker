@@ -15,6 +15,7 @@ class Subscription < ApplicationRecord
   attr_accessor :skip_conversion
 
   after_commit :add_subscription_cost, on: [ :create ]
+  after_commit :set_price, on: [ :create ]
   after_update :record_price_change
   after_update :update_variable
   before_validation :convert_monthly, unless: -> { skip_conversion }
@@ -89,6 +90,14 @@ class Subscription < ApplicationRecord
         user_observation: user_observation || "none"
       )
     end
+  end
+
+  def set_price
+    self.price_histories.create!(
+      price: CurrencyConverter.convert(self.cost, self.currency, "RON"),
+      recorded_on: Date.today,
+      user_observation: user_observation || "none"
+    )
   end
 
   def update_variable

@@ -25,6 +25,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
       }
     }
 
+    Subscription.reset_callbacks(:commit)
+
     log_in_as(@user)
   end
 
