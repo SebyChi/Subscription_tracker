@@ -1,6 +1,0 @@
-<div class="form form-row gap-2">
-  <%= form_with model: [subscription, Subscriber.new] do |form| %>
-    <%= form.email_field :email_address, placeholder: "you@example.com", required: true %>
-    <%= form.submit t("actions.save") %>
-  <% end %>
-</div>
