@@ -26,7 +26,7 @@ resources :subscriptions do
     patch :suspend, to: "subscriptions#suspend", as: :suspend
   end
 
-  resources :subscribers, only: [:create, :destroy] do
+  resources :subscribers, only: [ :create, :destroy ] do
     collection do
       post :toggle
     end
