@@ -22,8 +22,10 @@ class ApplicationControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get main" do
-    get main_path
-    assert_response :success
-    assert_match "Inventory", response.body
+    Current.stub(:session, OpenStruct.new(user: nil)) do
+      get main_path
+      assert_response :success
+      assert_match "Inventory", response.body
+    end
   end
 end

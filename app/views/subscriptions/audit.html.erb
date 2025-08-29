@@ -1,8 +1,10 @@
-<h1 style = "text-align:center"><%= t("audit.self_title")%> <%= @subscription.name%></h1>
+<% content_for :top_actions do %>
+  <div class="left-buttons">
+    <%= button_to t("actions.back"), subscription_path(@subscription), method: :get%>
+  </div>
+<% end %>
 
-<div class = "button-group">
-    <%= link_to t("actions.back_button"), :back, class: "link-hover"%>
-</div>
+<h1 style = "text-align:center"><%= t("audit.self_title")%> <%= @subscription.name%></h1>
 
 <div id = "Table">
   <table>

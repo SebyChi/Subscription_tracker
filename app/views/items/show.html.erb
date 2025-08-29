@@ -1,25 +1,20 @@
-<div class = "m-4">
-  <%cache @item do%>
-    <h1><%= @item.name%>-<%= @item.serial_number%></h1>
-  <% end %>
-  <div id = "Informatii">
+<% content_for :top_actions do%>
+  <div class="left-buttons">
+    <%= button_to t("actions.back_button"), items_path, method: :get%>
+    <%= button_to t("actions.edit"), edit_item_path(@item), method: :get%>
+  </div>
+  <div class="right-[1rem] flex absolute gap-2 !font-bold">
+    <%= button_to t("ations.delete"), item_path(@item), method: :delete, class: "bg-red-500!", data: { turbo_confirm: "Are you sure?" } if current_user.has_permissions? %>
+  </div>
+<% end %>
+    
+  <h1 class="m-5"><%= @item.name%>-<%= @item.serial_number%></h1>
+  <div id = "Informatii" class="m-5">
     <p><%= t("items.purchase_statement")%> <%= @item.purchased_on%>.</p>
     <p><%= t("items.price_statement")%> <%= @item.base_cost%> <%= current_user.preferred_currency%>.</p>
   </div>
-  <div id = "Buttons">
 
-    <div class = "button-group">
-     <%= link_to t("actions.back_button"), items_path, class: "link-hover"%>
-     <%= link_to t("actions.edit"), edit_item_path(@item), class: "link-hover"%>
-    </div>
-
-    <div class = "top-buttons">
-      <%= button_to t("ations.delete"), item_path(@item), method: :delete, data: { turbo_confirm: "Sunteți sigur?" } %>
-    </div>
-    </div> 
-</div>
-
-<h2><%= t("audit.title")%></h2>
+<h2 class="pt-[2rem] text-center"><%= t("audit.title")%></h2>
 
 <div id = "Table">
   <table>
@@ -42,6 +37,6 @@
       <% end %>
     </tbody>
   </table>
+  <br>
+    <%= link_to t("audit.see_all"), audit_item_path(@item), class: "link-hover hover:text-[var(--primary-bg)]! no-underline!"%>
 </div>
-<br>
-<%= link_to t("audit.see_all"), audit_item_path(@item), class: "link-hover"%>

@@ -26,16 +26,19 @@
   <% unless (
     [ "sessions", "users"].include?(controller_name) || 
     (["items", "subscriptions"].include?(controller_name) && 
-    ["audit", "edit", "new", "show"].include?(action_name))|| 
+    ["audit", "edit", "new", "show", "advanced_edit"].include?(action_name))|| 
     (["price_histories"].include?(controller_name) &&
     ["index"].include?(action_name)) ||
     (["expenses"].include?(controller_name) &&
-    ["index"].include?(action_name))) 
+    ["index"].include?(action_name)) || 
+    ["application"].include?(controller_name)) 
   %>
     <%= render "shared/sidebar" %>
   <% end %>
-  <%unless (["sessions", "users"].include?(controller_name) ||
-    ["application"].include?(controller_name))
+  <%unless (["sessions"].include?(controller_name) ||
+    ["application"].include?(controller_name) ||
+    (["users"].include?(controller_name) && 
+    ["new"].include?(action_name)))
   %>
     <div class=" flex justify-center items-center h-full p-6">
       <%= render 'shared/breadcrumbs' %>

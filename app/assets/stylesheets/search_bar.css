@@ -1,11 +1,11 @@
 .search-bar input[type="text"],
 .search-bar input[type="submit"],
 .search-bar input[type="search"] {
-  @apply max-w-[200px] p-[10px_4px] text-sm bg-[var(--secondary-bg)] text-[var(--text-light)] border border-solid border-[var(--border-color)] rounded-sm;
+  @apply max-w-[200px] p-[10px_4px] text-lg bg-[var(--secondary-bg)] text-[var(--text-light)] border border-solid border-[var(--border-color)] rounded-sm;
 }
 
 .search-bar input[type="submit"]:hover {
-  @apply bg-[#00B89C];
+  @apply bg-[var(--first-shadow)];
 }
 
 .search-bar {

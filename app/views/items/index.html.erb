@@ -1,22 +1,19 @@
 <h1 style = "text-align:center;"><%= t("items.name")%></h1>
 
-<div class = "header-row">
+<div class = "header-row gap-8 m-5 rounded-2xl">
   <%= link_to t("items.add"), new_item_path, class: "link-hover"%>
-  <div>
     <%= search_form_for @query, url: items_path, method: :get,  class: "search-bar" do |form|%>
     <div>
       <%= form.label :name_or_serial_number_or_category_cont, t("items.search") %>
       <%= form.search_field :name_or_serial_number_or_category_cont, placeholder: t("items.search_params")%>
     </div>
     <div>
-      <%= label_tag :category, t("items.category_filter")%>
-      <%= select_tag :category, options_for_select(@categories.unshift(t("items.all_category")).map { |c| [c.humanize, c]}, params[:category]), include_blank: false%>
+      <%= select_tag :category, options_for_select(@categories.unshift(t("items.all_category")).map { |c| [c.humanize, c]}, params[:category]), include_blank: false, class: "h-[50px] w-[100px]"%>
     </div>
     <div>
         <%= form.submit t("actions.search")%>
     </div>
     <% end %>
-  </div>
 </div>
 
 <div id ="Table">

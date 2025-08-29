@@ -1,12 +1,31 @@
-<div class="top-corner-icon" id="main-menu-icon">
-  <%= image_tag "chatgpt_image.png", alt: t("icons.menu_icon"), class: "icon" %>
+<div class="flex items-center justify-center align-middle h-screen">
+  <div class = "bg-[var(--third-bg)] rounded-xl gap-2 shadow-md border border-[var(--border-color)] flex flex-row">
+    <div class="flex flex-col items-center gap-4 m-5">
+      <%= image_tag "landing_image.png", alt: t("icons.menu_icon"), class: "w-[250px] h-[250px]" %>
+      <h1 class="text-center font-extrabold! text-4xl!">
+        <%= t("titles.main_title") %>
+      </h1>
+    </div>
+    <div class="flex flex-col mr-5! items-center gap-1 mb-5! max-w-2xs! mt-[2px]!">
+      <div class="forms mb-5! mt-6!">
+        <h2><%= t("auth.login")%></h2>
+        <%= form_with url: session_path do |form| %>
+          <div class="form-group">
+            <%= form.label :email_address, t("users.email_address")%>
+            <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", value: params[:email_address] %><br>
+          </div>
+          <div class="form-group"
+            <%= form.label :password, t("users.password")%>
+            <%= form.password_field :password, required: true, autocomplete: "current-password", placeholder: "Enter your password", maxlength: 72 %><br>
+          </div>
+          <div class="form-group">
+            <%= form.submit t("auth.login"), class: "text-[#1E1E2F]! w-full!" %>
+          </div>
+        <% end %>
+      </div>
+      <div class="w-[89%]!">
+        <%= button_to t("auth.signup"), signup_path, method: :get, data: { turbo: false }, class:"text-[#1E1E2F]! w-full!" %>
+      </div>
+    </div>
+  </div>
 </div>
-<h1 style = "text-align:center;">
-  <%= t("titles.main_title").html_safe%>
-</h1>
-
-<div class = "auth-menu">
-<%=button_to t("auth.login") , dashboard_path, method: :get%>
-<%=button_to t("auth.signup"), signup_path, method: :get, data: { turbo: false}%>
-</div>
-

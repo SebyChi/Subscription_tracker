@@ -1,4 +1,9 @@
-<%= link_to 'Back', user_management_path, class: "link-hover absolute left-[1rem] mt-5" %>
+<% content_for :top_actions do %>
+  <div class="left-buttons">
+    <%= button_to t("actions.back_button"), user_management_path, method: :get%>
+  </div>
+<% end %>
+
 <div class="main-content">
   <div class="user-details">
   <h2><%= @user.user_name %></h2>

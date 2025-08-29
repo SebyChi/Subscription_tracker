@@ -15,7 +15,7 @@ ro:
   icons:
     menu_icon: "Pictogramă meniu"
   titles: 
-    main_title: "Inventar <br> manager"
+    main_title: "Inventar manager"
     welcome: "Bine ai venit"
     insight: "Informații"
     history: "Istoric"
