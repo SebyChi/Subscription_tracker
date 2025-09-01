@@ -28,8 +28,10 @@
     </div>
     <div class="card-dashboard">
       <div class = "justify-between flex gap-1">
-        <%= lucide_icon "#{awaiting_value.any? ? 'circle' : 'check-circle'}", class: "w-8 h-8 #{awaiting_value.any? ? 'text-red-500 animate-ping' : 'text-green-500'}" %>
-        <%= lucide_icon "#{awaiting_value.any? ? 'alert-circle' : 'check-circle'}", class: "absolute w-8 h-8 #{awaiting_value.any? ? 'text-red-500' : 'text-green-500'}" %>
+        <div class="flex justify-center">
+          <%= lucide_icon "#{awaiting_value.any? ? 'circle' : 'check-circle'}", class: "w-8 h-8 #{awaiting_value.any? ? 'text-red-500 animate-ping' : 'text-green-500'}" %>
+          <%= lucide_icon "#{awaiting_value.any? ? 'alert-circle' : 'check-circle'}", class: "absolute w-8 h-8 #{awaiting_value.any? ? 'text-red-500' : 'text-green-500'}" %>
+        </div>
         <h2 class = "text-lg! text-center"><%= t("text.var_update", count: awaiting_value.count) %></h2>
       </div>
       <% index = params[:index].to_i %>
