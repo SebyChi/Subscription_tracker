@@ -3,11 +3,11 @@
 }
 
 .user-card{
-  @apply group bg-[var(--third-bg)] rounded-xl flex flex-col items-center shadow-md border border-[var(--border-color)] p-4 h-full;
+  @apply bg-[var(--third-bg)] rounded-xl flex flex-col items-center shadow-md border border-[var(--border-color)] p-4 h-full text-white!;
 }
 
 .user-card:hover{
-  @apply scale-200 bg-[var(--first-shadow)] text-[var(--third-bg)];
+  @apply scale-100 bg-[var(--first-shadow)] text-[var(--third-bg)]!;
 }
 
 .text-icon{
