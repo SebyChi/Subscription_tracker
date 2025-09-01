@@ -31,10 +31,6 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "creates a new month with correct name/year and sums yearly subscription costs" do
-    Expense.delete_all
-    MonthlyExpense.delete_all
-    Subscription.delete_all
-
     yearly1 = create(:subscription, plan_type: "yearly", base_cost: 100, currency: "RON", skip_conversion: true)
     yearly2 = create(:subscription, plan_type: "yearly", base_cost: 50, currency: "RON", skip_conversion: true)
 

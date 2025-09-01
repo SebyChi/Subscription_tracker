@@ -19,7 +19,8 @@ class MonthlyExpense < ApplicationRecord
     Subscription.where("plan_type = ? AND status = ?", "yearly", true).find_each do |sub|
       expense = MonthlyExpense.find_by(month_name: Date.today.strftime("%B %Y"))
       expense&.total_paid += sub.base_cost
-      expense.save!
+      expense.save
+      expense&.add_subscription(sub)
     end
   end
 
