@@ -1,7 +1,7 @@
 <div class="user-grid">
   <% @users.each do |user| %>
     <%= link_to user_path(user), class:"no-underline!" do %>
-      <div class="user-card">
+      <div class="user-card gap-2">
         <div class="text-icon">
           <%=lucide_icon "circle-user-round", class:"w-8 h-8 mt-0.5"%>
           <%= tag.p user.user_name, class:"text-3xl! mb-2!" %>
@@ -18,7 +18,6 @@
           <%= lucide_icon "banknote", class: "mt-1"%>
           <p>Currency: <%= user.preferred_currency.upcase %></p>
         </div>
-        <%= button_to "Remove", user_path(user), method: :delete, data: { confirm: "Are you sure?" }, class:"delete-button" %>
       </div>
     <% end %>
   <% end %>
