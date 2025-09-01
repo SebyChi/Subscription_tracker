@@ -106,7 +106,7 @@ class Subscription < ApplicationRecord
   end
 
   def update_variable
-    if self.typology == "variable" && self.expires_on <= Date.today
+    if self.typology == "variable" && self.expires_on <= Date.today && self.status == true
       self.renew!
       MonthlyExpense.update_price(self)
     end
