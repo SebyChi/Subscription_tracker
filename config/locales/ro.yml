@@ -1,4 +1,13 @@
 ro:
+  activerecord:
+      errors:
+        models:
+          item:
+            attributes:
+              serial_number:
+                blank: "nu poate fi gol"
+        messages:
+          blank: "nu poate fi gol"
   cards: 
     percent: "Schimbare procentuală"
     months: "În ultimele două luni"
