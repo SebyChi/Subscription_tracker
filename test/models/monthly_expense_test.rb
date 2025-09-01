@@ -62,6 +62,7 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "add_subscription creates a month expense item with the right attributes" do
+    PriceHistory.delete_all
     Subscription.delete_all
     @subscription = create(:subscription, expires_on: Date.today, base_cost: 100)
 
