@@ -2,7 +2,7 @@ require "test_helper"
 
 class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @subscription = create(:subscription, cost: 100, currency: "RON")
+    @subscription = create(:subscription, cost: 100, currency: "USD")
     @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@example.com")
 
     @valid_subscription_params = {

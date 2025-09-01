@@ -11,6 +11,9 @@ class CurrencyConverter
 
     from = from_currency.to_s.strip.upcase
     to   = to_currency.to_s.strip.upcase
+
+    return amount if from == to
+
     date = Date.today
     date_str = date.strftime("%Y-%m-%d")
     cache_key = "currency_rate_#{from}_to_#{to}_#{date_str}"
