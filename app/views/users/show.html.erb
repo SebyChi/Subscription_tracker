@@ -5,7 +5,7 @@
 <% end %>
 
 <div class="flex justify-center">
-  <div class="w-[30vw] bg-[var(--third-bg)] rounded-xl flex flex-col items-start shadow-lg border border-[var(--border-color)] p-4 h-full">
+  <div class="w-[35vw] bg-[var(--third-bg)] rounded-xl flex flex-col items-start shadow-lg border border-[var(--border-color)] p-4 h-full">
   <h2 class="justify-center!"><%= @user.user_name %></h2>
   <div class="text-icon">
     <%= lucide_icon "mail", class:"mt-1"%>
@@ -25,10 +25,10 @@
     <%= t("actions.edit") %>
   <%end%>
 
-<div id = "Table" class="h-[500px]!">
+<div id = "Table" class="h-[500px]! cursor-none!">
   <table>
     <thead>
-      <tr>
+      <tr class="cursor-default!">
         <th>Modified object</th>
         <th>Modification</th>
         <th>Date</th>
@@ -36,7 +36,7 @@
     </thead>
     <tbody>
       <% @versions.limit(10).each do |version|%>
-        <tr>
+        <tr class="cursor-default!">
           <td><%= is_subscription?(version)%></td>
           <td><%= version.event.humanize%></td>
           <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>

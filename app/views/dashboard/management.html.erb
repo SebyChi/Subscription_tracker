@@ -18,7 +18,7 @@
           <%= lucide_icon "banknote", class: "mt-1"%>
           <p>Currency: <%= user.preferred_currency.upcase %></p>
         </div>
-        <%= button_to "Remove", user_path(user), method: :delete, data: { confirm: "Are you sure?" }, class: "bg-red-500!" %>
+        <%= button_to "Remove", user_path(user), method: :delete, data: { confirm: "Are you sure?" }, class:"delete-button" %>
       </div>
     <% end %>
   <% end %>

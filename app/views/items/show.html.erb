@@ -4,7 +4,7 @@
     <%= button_to t("actions.edit"), edit_item_path(@item), method: :get%>
   </div>
   <div class="right-[1rem] flex absolute gap-2 !font-bold">
-    <%= button_to t("ations.delete"), item_path(@item), method: :delete, class: "bg-red-500!", data: { turbo_confirm: "Are you sure?" } if current_user.has_permissions? %>
+    <%= button_to t("ations.delete"), item_path(@item), method: :delete, class: "delete-button", data: { turbo_confirm: "Are you sure?" } if current_user.has_permissions? %>
   </div>
 <% end %>
     
