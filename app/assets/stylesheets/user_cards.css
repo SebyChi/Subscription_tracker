@@ -1,45 +1,15 @@
-.user-grid {
-  @apply grid gap-[1.5rem] p-[2rem];
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-}
-.user-card {
-  @apply bg-[#1e293b] rounded-xl p-[1.5rem] cursor-pointer shadow-[0px_0px_10px_rgba(0,0,0,0.3)];
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+.user-grid{
+  @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 max-w-[98vw] mx-auto mt-15;
 }
 
-.user-card:hover {
-  @apply transform -translate-y-[5px] shadow-[0px_10px_25px_rgba(0,209,178,0.3)] bg-[#2c3a55];
+.user-card{
+  @apply bg-[var(--third-bg)] rounded-xl flex flex-col items-center shadow-md border border-[var(--border-color)] p-4 h-full text-white!;
 }
 
-.user-card h2 {
-  @apply text-[1.2rem] mb-[0.25rem];
+.user-card:hover{
+  @apply scale-100 bg-[var(--first-shadow)] text-[var(--third-bg)]!;
 }
 
-.user-card .badge {
-  @apply bg-[#0f766e] p-[0.25rem_0.5rem] rounded-[999px] text-[0.75rem] text-white inline-block m-[0.25rem_0];
-}
-
-.user-card .actions a,
-.user-card .actions form {
-  @apply mr-[1rem] text-[0.9rem] text-[#14b8a6] no-underline;
-}
-
-.user-card .actions a:hover {
-  @apply underline;
-}
-
-.user-details {
-  @apply bg-[var(--secondary-bg)] p-[2rem] rounded-xl shadow-[0_0_10px_rgba(0,0,0,0.3)] max-w-2xl m-[2rem_auto] flex flex-col gap-[1.25rem];
-}
-
-.user-details h2 {
-  @apply text-[1.5rem] border-[var(--border-color)] border-solid border pb-[0.5rem] mb-[1rem];
-}
-
-.user-attribute {
-  @apply flex justify-between border-1 border-[var(--border-color)] p-[0.75rem_1];
-}
-
-.user-attribute span {
-  @apply font-semibold text-[var(--highlight)];
+.text-icon{
+  @apply flex justify-between gap-1;
 }

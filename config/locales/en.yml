@@ -36,6 +36,7 @@ en:
     password: "Password" 
     user_name: "User name"
     currency: "Preferred currency"
+    role: "Role"
   actions:
     adv_edit: "Advanced Edit"
     back_button: "Back"
