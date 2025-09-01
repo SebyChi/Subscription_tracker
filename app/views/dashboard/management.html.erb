@@ -1,17 +1,25 @@
-<div class = "flex justify-between gap-8 mt-14 m-8 w-[90vw]">
-  <% @users.each do |user|%>
-    <%= link_to user_path(user), class: "card-button" do%>
-    <div class = "bg-[var(--third-bg)] rounded-xl p-6 flex flex-col items-center shadow-md border border-[var(--border-color)] w-[30vw]">
-      <h2><%= user.user_name%></h2>
-      <p><%= user.email_address%></p>
-      <div class = "badge"><%= user.role.humanize%></div>
-      <p>Currency: <%= user.preferred_currency.upcase%></p>
-
-      <div class="actions mt-3">
-        <%= link_to "See", user_path(user) %>
-        <%= button_to "Delete", user_path(user), method: :delete, data: { confirm: "Are you sure?" }, class: "bg-transparent" %>
+<div class="user-grid">
+  <% @users.each do |user| %>
+    <%= link_to user_path(user), class:"no-underline!" do %>
+      <div class="user-card">
+        <div class="text-icon">
+          <%=lucide_icon "circle-user-round", class:"w-8 h-8 mt-0.5"%>
+          <%= tag.p user.user_name, class:"text-3xl! mb-2!" %>
+        </div>
+        <div class="text-icon">
+          <%= lucide_icon "mail", class:"mt-1"%>
+          <p><%= user.email_address %></p>
+        </div>
+        <div class="text-icon">
+          <%= lucide_icon "user-round", class: "mt-0.5"%>
+          <%= user.role.humanize %>
+        </div>
+        <div class="text-icon">
+          <%= lucide_icon "banknote", class: "mt-1"%>
+          <p>Currency: <%= user.preferred_currency.upcase %></p>
+        </div>
+        <%= button_to "Remove", user_path(user), method: :delete, data: { confirm: "Are you sure?" }, class: "bg-red-500!" %>
       </div>
-    </div>
     <% end %>
   <% end %>
 </div>

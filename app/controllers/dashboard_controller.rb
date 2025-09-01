@@ -13,6 +13,7 @@ class DashboardController < ApplicationController
 
   def management
     @users = User.all
+    @subscriptions = Subscription.all
   end
 
   private
