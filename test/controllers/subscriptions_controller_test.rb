@@ -142,4 +142,15 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     @sub.reload
     assert_equal true, @sub.status
   end
+
+  test "suspends calls on_status_active when status gets active" do
+    Subscription.any_instance.expects(:on_status_active).once
+    @subscription.update_column(:status, false)
+    patch suspend_subscription_path(@subscription)
+  end
+
+  test "suspends doesnt call on_status_active when status is false" do
+    Subscription.any_instance.expects(:on_status_active).never
+    patch suspend_subscription_path(@subscription)
+  end
 end

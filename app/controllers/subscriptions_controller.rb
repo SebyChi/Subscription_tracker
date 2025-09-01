@@ -45,6 +45,7 @@
 
     def suspend
       @subscription.status = !@subscription.status
+      @subscription.on_status_active unless @subscription.status == false
       @subscription.save
       redirect_to subscription_path(@subscription)
     end

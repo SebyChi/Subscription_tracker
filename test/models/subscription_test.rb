@@ -190,4 +190,13 @@ end
     subscription.cost += 100
     subscription.save!
   end
+
+  test "on_status_active adds sub to month and updates it expiery date" do
+    @test_sub = create(:subscription, name: "Test", expires_on: Date.today)
+    assert_difference("Expense.count", 1) do
+      @test_sub.on_status_active
+    end
+
+    assert_equal Date.today+1.month, @test_sub.expires_on
+  end
 end

@@ -75,6 +75,11 @@ class Subscription < ApplicationRecord
     end
   end
 
+  def on_status_active
+    MonthlyExpense.update_price(self)
+    self.sets_expires_on
+  end
+
   private
 
   def add_subscription_cost
@@ -104,6 +109,13 @@ class Subscription < ApplicationRecord
     if self.typology == "variable" && self.expires_on <= Date.today
       self.renew!
       MonthlyExpense.update_price(self)
+    end
+  end
+
+  def sets_expires_on
+    case self.plan_type
+    when "monthly"
+      self.expires_on = Date.today + 1.month
     end
   end
 end
