@@ -11,7 +11,7 @@ class CurrencyConverter
 
     from = from_currency.to_s.strip.upcase
     to   = to_currency.to_s.strip.upcase
-    
+
     return amount if from == to
 
     date = Date.today
