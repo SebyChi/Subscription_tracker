@@ -1,4 +1,5 @@
 class PriceHistoriesController < ApplicationController
+  before_action :block_user
   def update
     @price_history = PriceHistory.find(params[:id])
     if @price_history.update(price_history_params)
@@ -16,5 +17,9 @@ class PriceHistoriesController < ApplicationController
 
   def price_history_params
     params.require(:price_history).permit(:recorded_on, :price, :user_observation)
+  end
+
+  def block_user
+    redirect_to dashboard_path unless current_user.has_permissions?
   end
 end

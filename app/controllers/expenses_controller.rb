@@ -1,6 +1,7 @@
 class ExpensesController < ApplicationController
   require "csv"
   before_action :set_variables, only: %i[ update destroy ]
+  before_action :block_user
 
   def export_csv
     @month = MonthlyExpense.find(params[:monthly_expense_id])
@@ -47,5 +48,9 @@ class ExpensesController < ApplicationController
 
   def expense_params
     params.require(:expense).permit(:cost, :name, :paid_on, :currency, :category)
+  end
+
+  def block_user
+    redirect_to dashboard_path unless current_user.has_permissions?
   end
 end

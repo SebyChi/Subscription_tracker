@@ -1,5 +1,4 @@
 class DashboardController < ApplicationController
-  before_action :redirect_admin?, only: %i[ history_management management ]
   def show
     @chart_data = MonthlyExpense.group(:month_name).sum(:total_paid).sort_by { |month_str, _| Date.strptime(month_str, "%B %Y") }
     @month =  MonthlyExpense.find_by(month_name: Date.today.strftime("%B %Y"))
@@ -8,11 +7,13 @@ class DashboardController < ApplicationController
   def settings; end
 
   def history_management
+    redirect_to dashboard_path unless current_user.has_permissions?
     @subscriptions = Subscription.all
     @months = MonthlyExpense.all
   end
 
   def management
+    redirect_to dashboard_path unless current_user.admin?
     @users = User.all
     @subscriptions = Subscription.all
   end
@@ -23,9 +24,5 @@ class DashboardController < ApplicationController
     return months unless params[:month_name].present? && params[:category] != "All Months"
 
     months.where(month_name: params[:month_name])
-  end
-
-  def redirect_admin?
-    redirect_to dashboard_path unless current_user.admin?
   end
 end
