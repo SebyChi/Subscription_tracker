@@ -4,8 +4,8 @@
     <%= button_to t("actions.edit"), edit_subscription_path(@subscription), method: :get if current_user.has_permissions?%>
   </div>
   <div class="right-[1rem] flex absolute gap-2 !font-bold">
-    <%= button_to toggle_subscription_subscribers_path(@subscription), method: :post, class: @subscription.subscribers.exists?(user_id: current_user.id) ? 'subscribe-button' : 'unsubscribe-button' do %>
-      <%= @subscription.subscribers.exists?(user_id: current_user.id) ? 'Subscribe' : 'Unsubscribe'%>
+    <%= button_to toggle_subscription_subscribers_path(@subscription), method: :post, class: @subscription.subscribers.exists?(user_id: current_user.id) ? 'unsubscribe-button' : 'subscribe-button' do %>
+      <%= @subscription.subscribers.exists?(user_id: current_user.id) ? 'Unsubscribe' : 'Subscribe'%>
     <% end %>
     <% if current_user.has_permissions? %>
       <%= button_to t("actions.suspend.status.#{@subscription.status.to_s.downcase}"), 

@@ -64,13 +64,13 @@ class Subscription < ApplicationRecord
   end
 
   def notify_users
-    users.find_each do |user|
-      SubscriptionMailer.with(subscription: self, user: user).is_expiring.deliver_later
+    subscribers.includes(:user).find_each do |subscriber|
+      SubscriptionMailer.with(subscription: self, user: subscriber.user).is_expiring.deliver_later
     end
   end
 
   def price_renewal
-    users.find_each do |user|
+    users.where(role: [ "admin", "contributor" ]).find_each do |user|
       SubscriptionMailer.with(subscription: self, user: user).renew_price.deliver_later
     end
   end
