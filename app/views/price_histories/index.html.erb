@@ -22,7 +22,7 @@
       <% @subscription.price_histories.order("recorded_on DESC").each_with_index do |history, index|%>
         <tr>
           <td><%= index+1%></td>
-          <td class="text-right!"><%= history.price%> RON</td>
+          <td class="text-right!"><%= history.price%> <%= @subscription.currency.upcase%></td>
           <td><%= history.recorded_on%></td>
           <%= form_with model: [@subscription, history] do |form|%>
             <td>

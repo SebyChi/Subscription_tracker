@@ -90,7 +90,7 @@ class Subscription < ApplicationRecord
   def record_price_change
     if saved_change_to_cost?
       self.price_histories.create!(
-        price: base_cost,
+        price: cost,
         recorded_on: Date.today,
         user_observation: user_observation || "none"
       )
@@ -99,7 +99,7 @@ class Subscription < ApplicationRecord
 
   def set_price
     self.price_histories.create!(
-      price: CurrencyConverter.convert(self.cost, self.currency, "RON"),
+      price: cost,
       recorded_on: Date.today,
       user_observation: user_observation || "none"
     )
