@@ -26,6 +26,10 @@ resources :subscriptions do
     patch :suspend, to: "subscriptions#suspend", as: :suspend
   end
 
+  collection do
+    get :export_csv
+  end
+
   resources :subscribers, only: [ :create, :destroy ] do
     collection do
       post :toggle
@@ -37,7 +41,11 @@ resources :subscriptions do
 end
 
 resources :monthly_expenses do
-  resources :expenses, only: [ :index, :update, :destroy ]
+  resources :expenses, only: [ :index, :update, :destroy ] do
+    collection do
+      get :export_csv, to: "expenses#export_csv"
+    end
+  end
 end
 
 resources :subscribers, only: [ :create ] do
