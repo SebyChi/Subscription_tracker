@@ -1,5 +1,20 @@
   class SubscriptionsController < ApplicationController
     before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit suspend ]
+    require "csv"
+    
+    def export_csv
+      @subscriptions = Subscription.all
+      csv_data = CSV.generate(headers: true) do |csv|
+        csv<<["Subscriptions"]
+        csv<<[]
+        csv << ["ID", "Name", "Category", "Expire date", "Price", "Typology"]
+        @subscriptions.each do |sub|
+          price = "#{sub.cost} #{sub.plan_type}"
+          csv << [sub.id, sub.name, sub.category, sub.expires_on, price, sub.typology]
+        end
+      end
+      send_data csv_data, filename: "subscriptions.csv"
+    end
 
     def index
         @query = Subscription.ransack(params[:q])
