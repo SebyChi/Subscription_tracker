@@ -1,6 +1,7 @@
 class UsersController < ApplicationController
   skip_before_action :require_authentication, only: [ :new, :create ]
   before_action :set_user, only: [ :destroy, :update, :edit, :show ]
+  before_action :redirect_admin?, only: %i[ show ]
 
   def preference_update
     @currency = current_user.preferred_currency
@@ -74,5 +75,9 @@ class UsersController < ApplicationController
       new_cost = CurrencyConverter.convert(item.value, "RON", current_user.preferred_currency)
       item.update_column(:base_cost, new_cost)
     end
+  end
+
+  def redirect_admin?
+    redirect_to dashboard_path unless current_user.admin?
   end
 end

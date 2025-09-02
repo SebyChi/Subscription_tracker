@@ -2,7 +2,7 @@ require "test_helper"
 
 class SubscribersControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @user = create(:user)
+    @user = create(:user, role: "admin")
     @sub1 = create(:subscription, cost: 15, currency: "USD")
     @sub2 = create(:subscription, cost: 10, name: "HBO", currency: "USD")
     Subscription.where.not(id: [ @sub1.id, @sub2.id ]).delete_all
@@ -45,7 +45,7 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
       post subscriber_all_subscribers_path
     end
 
-    assert_redirected_to new_session_path
+    assert_redirected_to main_path
   end
 
   test "should unsubscribe user from all and redirect" do
@@ -69,7 +69,7 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
       post unsubscribe_all_subscribers_path
     end
 
-    assert_redirected_to new_session_path
+    assert_redirected_to main_path
   end
 
   test "should unsubscribe from subscription and redirect user" do
@@ -93,6 +93,6 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
       delete subscription_subscriber_path(@sub1, subscriber)
     end
 
-    assert_redirected_to new_session_path
+    assert_redirected_to main_path
   end
 end

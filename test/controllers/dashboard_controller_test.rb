@@ -4,7 +4,7 @@ class DashboardControllerTest < ActionDispatch::IntegrationTest
   def setup
     @item = create(:item)
     @subscription = create(:subscription)
-    @user = create(:user, :usd_currency, user_name: "Seby", email_address: "test_#{SecureRandom.hex(4)}@example.com")
+    @user = create(:user, :usd_currency, user_name: "Seby", email_address: "test_#{SecureRandom.hex(4)}@example.com", role: "admin")
     log_in_as(@user)
   end
 

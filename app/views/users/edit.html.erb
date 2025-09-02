@@ -1,6 +1,6 @@
 <% content_for :top_actions do%>
   <div class="left-buttons">
-    <%= button_to t("actions.back"), user_path(@user), method: :get%>
+    <%= button_to t("actions.back"), :back, method: :get%>
   </div>
 <% end %>
 <%= form_with model: @user, class: "forms w-[20vw]!" do |form|%>

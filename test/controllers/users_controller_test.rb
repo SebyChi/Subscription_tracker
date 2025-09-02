@@ -159,12 +159,17 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "show get user to show page" do
-    get user_path(@user)
+    delete destroy_session_path
+    log_in_as(@admin, password: "admin123")
 
+    get user_path(@user)
     assert_response :success
   end
 
   test "show gets the versions for the user" do
+    delete destroy_session_path
+
+    log_in_as(@admin, password: "admin123")
     version1 = PaperTrail::Version.create!(
       whodunnit: @user.email_address,
       created_at: 2.days.ago,

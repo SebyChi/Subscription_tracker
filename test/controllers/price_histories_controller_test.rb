@@ -2,7 +2,7 @@ require "test_helper"
 
 class PriceHistoriesControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@gmail.com")
+    @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@gmail.com", role: "admin")
     @subscription = create(:subscription)
     @price_history = PriceHistory.create!(subscription: @subscription, price: 20, recorded_on: Date.today+3)
     @valid_history_params ={
