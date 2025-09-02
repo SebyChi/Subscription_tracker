@@ -37,8 +37,8 @@ class Subscription < ApplicationRecord
   def self.renew_subscription
     where("expires_on = ?", Date.current).find_each do |subscription|
       if subscription.typology == "fixed" && subscription.status == true
-        subscription.renew!
         MonthlyExpense.update_price(subscription)
+        subscription.renew!
       elsif subscription.typology == "variable"
         subscription.price_renewal
       end
@@ -116,6 +116,8 @@ class Subscription < ApplicationRecord
     case self.plan_type
     when "monthly"
       self.expires_on = Date.today + 1.month
+    when "yearly"
+      self.expires_on = Date.today + 1.year
     end
   end
 end

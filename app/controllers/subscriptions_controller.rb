@@ -23,6 +23,7 @@
         @selected_category = params[:category]
         @selected_typology = params[:typology]
         @chart_data = @subscriptions&.group(:category).sum(:base_cost)
+        @chart_data = @chart_data.transform_keys { |key| key.to_s.humanize }
         @data = SubscriptionData.build
     end
 

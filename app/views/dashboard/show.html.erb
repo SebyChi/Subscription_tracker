@@ -23,9 +23,10 @@
     <div class="card-dashboard">
       <p class="text-[var(--text-light)] text-lg font-semibold mb-2"><%= t("items.total_value")%></p>
       <h2 class="text-[var(--text-light)] text-sm text-center">
-        <%= Item.sum(:base_cost).to_f.round(2)%> <%=current_user.preferred_currency.humanize%>
+        <%= Item.sum(:base_cost).to_f.round(2)%> <%=current_user.preferred_currency.upcase%>
       </h2>
     </div>
+    <% if current_user.has_permissions?%>
     <div class="card-dashboard">
       <div class = "justify-between flex gap-1">
         <div class="flex justify-center">
@@ -52,4 +53,5 @@
         <p><%= t("text.not_var_update")%></p>
       <% end %>
     </div>
+    <% end %>
   </div>
