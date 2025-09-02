@@ -62,7 +62,7 @@
     </div>
       <%= pie_chart @chart_data, width: "550px", height:"400px", download: true, donut: true, suffix: " RON", dataset: {borderColor: "#2C3E50"}%>
 </div>
-  <p class = "ml-5">
+  <p class = "ml-6">
     <%= link_to "Export to csv", export_csv_subscriptions_path, data: { turbo: false } %>
   </p>
  <% @sum_subscriptions = @subscriptions.where("status = ?", true)&.sum(:base_cost)%>

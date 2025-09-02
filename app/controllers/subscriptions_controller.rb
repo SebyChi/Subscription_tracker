@@ -1,19 +1,18 @@
   class SubscriptionsController < ApplicationController
-    before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit suspend ]
     require "csv"
-    
+    before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit suspend ]
+
     def export_csv
       @subscriptions = Subscription.all
       csv_data = CSV.generate(headers: true) do |csv|
-        csv<<["Subscriptions"]
-        csv<<[]
-        csv << ["ID", "Name", "Category", "Expire date", "Price", "Typology"]
+        csv << [ "ID", "Name", "Category", "Expire date", "Price", "Typology", "Status" ]
         @subscriptions.each do |sub|
-          price = "#{sub.cost} #{sub.plan_type}"
-          csv << [sub.id, sub.name, sub.category, sub.expires_on, price, sub.typology]
+          price = "#{sub.cost} #{sub.currency.upcase} #{sub.plan_type}"
+          status_text = I18n.t("subscriptions.status.#{sub.status.to_s.downcase}")
+          csv << [ sub.id, sub.name, sub.category, sub.expires_on, price, sub.typology.humanize, status_text ]
         end
       end
-      send_data csv_data, filename: "subscriptions.csv"
+      send_data csv_data, filename: "Subscriptions.csv"
     end
 
     def index

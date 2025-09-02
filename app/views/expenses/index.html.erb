@@ -5,7 +5,7 @@
 <% end %>
 
 <h1 class= "m-5 text-center p-2"><%= @month.month_name%></h1>
-
+<p class="ml-6"><%= link_to "Export to csv", export_csv_monthly_expense_expenses_path(@month)%></p>
 <div id = "Table" class = "h-[80vh]">
   <table>
     <thead>
