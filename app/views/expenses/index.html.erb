@@ -1,10 +1,12 @@
 <%= content_for :top_actions do%>
-  <%= link_to t("actions.back_button"), :back, class: "link-hover left-[1rem] absolute ml-5"%>
+  <div class="left-buttons">
+    <%= button_to t("actions.back_button"), history_path, method: :get%>
+  </div>
 <% end %>
 
 <h1 class= "m-5 text-center p-2"><%= @month.month_name%></h1>
-
-<div id = "Table" class = "w-[98%] rounded-xl m-5">
+<p class="ml-6"><%= link_to "Export to csv", export_csv_monthly_expense_expenses_path(@month)%></p>
+<div id = "Table" class = "h-[80vh]">
   <table>
     <thead>
       <tr>
@@ -18,18 +20,14 @@
     <tbody>
       <% @month.expenses.order("created_at DESC").each do |expense|%>
         <tr>
-          <td><%= expense.id%></td>
+          <td ><%= expense.id%></td>
           <td><%= expense.name%></td>
-          <td class="text-right"><%= expense.cost%> <%=expense.currency.upcase%></td>
+          <td class="text-right"><%= expense.cost%> RON</td>
           <td>
             <%= form_with model: [@month, expense] do |form|%>
-              <div class="flex items-center">
-                <div class="me-3">
-                  <%= form.text_field :cost%>
-                </div>
-                <div>
+              <div class="flex justify-end gap-2">
+                  <%= form.text_field :cost, class: "text-right"%>
                   <%= form.submit "Save" %>
-                </div>
               </div>
             <% end %>
           </td>

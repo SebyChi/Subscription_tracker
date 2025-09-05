@@ -30,7 +30,7 @@ module UsersHelper
     return unless current_user&.admin?
 
     form.label(:role) +
-    form.text_field(:role) +
+    form.select(:role, options_for_select([ [ "Admin", "admin" ], [ "Contributor", "contributor" ], [ "Viewer", "viewer" ] ])) +
     form.label(:email_address) +
     form.text_field(:email_address)
    end

@@ -2,7 +2,7 @@ require "test_helper"
 
 class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @subscription = create(:subscription, cost: 100, currency: "RON")
+    @subscription = create(:subscription, cost: 100, currency: "USD")
     @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@example.com")
 
     @valid_subscription_params = {
@@ -14,7 +14,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
         plan_type: "monthly",
         currency: "USD",
         typology: "Fixed",
-        status: "true"
+        status: "true",
+        user_observation: "aaaaaaaaaaaaaa"
       }
     }
     @invalid_subscription_params = {
@@ -23,6 +24,8 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
         cost: 20
       }
     }
+
+    Subscription.reset_callbacks(:commit)
 
     log_in_as(@user)
   end
@@ -138,5 +141,16 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     patch suspend_subscription_path(@sub)
     @sub.reload
     assert_equal true, @sub.status
+  end
+
+  test "suspends calls on_status_active when status gets active" do
+    Subscription.any_instance.expects(:on_status_active).once
+    @subscription.update_column(:status, false)
+    patch suspend_subscription_path(@subscription)
+  end
+
+  test "suspends doesnt call on_status_active when status is false" do
+    Subscription.any_instance.expects(:on_status_active).never
+    patch suspend_subscription_path(@subscription)
   end
 end

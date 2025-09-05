@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_08_27_065152) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_28_071013) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -98,6 +98,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_27_065152) do
     t.date "recorded_on"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "user_observation"
     t.index ["subscription_id"], name: "index_price_histories_on_subscription_id"
   end
 
@@ -131,6 +132,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_27_065152) do
     t.decimal "base_cost", precision: 10, scale: 2
     t.string "typology"
     t.boolean "status"
+    t.text "user_observation"
   end
 
   create_table "users", force: :cascade do |t|

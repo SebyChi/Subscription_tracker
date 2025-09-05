@@ -7,12 +7,15 @@ class DashboardController < ApplicationController
   def settings; end
 
   def history_management
+    redirect_to dashboard_path unless current_user.has_permissions?
     @subscriptions = Subscription.all
     @months = MonthlyExpense.all
   end
 
   def management
+    redirect_to dashboard_path unless current_user.admin?
     @users = User.all
+    @subscriptions = Subscription.all
   end
 
   private

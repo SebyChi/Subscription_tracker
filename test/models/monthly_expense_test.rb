@@ -31,10 +31,6 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "creates a new month with correct name/year and sums yearly subscription costs" do
-    Expense.delete_all
-    MonthlyExpense.delete_all
-    Subscription.delete_all
-
     yearly1 = create(:subscription, plan_type: "yearly", base_cost: 100, currency: "RON", skip_conversion: true)
     yearly2 = create(:subscription, plan_type: "yearly", base_cost: 50, currency: "RON", skip_conversion: true)
 
@@ -51,6 +47,7 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
 
   test "current month gets added the correct converted amount for subscription" do
     Expense.delete_all
+    PriceHistory.delete_all
     Subscription.delete_all
     MonthlyExpense.delete_all
     Subscription.reset_callbacks(:commit)
@@ -65,6 +62,7 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
   end
 
   test "add_subscription creates a month expense item with the right attributes" do
+    PriceHistory.delete_all
     Subscription.delete_all
     @subscription = create(:subscription, expires_on: Date.today, base_cost: 100)
 
@@ -74,6 +72,7 @@ class MonthlyExpenseTest < ActiveSupport::TestCase
 
   test "add_yearly_subs adds base_costs to current month" do
     Subscription.reset_callbacks(:commit)
+    PriceHistory.delete_all
     Subscription.delete_all
     Expense.delete_all
     MonthlyExpense.delete_all

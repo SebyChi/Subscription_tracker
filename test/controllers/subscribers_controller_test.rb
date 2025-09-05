@@ -2,7 +2,7 @@ require "test_helper"
 
 class SubscribersControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @user = create(:user)
+    @user = create(:user, role: "admin")
     @sub1 = create(:subscription, cost: 15, currency: "USD")
     @sub2 = create(:subscription, cost: 10, name: "HBO", currency: "USD")
     Subscription.where.not(id: [ @sub1.id, @sub2.id ]).delete_all
@@ -10,39 +10,21 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
     log_in_as(@user)
   end
 
-  test "should create subscriber and redirect user when exists" do
+  test "should create new subscriber when subscriber doesnt exist and redirect" do
     assert_difference("Subscriber.count", 1) do
-      post subscription_subscribers_path(@sub1), params: {
-        subscriber: { email_address: @user.email_address }
-      }
+      post toggle_subscription_subscribers_path(@sub1)
     end
 
     assert_redirected_to subscription_path(@sub1)
-    assert_equal "Reusit", flash[:notice]
   end
 
-  test "should redirect to root when user doesn't exist" do
-    assert_no_difference("Subscriber.count") do
-      post subscription_subscribers_path(@sub1), params: {
-        subscriber: { email_address: "nonexistent@example.com" }
-      }
-    end
-
-    assert_redirected_to root_path
-    assert_equal "Failed", flash[:alert]
-  end
-
-  test "should not create duplicate if subscriber for same user exists" do
-    @sub1.subscribers.create!(user: @user)
-
-    assert_no_difference("Subscriber.count") do
-      post subscription_subscribers_path(@sub1), params: {
-        subscriber: { email_address: @user.email_address }
-      }
+  test "should delete suscriber when it exists and redirect" do
+    post toggle_subscription_subscribers_path(@sub1)
+    assert_difference("Subscriber.count", -1) do
+      post toggle_subscription_subscribers_path(@sub1)
     end
 
     assert_redirected_to subscription_path(@sub1)
-    assert_equal "Reusit", flash[:notice]
   end
 
   test "should subscribe user to all subscriptions and redirect" do
@@ -63,7 +45,7 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
       post subscriber_all_subscribers_path
     end
 
-    assert_redirected_to new_session_path
+    assert_redirected_to main_path
   end
 
   test "should unsubscribe user from all and redirect" do
@@ -87,7 +69,7 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
       post unsubscribe_all_subscribers_path
     end
 
-    assert_redirected_to new_session_path
+    assert_redirected_to main_path
   end
 
   test "should unsubscribe from subscription and redirect user" do
@@ -111,6 +93,6 @@ class SubscribersControllerTest < ActionDispatch::IntegrationTest
       delete subscription_subscriber_path(@sub1, subscriber)
     end
 
-    assert_redirected_to new_session_path
+    assert_redirected_to main_path
   end
 end

@@ -1,5 +1,19 @@
   class SubscriptionsController < ApplicationController
+    require "csv"
     before_action :set_subscription, only: %i[ show edit update destroy audit advanced_edit suspend ]
+
+    def export_csv
+      @subscriptions = Subscription.all
+      csv_data = CSV.generate(headers: true) do |csv|
+        csv << [ "ID", "Name", "Category", "Expire date", "Price", "Typology", "Status" ]
+        @subscriptions.each do |sub|
+          price = "#{sub.cost} #{sub.currency.upcase} #{sub.plan_type}"
+          status_text = I18n.t("subscriptions.status.#{sub.status.to_s.downcase}")
+          csv << [ sub.id, sub.name, sub.category, sub.expires_on, price, sub.typology.humanize, status_text ]
+        end
+      end
+      send_data csv_data, filename: "Subscriptions.csv"
+    end
 
     def index
         @query = Subscription.ransack(params[:q])
@@ -34,7 +48,7 @@
       @subscription.assign_attributes(subscription_params)
       @subscription.convert_monthly
       if params[:from_dashboard]
-        @subscription.touch
+        @subscription.save
         redirect_to dashboard_path
       elsif @subscription.save
         redirect_to @subscription
@@ -45,6 +59,7 @@
 
     def suspend
       @subscription.status = !@subscription.status
+      @subscription.on_status_active unless @subscription.status == false
       @subscription.save
       redirect_to subscription_path(@subscription)
     end
@@ -61,7 +76,7 @@
     end
 
     def subscription_params
-      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology, :status)
+      params.require(:subscription).permit(:name, :cost, :expires_on, :plan_type, :category, :currency, :typology, :status, :user_observation)
     end
 
     def filtered_subscriptions(subscriptions)

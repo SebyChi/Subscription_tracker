@@ -105,6 +105,15 @@ module ApplicationHelper
       when "show"
         base<<{ name: "User management", path: user_management_path }
         base<<{ name: @user.user_name, path: user_path(@user) }
+      when "edit"
+        if current_user.admin?
+          base<<{ name: "User management", path: user_management_path }
+          base<<{ name: @user.user_name, path: user_path(@user) }
+          base<<{ name: "Edit", path: edit_user_path(@user) }
+        else
+          base<<{ name: "Settings", path: settings_path }
+          base<<{ name: "Edit", path: edit_user_path(@user) }
+        end
       end
     when "price_histories"
       case action_name

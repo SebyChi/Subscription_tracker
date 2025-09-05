@@ -19,4 +19,14 @@ class PriceHistoryTest < ActiveSupport::TestCase
     @price_history.recorded_on = nil
     assert_not @price_history.valid?
   end
+
+  test "is valid when user_observation is 500 or less characters" do
+    @price_history.user_observation = "a" * 500
+    assert @price_history.valid?
+  end
+
+  test "is invalid when user_observation is 501 or more charactes" do
+    @price_history.user_observation = "a" * 501
+    assert_not @price_history.valid?
+  end
 end

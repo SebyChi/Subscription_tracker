@@ -1,14 +1,17 @@
 class SubscribersController < ApplicationController
   before_action :set_subscription, except: [ :subscriber_all, :unsubscribe_all ]
 
-  def create
-    user = User.find_by(email_address: subscriber_params[:email_address])
-      if user
-        @subscription.subscribers.where(user_id: user.id).first_or_create
-        redirect_to subscription_path(@subscription), notice: "Reusit"
-      else
-        redirect_to root_path,  alert: "Failed"
-      end
+  def toggle
+   user = current_user
+   subscriber = @subscription.subscribers.find_by(user_id: user.id)
+
+   if subscriber
+     subscriber.destroy()
+     redirect_to subscription_path(@subscription)
+   else
+    @subscription.subscribers.create!(user: user)
+    redirect_to subscription_path(@subscription)
+   end
   end
 
     def subscriber_all

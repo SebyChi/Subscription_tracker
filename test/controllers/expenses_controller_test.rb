@@ -2,7 +2,7 @@ require "test_helper"
 
 class ExpensesControllerTest < ActionDispatch::IntegrationTest
   def setup
-    @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@gmail.com")
+    @user = create(:user, :usd_currency, email_address: "test_#{SecureRandom.hex(4)}@gmail.com", role: "admin")
     @month = create(:monthly_expense)
     @expense = Expense.create!(monthly_expense: @month, cost: 20, currency: "USD", name: "Digi", paid_on: Date.today, category: "software")
     @valid_expense_params = {

@@ -1,44 +1,52 @@
-<%= link_to 'Back', user_management_path, class: "link-hover absolute left-[1rem] mt-5" %>
-<div class="main-content">
-  <div class="user-details">
-  <h2><%= @user.user_name %></h2>
-
-  <div class="user-attribute">
-    <strong>Email:</strong>
-    <span><%= @user.email_address %></span>
+<% content_for :top_actions do %>
+  <div class="left-buttons">
+    <%= button_to t("actions.back_button"), user_management_path, method: :get%>
   </div>
-  <div class="user-attribute">
-    <strong>Role:</strong>
-    <%= form_with model: @user do |form|%>
+  <div class="right-[1rem] absolute">
+    <%= button_to "Remove", user_path(@user), method: :delete, data: { confirm: "Are you sure?" }, class:"delete-button" %>
+  </div>
+<% end %>
+
+<div class="flex justify-center">
+  <div class="w-[34vw] bg-[var(--third-bg)] rounded-xl flex flex-col items-start shadow-lg border border-[var(--border-color)] p-4 h-full gap-2">
+    <h2 class="justify-center!"><%= @user.user_name %></h2>
+    <div class="text-icon">
+      <%= lucide_icon "mail", class:"mt-1"%>
+      <%= t("users.email_address")%>:
+      <%= @user.email_address %>
+    </div>
+    <div class="text-icon align-middle">
+      <%= lucide_icon "user-round", class: "mt-0.5"%>
+      <%= t("users.role")%>:
+      <%= form_with model: @user, class:"flex justify-between! gap-1" do |form|%>
       <%= form.select :role, options_for_select([["Admin", "admin"], ["Contributor", "contributor"], ["Viewer", "viewer"]])%>
-      <%= form.submit "Save"%>
-    <% end %>
-  </div>
-  <div class="user-attribute">
-    <strong>Currency:</strong>
-    <span><%= @user.preferred_currency.upcase %></span>
-  </div>
-  <div class = "user-attribure">
-    <span><%= link_to "Edit", edit_user_path(@user) %><span>
-  </div>
-
-<div id = "Table" class = "table-wrap">
-  <table>
-    <thead>
-      <tr>
-        <th>Modified object</th>
-        <th>Modification</th>
-        <th>Date</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @versions.limit(10).each do |version|%>
-        <tr>
-          <td><%= is_subscription?(version)%></td>
-          <td><%= version.event.humanize%></td>
-          <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
-        </tr>
+      <%= form.submit t("actions.save")%>
       <% end %>
-    </tbody>
-  </table>
+    </div>
+  <%= link_to edit_user_path(@user), class:"no-underline! text-icon" do%>
+    <%= lucide_icon "pencil", class:"mt-1"%>
+    <%= t("actions.edit") %>
+  <%end%>
+  
+    <div id = "Table" class="h-[500px]! w-full! cursor-none! flex justify-center! m-0!">
+      <table>
+        <thead>
+          <tr class="cursor-default!">
+            <th>Modified object</th>
+            <th>Modification</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @versions.limit(10).each do |version|%>
+            <tr class="cursor-default!">
+              <td><%= is_subscription?(version)%></td>
+              <td><%= version.event.humanize%></td>
+              <td><%= version.created_at.strftime("%Y-%m-%d %H:%M:%S")%></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>

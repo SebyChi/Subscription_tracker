@@ -1,67 +1,79 @@
 ro:
+  activerecord:
+      errors:
+        models:
+          item:
+            attributes:
+              serial_number:
+                blank: "nu poate fi gol"
+        messages:
+          blank: "nu poate fi gol"
   cards: 
     percent: "Schimbare procentuală"
     months: "În ultimele două luni"
     compare: "Comparativ cu luna trecută"
   settings:
-    user: "Gestionează utilizator"
-    notification: "Comută notificările"
-    preferences: "Comută preferințele"
+    user: "Gestionează utilizatorul"
+    notification: "Activează notificările"
+    preferences: "Activează preferințele"
     enable: "Activează tot"
     disable: "Dezactivează tot"
   subscribers:
     sub_all: "Abonează-te la toate"
     unsub_all: "Dezabonează-te de la toate"
   icons:
-    menu_icon: "Pictogramă meniu"
+    menu_icon: "Iconiță meniu"
   titles: 
-    main_title: "Inventar <br> manager"
+    main_title: "Manager de inventar"
     welcome: "Bine ai venit"
-    insight: "Informații"
+    insight: "Perspective"
     history: "Istoric"
   text:
     password_forget: "Ai uitat parola?"
     filter: "Filtru"
     total_cost: "Costul total pentru %{category} este %{sum_subscriptions} RON pe lună"
+    not_var_update: "Nu mai sunt abonamente de actualizat"
+    var_update: "Ai %{count} abonamente de actualizat"
   auth:
     login: "Autentificare"
-    signup: "Creează cont"
+    signup: "Creare cont"
     logout: "Deconectare"
-    edit_user: "Editează utilizator"
+    edit_user: "Editează utilizatorul"
     change_password: "Schimbă parola"
   users:
     email_address: "Adresă de email"
     password: "Parolă"
     user_name: "Nume utilizator"
-    currency: "Moneda preferată"
+    currency: "Monedă preferată"
+    role: "Rol"
   actions:
-    adv_edit: "Editare avansata"
+    adv_edit: "Editare avansată"
     back_button: "Înapoi"
     settings: "Setări"
     manage_users: "Gestionează utilizatori"
-    search: "Caută"
+    search: "Căutare"
     cancel: "Anulează"
     save: "Salvează"
     edit: "Editează"
     delete: "Șterge"
     unsubscribe: "Dezabonează-te"
-    dashboard: "Tablou de bord"
+    dashboard: "Panou de control"
     suspend:
       status:
-        true: 'Inactivează'
-        false: 'Activează'
+        true: "Dezactivează"
+        false: "Activează"
   items:
     name: "Articole"
-    total: "Total articole: "
+    total: "Total articole:"
     total_value: "Cost total articole"
     search: "Caută articole"
-    search_params: "Caută după nume, categorie sau număr serial"
+    search_params: "Caută după nume, categorie sau număr de serie"
     category_filter: "Filtrează după categorie"
     all_category: "Toate categoriile"
     all_typology: "Toate tipologiile"
     add: "Adaugă un articol nou"
     name_table: "Nume"
-    serial: "Număr serial"
+    serial: "Număr de serie"
     category: "Categorie"
     price: "Preț"
     purchased_on: "Data achiziției"
@@ -74,7 +86,7 @@ ro:
     total_cost: "Cost total abonamente"
     add: "Adaugă un abonament nou"
     search: "Caută abonamente"
-    search_params: "Caută"
+    search_params: "Căutare"
     expiry_date: "Data expirării"
     notification: "Abonat"
     price_description:
@@ -90,6 +102,6 @@ ro:
   audit:  
     title: "Lista ultimelor 5 modificări"
     self_title: "Lista modificărilor pentru"
-    date: "Dată"
+    date: "Data"
     modifications: "Modificare"
     see_all: "Vezi tot"

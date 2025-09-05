@@ -1,7 +1,9 @@
 <div data-controller = "preferences">
   <button data-action = "preferences#toggle", class = "button-with-icon">
-    <%= image_tag "user_edit_image.png", alt: "Logo", class: "icon-align"%>
-    <%= t("settings.user")%>
+    <div class="text-icon justify-center!">
+      <%= lucide_icon "contact-round", class:"mt-0.5"%>
+      <%= t("settings.user")%>
+    </div>
   </button>
   <div data-preferences-target = "panel", class = "hidden">
     <%= button_to t("auth.edit_user"), edit_user_path(current_user), method: :get%>

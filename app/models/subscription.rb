@@ -2,6 +2,7 @@ class Subscription < ApplicationRecord
   validates :name, :cost, :expires_on, :plan_type, :category, :currency, :typology, presence: true
   validates :cost, numericality: { greater_than_or_equal_to: 0 }
   validates :status, inclusion: { in: [ true, false ] }
+  validates :user_observation, length: { maximum: 500 }, allow_blank: true
   attribute :status, :boolean, default: true
 
   has_many :subscribers, dependent: :destroy
@@ -14,8 +15,9 @@ class Subscription < ApplicationRecord
   attr_accessor :skip_conversion
 
   after_commit :add_subscription_cost, on: [ :create ]
+  after_commit :set_price, on: [ :create ]
   after_update :record_price_change
-  after_touch :update_variable
+  after_update :update_variable
   before_validation :convert_monthly, unless: -> { skip_conversion }
 
   def self.ransackable_attributes(auth_object = nil)
@@ -73,6 +75,11 @@ class Subscription < ApplicationRecord
     end
   end
 
+  def on_status_active
+    MonthlyExpense.update_price(self)
+    self.sets_expires_on
+  end
+
   private
 
   def add_subscription_cost
@@ -81,18 +88,34 @@ class Subscription < ApplicationRecord
   end
 
   def record_price_change
-    if saved_change_to_base_cost?
+    if saved_change_to_cost?
       self.price_histories.create!(
-        price: base_cost_was,
-        recorded_on: Date.today
+        price: base_cost,
+        recorded_on: Date.today,
+        user_observation: user_observation || "none"
       )
     end
   end
 
+  def set_price
+    self.price_histories.create!(
+      price: CurrencyConverter.convert(self.cost, self.currency, "RON"),
+      recorded_on: Date.today,
+      user_observation: user_observation || "none"
+    )
+  end
+
   def update_variable
-    if self.typology == "variable" && self.expires_on <= Date.today
+    if self.typology == "variable" && self.expires_on <= Date.today && self.status == true
       self.renew!
       MonthlyExpense.update_price(self)
+    end
+  end
+
+  def sets_expires_on
+    case self.plan_type
+    when "monthly"
+      self.expires_on = Date.today + 1.month
     end
   end
 end

@@ -15,7 +15,7 @@ en:
   icons:
     menu_icon: "Menu icon"
   titles: 
-    main_title: "Inventory <br> manager"
+    main_title: "Inventory manager"
     welcome: "Welcome"
     insight: "Insights"
     history: "History"
@@ -26,7 +26,7 @@ en:
     not_var_update: "No more subscriptions to update"
     var_update: "You have %{count} subscriptions to update"
   auth:
-    login: "Login"
+    login: "Log in"
     signup: "Create account"
     logout: "Logout"
     edit_user: "Edit user"
@@ -36,6 +36,7 @@ en:
     password: "Password" 
     user_name: "User name"
     currency: "Preferred currency"
+    role: "Role"
   actions:
     adv_edit: "Advanced Edit"
     back_button: "Back"
@@ -50,7 +51,7 @@ en:
     dashboard: "Dashboard"
     suspend:
       status:
-        true: 'Inactivate'
+        true: 'Deactivate'
         false: 'Activate'
   items:
     name: "Items"
