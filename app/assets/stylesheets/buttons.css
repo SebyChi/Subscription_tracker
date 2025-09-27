@@ -43,3 +43,7 @@
 .unsubscribe-button{
   @apply bg-rose-500 hover:bg-rose-700;
 }
+
+.multi-level-dropdown{
+  @apply text-[var(--text-light)]! bg-[var(--secondary-bg)]! border! border-solid! border-[var(--border-color)]! hover:bg-[var(--first-shadow)]! rounded-lg px-5 py-2.5 text-center inline-flex items-center;
+}
