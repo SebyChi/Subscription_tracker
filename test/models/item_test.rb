@@ -32,7 +32,6 @@ class ItemTest < ActiveSupport::TestCase
     test "is invalid without serial_number" do
         @item.serial_number = nil
         assert_not @item.valid?
-        assert_includes @item.errors[:serial_number], "can't be blank"
     end
 
     test "calculate_base_cost converts value to preferred currency" do

@@ -37,8 +37,8 @@ class Subscription < ApplicationRecord
   def self.renew_subscription
     where("expires_on = ?", Date.current).find_each do |subscription|
       if subscription.typology == "fixed" && subscription.status == true
-        subscription.renew!
         MonthlyExpense.update_price(subscription)
+        subscription.renew!
       elsif subscription.typology == "variable"
         subscription.price_renewal
       end
@@ -64,13 +64,13 @@ class Subscription < ApplicationRecord
   end
 
   def notify_users
-    users.find_each do |user|
-      SubscriptionMailer.with(subscription: self, user: user).is_expiring.deliver_later
+    subscribers.includes(:user).find_each do |subscriber|
+      SubscriptionMailer.with(subscription: self, user: subscriber.user).is_expiring.deliver_later
     end
   end
 
   def price_renewal
-    users.find_each do |user|
+    users.where(role: [ "admin", "contributor" ]).find_each do |user|
       SubscriptionMailer.with(subscription: self, user: user).renew_price.deliver_later
     end
   end
@@ -90,7 +90,7 @@ class Subscription < ApplicationRecord
   def record_price_change
     if saved_change_to_cost?
       self.price_histories.create!(
-        price: base_cost,
+        price: cost,
         recorded_on: Date.today,
         user_observation: user_observation || "none"
       )
@@ -99,7 +99,7 @@ class Subscription < ApplicationRecord
 
   def set_price
     self.price_histories.create!(
-      price: CurrencyConverter.convert(self.cost, self.currency, "RON"),
+      price: cost,
       recorded_on: Date.today,
       user_observation: user_observation || "none"
     )
@@ -116,6 +116,8 @@ class Subscription < ApplicationRecord
     case self.plan_type
     when "monthly"
       self.expires_on = Date.today + 1.month
+    when "yearly"
+      self.expires_on = Date.today + 1.year
     end
   end
 end

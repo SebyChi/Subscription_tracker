@@ -93,7 +93,7 @@ class SubscriptionTest < ActiveSupport::TestCase
   end
 
 test "subscription with variable typology sends renew_price email" do
-  user = create(:user)
+  user = create(:user, role: "admin")
   @subscription.users << user
   @subscription.update!(expires_on: Date.today, typology: "variable")
 
