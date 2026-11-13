@@ -2,307 +2,402 @@
 
 # Subscription Tracker
 
-### Know what you pay. Understand where it goes. Stay ahead of renewals.
+**Recurring expenses, made visible.**  
+A full-stack Rails application for managing subscriptions, understanding spending, and keeping track of renewals across billing cycles and currencies.
 
-**A full-stack Ruby on Rails application for managing recurring subscriptions, tracking expenses, and turning billing data into actionable insights.**
+![Rails](https://img.shields.io/badge/Rails-8-CC0000?logo=rubyonrails&logoColor=white&style=flat-square) ![Ruby](https://img.shields.io/badge/Ruby-3.3.8-CC342D?logo=ruby&logoColor=white&style=flat-square) ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white&style=flat-square) ![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white&style=flat-square) ![Tests](https://img.shields.io/badge/Tests-RSpec%20%2B%20Rails-555?style=flat-square)
 
-[![Rails](https://img.shields.io/badge/Rails-8-CC0000?logo=rubyonrails&logoColor=white)](https://rubyonrails.org/)
-[![Ruby](https://img.shields.io/badge/Ruby-3.3.8-CC342D?logo=ruby&logoColor=white)](https://www.ruby-lang.org/)
-[![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)](https://sqlite.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![CI](https://img.shields.io/badge/CI-GitHub_Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
-
-**[Explore Features](#features-at-a-glance) · [See Screenshots](#product-walkthrough) · [Technical Architecture](#technical-architecture) · [Run Locally](#getting-started)**
+[Features](#key-features) · [Screenshots](#demo--screenshots) · [Architecture](#architecture--data-flow) · [Engineering](#technical-challenges--solutions) · [Run locally](#getting-started)
 
 </div>
 
----
+## At a glance
 
-## The problem
+- **Product:** recurring subscription and expense management, with historical reporting.
+- **Core engineering:** financial normalization, external FX integration, domain lifecycle logic, audit history, and role-aware user relationships.
+- **Approach:** Rails MVC, relational persistence, service objects, server-rendered UI, and automated quality tooling.
+- **Status:** source-code-backed portfolio project; public production availability and test outcomes are not asserted.
 
-Subscriptions are easy to start and difficult to monitor. Different billing cycles, currencies, renewal dates, and price changes make it harder to understand recurring commitments over time.
+## Overview & motivation
 
-**Subscription Tracker brings these workflows together** in a single application: subscription records, spending history, financial visualizations, renewal logic, and multi-user management. It is also a substantial end-to-end software engineering project built to explore real application concerns—not just CRUD screens.
+Subscription costs are fragmented across services, currencies, renewal schedules, and changing prices. A list of subscriptions alone does not answer the important questions: **What am I paying each month? How has that changed? Which subscriptions are due for renewal?**
 
-> **Project scope:** This README documents functionality and design visible in the source code. It does not claim a production deployment, verified uptime, passing test run, or fully operational scheduled tasks.
+**Subscription Tracker** consolidates recurring subscriptions and historical spending into a single Rails application. It combines subscription lifecycle management, financial normalization, charts, user roles, historical records, and renewal-related workflows.
 
-## Product walkthrough
+I built this project to work through the engineering challenges of a real database-backed product: **designing domain relationships, implementing financial business rules, integrating external APIs, handling authorization, and maintaining testable code**. It goes beyond basic CRUD by connecting operational workflows with financial reporting.
 
-### 1. Financial dashboard
+> **Verification note:** Features below are described from the supplied source archive. A public deployment, production scheduling, passing CI run, and performance figures are **not** claimed without runtime verification.
 
-![Dashboard with spending insights](app/assets/images/dashboard_image.png)
+## Demo & screenshots
 
-The dashboard draws on stored monthly expense records to present spending over time, giving users a consolidated view rather than requiring them to inspect each subscription individually.
+<!-- Optional future addition: replace this comment with a link to a real live demo and a short product walkthrough GIF. -->
 
-### 2. Subscription management
+**Financial dashboard** — overview of historical spending and reporting.
 
-![Subscription management interface](app/assets/images/subscription_image.png)
+<p align="center"><img src="app/assets/images/dashboard_image.png" alt="Subscription Tracker financial dashboard" width="560"></p>
 
-Create and maintain subscriptions with billing information, categories, renewal dates, and active/suspended status. The subscription area also includes filtering, visual summaries, and CSV export.
+**Subscription management** — manage billing records and their status.
 
-### 3. Expense history
-
-![Historical expense records](app/assets/images/history_image.png)
-
-Monthly expense records and individual expense entries preserve a historical view of spending, supporting comparisons beyond the current subscription list.
+<p align="center"><img src="app/assets/images/subscription_image.png" alt="Subscription management screen" width="560"></p>
 
 <details>
-<summary><strong>More application screenshots</strong></summary>
+<summary><strong>More product screenshots</strong> (click to expand)</summary>
 
-**Purchased items**
+<br>
 
-![Purchased items interface](app/assets/images/items_image.png)
+| Expense history | Purchased items |
+|:---:|:---:|
+| <img src="app/assets/images/history_image.png" alt="Expense history" width="260"> | <img src="app/assets/images/items_image.png" alt="Purchased items" width="260"> |
 
-**User management**
+| User management | Preferences |
+|:---:|:---:|
+| <img src="app/assets/images/users_image.png" alt="User management" width="260"> | <img src="app/assets/images/preferences_image.png" alt="Preferences" width="260"> |
 
-![User management interface](app/assets/images/users_image.png)
+**Notifications**
 
-**Preferences**
-
-![User preferences](app/assets/images/preferences_image.png)
-
-**Notifications interface**
-
-![Notifications interface](app/assets/images/notification_image.png)
+<img src="app/assets/images/notification_image.png" alt="Notification interface" width="340">
 
 </details>
 
-## Features at a glance
+**Walkthrough GIF:** _To be added after recording an actual application session._
 
-| Area | Implemented capabilities |
+## Key features
+
+| Capability | What it enables |
 | --- | --- |
-| **Subscriptions** | Create, edit, view and delete records; monthly/yearly plans; fixed/variable billing; status toggling; renewal dates |
-| **Financial reporting** | Monthly expense aggregation, spending charts, category breakdowns, historical expense records |
-| **Currency handling** | Conversion to a RON reporting baseline; 24-hour cached exchange-rate lookups; annual cost normalization |
-| **Price tracking** | Subscription price-history records and change history via PaperTrail |
-| **Accounts and roles** | Password-based authentication, sessions, password reset, admin/contributor/viewer roles |
-| **Collaboration** | User-to-subscription associations through subscriber records |
-| **Inventory** | Purchased-item records with value, category, purchase date and serial number |
-| **Data operations** | Filtering/search via Ransack and CSV export for subscriptions and expenses |
-| **Renewal workflows** | Logic for fixed-price renewal, variable-price review, expiration alerts and mailer delivery |
-| **Quality tooling** | RSpec/Rails test suites, CI workflow, RuboCop and Brakeman |
+| **Subscription lifecycle** | Create, edit, delete, suspend, and track recurring subscriptions, including monthly/yearly and fixed/variable billing models. |
+| **Financial dashboard** | Inspect monthly expenses, spending trends, and chart-based summaries instead of comparing raw records manually. |
+| **Currency-aware reporting** | Normalize subscription amounts into a RON reporting baseline for meaningful aggregation across currencies and billing intervals. |
+| **Renewal workflows** | Represent renewal dates and fixed/variable renewal behavior, with supporting mailer and notification logic. |
+| **Historical accountability** | Preserve price-history records, expense periods, and model change history rather than losing context when records change. |
+| **Multi-user access** | Authenticate users, manage sessions and password resets, and distinguish admin, contributor, and viewer roles. |
+| **Shared subscriptions** | Associate multiple users with subscriptions through a dedicated join model. |
+| **Search & export** | Filter records and export subscription/expense data to CSV. |
+| **Purchased-item tracking** | Maintain additional purchased-item records with descriptive and purchase-related fields. |
 
-## Engineering highlights
+## Tech stack
 
-### Financial normalization across billing cycles
-
-A yearly subscription cannot be compared directly with a monthly one. The `Subscription` model calculates a normalized monthly `base_cost`: annual costs are divided by 12, then converted into the application's RON reporting baseline. Monthly plans are converted directly. This creates a consistent basis for aggregated reporting.
-
-**Relevant implementation:** `app/models/subscription.rb` (`convert_monthly`), `app/services/currency_converter.rb`.
-
-### External API integration with caching and failure handling
-
-`CurrencyConverter` requests dated exchange rates from the **Frankfurter API** and caches rates for 24 hours. It normalizes currency codes, avoids unnecessary same-currency requests, sets an HTTP read timeout, and returns `nil` when a rate cannot be retrieved. A separate `CurrencyApiClient` also exists for ExchangeRate-API-based rate retrieval and cross-rate calculation.
-
-**Why it matters:** Financial applications must account for network failures, repeated requests, and differences between display currencies and reporting currencies.
-
-**Relevant implementation:** `app/services/currency_converter.rb`, `app/services/currency_api_client.rb`.
-
-### Subscription lifecycle and historical accounting
-
-The application distinguishes **fixed** from **variable** subscriptions. Renewal logic advances monthly or yearly dates, while variable-price workflows can request price review. `MonthlyExpense` maintains period records and associated `Expense` entries; `PriceHistory` records subscription price changes.
-
-**Relevant implementation:** `app/models/subscription.rb`, `app/models/monthly_expense.rb`, `app/models/price_history.rb`.
-
-> The code defines renewal and notification routines. The included `config/recurring.yml` has its production schedules commented out, so automatic production execution should not be assumed from this repository alone.
-
-### Authorization and collaborative access
-
-Accounts use Rails password authentication (`has_secure_password`) and session records. The application defines **admin**, **contributor**, and **viewer** roles, with role-dependent access to management and editing workflows. Subscriptions and users have a many-to-many relationship through `Subscriber`.
-
-**Relevant implementation:** `app/models/user.rb`, `app/models/subscriber.rb`, `app/controllers/concerns/authentication.rb`, `app/controllers/dashboard_controller.rb`.
-
-### Traceability and audit history
-
-PaperTrail is enabled on several data models, including subscriptions, items, expenses, monthly expense records, and price histories. This provides a basis for inspecting record changes over time rather than treating each edit as an isolated overwrite.
-
-**Relevant implementation:** model declarations and version-related controller routes.
-
-## Technical architecture
-
-The application uses Rails' **Model–View–Controller** structure, with dedicated service classes for external integrations and data preparation.
-
-```text
-Browser / Rails views (ERB + Tailwind + Turbo/Stimulus)
-                       |
-                       v
-                Rails controllers
-                       |
-         +-------------+-------------+
-         |                           |
-         v                           v
-   Active Record models        Service objects
-         |                     |             |
-         v                     v             v
-       SQLite             FX conversion   Chart data
-         |
-         v
-  Expenses / Subscriptions / Users / Items / History
-
-Additional integration: mailers, Active Job, caching, CI
-```
-
-### Core domain relationships
-
-```text
-User --------< Subscriber >-------- Subscription
- |                                     |
- +-- Sessions                          +-- PriceHistories
-
-MonthlyExpense --------< Expense
-
-Item (independent purchased-item records)
-```
-
-The `Subscriber` join model enables multiple users to be associated with subscriptions. Expense records belong to a monthly expense period. Subscription price histories belong to individual subscriptions.
-
-### Repository layout
-
-```text
-app/
-  controllers/        HTTP actions, access control and workflows
-  models/             Domain data, validations and associations
-  services/           Currency conversion and reporting data
-  mailers/            Password and subscription emails
-  javascript/         Stimulus controllers
-  views/              Rails-rendered interface
-config/                Routes, environment and application settings
-db/                    Schema and migrations
-spec/                  RSpec tests
-test/                  Rails tests
-.github/workflows/     Continuous integration
-Dockerfile             Container build definition
-Procfile.dev           Local multi-process development setup
-```
-
-## Technology choices
-
-| Layer | Tools | Role in the application |
+| Layer | Technologies | Why they fit |
 | --- | --- | --- |
-| Backend | Ruby 3.3.8, Rails 8 | Business logic, routing, MVC, Active Record |
-| Database | SQLite | Application persistence |
-| UI | ERB, Tailwind CSS 4, Flowbite | Server-rendered views and styling |
-| Interactivity | Turbo, Stimulus, JavaScript | Interactive frontend behavior |
-| Charts | Chartkick, Chart.js, Groupdate | Spending visualization and time grouping |
-| Querying | Ransack | Subscription and item filtering |
-| Auditing | PaperTrail | Model change history |
-| Background/email | Active Job, Solid Queue, Action Mailer | Async delivery and task infrastructure |
-| Quality | Rails tests, RSpec, RuboCop, Brakeman | Testing, style and security checks |
-| Operations | GitHub Actions, Docker, Kamal | CI and deployment tooling |
+| **Backend** | Ruby 3.3.8, Rails 8 | Convention-driven MVC, Active Record, server-side business rules. |
+| **Persistence** | SQLite | Simple relational storage for the current application scope. |
+| **Frontend** | ERB, Tailwind CSS 4, Flowbite | Server-rendered UI with reusable styling. |
+| **Interactivity** | Hotwire (Turbo/Stimulus), JavaScript | Progressive interactivity without a separate SPA backend. |
+| **Reporting** | Chartkick, Chart.js, Groupdate | Visualizing and grouping time-series spending data. |
+| **Integrations** | Frankfurter API; additional ExchangeRate-API client | Currency conversion and cross-rate lookup. |
+| **Query & audit** | Ransack, PaperTrail | Filtering and tracking record changes. |
+| **Jobs & mail** | Active Job, Solid Queue, Action Mailer | Infrastructure for asynchronous work and notification delivery. |
+| **Quality & operations** | RSpec, Rails tests, RuboCop, Brakeman, GitHub Actions, Docker, Kamal | Test, analyze, and package the application. |
+
+## Architecture & data flow
+
+The application follows **Rails MVC** with dedicated service objects for exchange rates and reporting. Controllers coordinate HTTP requests, Active Record models encapsulate persistence and domain behavior, and views render the UI. External integration logic is separated into services rather than embedded throughout controllers.
+
+```text
+Browser (ERB + Tailwind + Turbo/Stimulus)
+                   |
+                   v
+            Rails controllers
+              /         \
+             v           v
+    Active Record       Services
+       models        /          \
+         |      Currency       Reporting
+         v      conversion      data
+       SQLite       |
+                    v
+              External FX API
+
+Related infrastructure: Action Mailer / Active Job / caching
+```
+
+**Selected domain relationships**
+
+```text
+User 1 ---- * Subscriber * ---- 1 Subscription
+User 1 ---- * Session               |
+                                     +---- * PriceHistory
+MonthlyExpense 1 ---- * Expense
+Item (purchased-item records)
+```
+
+The `Subscriber` join model expresses a many-to-many association between users and subscriptions. `MonthlyExpense` groups expense entries by period; `PriceHistory` records changes associated with subscriptions. The application also uses PaperTrail on multiple models for version history.
+
+**Where to inspect the implementation**
+
+- [`app/models/subscription.rb`](app/models/subscription.rb) — billing and renewal business rules.
+- [`app/services/currency_converter.rb`](app/services/currency_converter.rb) — exchange-rate retrieval and caching.
+- [`app/services/currency_api_client.rb`](app/services/currency_api_client.rb) — alternate exchange-rate integration.
+- [`app/models/monthly_expense.rb`](app/models/monthly_expense.rb) and [`app/models/expense.rb`](app/models/expense.rb) — expense history.
+- [`app/models/user.rb`](app/models/user.rb), [`app/models/subscriber.rb`](app/models/subscriber.rb) — users and subscription associations.
+- [`app/controllers/concerns/authentication.rb`](app/controllers/concerns/authentication.rb) — session-based authentication flow.
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — automated quality checks.
+
+## Engineering deep dive — implementation walkthroughs
+
+The examples below are **short excerpts from the actual repository**, not pseudocode. They illustrate design choices and make it easier to review the implementation in context.
+
+### Procedure A — Normalize recurring charges for comparable reporting
+
+**Input:** a subscription price, its billing interval, and its currency. **Output:** `base_cost`, a monthly equivalent in RON. The model performs the normalization before validation, so downstream reporting works with a comparable amount.
+
+Source: [`app/models/subscription.rb`](app/models/subscription.rb)
+
+```ruby
+before_validation :convert_monthly, unless: -> { skip_conversion }
+
+def convert_monthly
+  case self.plan_type
+  when "yearly"
+    self.base_cost = self.cost.to_f / 12
+    self.base_cost = CurrencyConverter.convert(self.base_cost, self.currency, "RON")
+  when "monthly"
+    self.base_cost = CurrencyConverter.convert(self.cost, self.currency, "RON")
+  end
+end
+```
+
+**Example:** an annual subscription costing 120 EUR becomes a monthly equivalent of 10 EUR *before* conversion to RON. The actual RON amount depends on the rate returned by the external service. This is a **reporting normalization**, not a claim that 10 EUR is actually charged every month.
+
+**Trade-off:** the current implementation uses a conversion service tied to the current date. Historical financial reports would benefit from storing the conversion rate and its effective date alongside each recorded expense.
+
+### Procedure B — Make exchange-rate retrieval resilient
+
+The conversion layer is deliberately separate from the Active Record model. It standardizes currency codes, skips same-currency lookups, caches a daily rate, and returns `nil` when a usable rate is unavailable.
+
+Source: [`app/services/currency_converter.rb`](app/services/currency_converter.rb)
+
+```ruby
+CACHE_TTL = 24.hours
+
+cache_key = "currency_rate_#{from}_to_#{to}_#{date_str}"
+
+rate = Rails.cache.fetch(cache_key, expires_in: CACHE_TTL) do
+  fetch_rate(from, to, date)
+end
+
+unless rate
+  Rails.logger.warn("CurrencyConverter: missing rate for #{from} -> #{to} on #{date_str}")
+  return nil
+end
+```
+
+The same service uses `Net::HTTP` with a five-second read timeout and checks for successful HTTP responses before parsing JSON. **Failure handling is part of the contract**: the model and reporting layers must account for a missing rate rather than silently treating a failed conversion as zero.
+
+**Why this matters:** remote dependencies should not force repeated requests for the same data or leak HTTP details throughout the codebase.
+
+### Procedure C — Process fixed and variable renewals differently
+
+The application has different renewal paths for subscriptions with known prices and those requiring an updated amount.
+
+Source: [`app/models/subscription.rb`](app/models/subscription.rb)
+
+```ruby
+def self.renew_subscription
+  where("expires_on = ?", Date.current).find_each do |subscription|
+    if subscription.typology == "fixed" && subscription.status == true
+      MonthlyExpense.update_price(subscription)
+      subscription.renew!
+    elsif subscription.typology == "variable"
+      subscription.price_renewal
+    end
+  end
+end
+```
+
+**Fixed-price path:** record the relevant cost and advance the renewal date. **Variable-price path:** initiate a price-renewal email workflow for users with appropriate roles. The model also includes a separate notification path for upcoming expirations.
+
+**Operational caveat:** these methods are present in the code; recurring execution depends on how they are scheduled in a running environment. A deployed scheduler and successful delivery have not been verified from the source archive.
+
+### Procedure D — Preserve historical context
+
+The system separates current subscription records from monthly expense snapshots and price history. For example, when a subscription cost changes, a model callback creates a new price-history entry:
+
+Source: [`app/models/subscription.rb`](app/models/subscription.rb)
+
+```ruby
+def record_price_change
+  if saved_change_to_cost?
+    self.price_histories.create!(
+      price: cost,
+      recorded_on: Date.today,
+      user_observation: user_observation || "none"
+    )
+  end
+end
+```
+
+This enables a different question from a normal CRUD app: **what changed over time?** PaperTrail also supplies model versioning for selected records. An improvement worth investigating is whether every history write should be protected by a single transaction and whether concurrent renewals can create duplicates.
+
+### Procedure E — Model access and subscription ownership
+
+Source: [`app/models/user.rb`](app/models/user.rb)
+
+```ruby
+has_secure_password
+has_many :sessions, dependent: :destroy
+has_many :subscribers, dependent: :destroy
+has_many :subscriptions, through: :subscribers
+```
+
+A dedicated `Subscriber` join model allows users and subscriptions to have a many-to-many relationship. Roles distinguish administrators, contributors, and viewers. This design is a foundation for permissions, but **complete controller-level authorization coverage must be reviewed separately**.
+
+## Operational workflows
+
+| Workflow | Entry point | Data / side effect | Review consideration |
+| --- | --- | --- | --- |
+| Create subscription | Subscription controller + model | Validates fields; calculates monthly base cost; triggers history/expense callbacks | Currency API failures and callback ordering |
+| Record monthly expense | `MonthlyExpense.update_price` | Adds an expense to the current month if a matching name is not already present | Name-based deduplication may not be sufficient for all cases |
+| Renew fixed subscription | `Subscription.renew_subscription` | Updates expense data and advances renewal date | Scheduling and idempotency |
+| Request variable price | `Subscription#price_renewal` | Enqueues renewal-price email to permitted users | Delivery and retry behavior |
+| Notify before expiry | `Subscription.subscription_expiring` | Queues emails to subscription users | Scheduler setup and repeated notifications |
+| Inspect changes | PaperTrail and price history | Exposes prior versions and price changes | Access control and audit retention |
+| Export data | Subscription / expense export routes | Produces CSV data | Sensitive fields and export permissions |
+
+These workflows describe **implemented code paths**, not verified production operations.
+
+## Technical challenges & solutions
+
+### 1. Comparing monthly, yearly, and foreign-currency costs
+
+**Challenge.** Raw prices cannot be summed meaningfully when one subscription is annual, another monthly, and another denominated in a foreign currency.
+
+**Implementation.** The `Subscription` model computes a normalized monthly cost: annual values are divided by 12, and values are converted to a common RON reporting baseline through a dedicated currency service. Reporting can then aggregate comparable amounts.
+
+**Engineering takeaway.** Put financial normalization in a reusable domain path rather than duplicating calculations across views and charts. **Boundary to understand:** exchange-rate selection and historical conversion policies affect the interpretation of financial reports.
+
+### 2. Integrating exchange-rate APIs without coupling the whole application to the network
+
+**Challenge.** An external rate service can be slow, unavailable, or called repeatedly for the same currencies.
+
+**Implementation.** `CurrencyConverter` requests rates from Frankfurter, normalizes currency codes, caches lookups for **24 hours**, uses an HTTP read timeout, and handles unavailable rates by returning `nil`. The repository also includes a separate `CurrencyApiClient` supporting API-key-based rate retrieval.
+
+**Engineering takeaway.** Treat network failures as part of the application contract. The calling code must decide how to handle an unavailable conversion rather than assuming every request succeeds.
+
+### 3. Modeling recurring subscriptions and their history
+
+**Challenge.** Subscription state changes over time. Renewal schedules, variable pricing, and past expenses should not be conflated with the current subscription record.
+
+**Implementation.** The domain distinguishes fixed and variable billing and provides renewal logic. Separate `MonthlyExpense`, `Expense`, and `PriceHistory` models preserve financial history, while PaperTrail supports version tracking for selected records.
+
+**Engineering takeaway.** Model current state and historical events deliberately: editing today's subscription should not erase the ability to inspect earlier spending.
+
+### 4. Supporting multiple users with different permissions
+
+**Challenge.** An application with several users needs more than a login page: privileged actions and subscription associations must be represented explicitly.
+
+**Implementation.** Rails password authentication (`has_secure_password`), sessions, and password reset are present. The application defines **admin**, **contributor**, and **viewer** roles and connects users to subscriptions through `Subscriber`.
+
+**Engineering takeaway.** Authorization is a cross-cutting concern. A future hardening step is to systematically test permissions across every controller action, not just hide controls in the UI.
+
+### 5. Moving beyond a single happy-path workflow
+
+**Challenge.** Financial applications need reproducible tests and checks for code quality, dependencies, and security-sensitive Rails patterns.
+
+**Implementation.** The repository includes RSpec and Rails test suites, plus a GitHub Actions workflow configured for tests, linting, security scanning, and JavaScript dependency auditing. The archive contains **24 Ruby test/spec files**; that is a file count, not a coverage or pass-rate claim.
+
+**Engineering takeaway.** Automated checks make changes safer, but a configured CI workflow is not the same as verified passing CI. Results should be checked before claiming readiness.
 
 ## Getting started
 
-### Requirements
+### Prerequisites
 
 - Git
-- **Ruby 3.3.8** (see `.ruby-version`)
+- **Ruby 3.3.8** (specified in `.ruby-version`)
 - Bundler
-- Node.js and **Yarn** (the development Procfile invokes `yarn`)
-- SQLite and platform-specific native build dependencies
+- Node.js and **Yarn** (used by `Procfile.dev`)
+- SQLite and any native development dependencies required by your OS
 
-### Install
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/SebyChi/Subscription_tracker.git
 cd Subscription_tracker
 bundle install
 yarn install
+```
+
+### 2. Configure environment variables
+
+The Frankfurter-based converter does not require an API key. The separate `CurrencyApiClient` uses `EXCHANGE_API_KEY` (or Rails credentials) **when that client is invoked**.
+
+An illustrative **`.env.example`** for documenting the optional variable is:
+
+```dotenv
+# Optional: only needed for functionality using CurrencyApiClient
+EXCHANGE_API_KEY=replace_with_your_own_key
+```
+
+> **Important:** This is an example of configuration values, **not** a claim that the repository automatically loads `.env` files. Export the variable through your shell or configure Rails credentials according to your environment. Never commit actual API keys or decrypted credentials.
+
+Example for macOS/Linux:
+
+```bash
+export EXCHANGE_API_KEY="your_key_here"
+```
+
+### 3. Prepare the database
+
+```bash
 bin/rails db:prepare
 ```
 
-### Configure exchange-rate access
-
-The application contains two exchange-rate integrations:
-
-- `CurrencyConverter` uses the Frankfurter API.
-- `CurrencyApiClient` expects an `EXCHANGE_API_KEY` environment variable or Rails credential named `exchange_api_key` when invoked.
-
-For features that call `CurrencyApiClient`, configure the key locally using your environment or Rails credentials. **Never commit real API keys or decrypted credentials.**
-
-### Start the application
+### 4. Run the development application
 
 ```bash
 bin/dev
 ```
 
-`Procfile.dev` launches the Rails server, JavaScript and CSS watchers, and the jobs process. The application should then be available at **http://localhost:3000**.
+`Procfile.dev` starts the Rails server, JavaScript/CSS watch processes, and jobs process. Open **http://localhost:3000**.
 
-If `bin/dev` is not executable in your environment, inspect the local script and Foreman setup before running the Procfile manually.
+> These steps follow the repository configuration but have not been verified on a clean machine as part of this README review.
 
-> Installation instructions are based on the repository configuration; they have not been verified in a clean environment during this documentation review.
-
-## Testing and code quality
-
-The repository contains **24 Ruby test/spec files** across `spec/` and `test/` (counted from the supplied archive). This is a file count, **not** a statement of passing tests or coverage percentage.
+## Testing, quality & security
 
 ```bash
-# RSpec suite
+# RSpec
 bundle exec rspec
 
-# Rails unit/integration tests
+# Rails tests
 bin/rails test
 
 # Rails system tests
 bin/rails test:system
 
-# Ruby style checks
+# Ruby linting
 bin/rubocop
 
-# Rails security static analysis
+# Rails static security analysis
 bin/brakeman
 ```
 
-The GitHub Actions workflow runs on **pull requests** and defines jobs for Rails security scanning, JavaScript dependency auditing, Ruby linting, and Rails tests. Failed system tests can upload screenshots as CI artifacts.
+GitHub Actions defines pull-request checks for Rails tests, linting, security analysis, and JavaScript dependencies. See [CI configuration](.github/workflows/ci.yml).
 
-**CI configuration:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+**Security scope:** the code includes password hashing support through Rails authentication and role-aware workflows. This README does **not** claim a penetration test, complete authorization audit, or production certification. Renewal/notification routines exist in source, but the production recurring schedules in `config/recurring.yml` are commented out; automatic production execution is therefore **not asserted**.
 
-No coverage percentage, benchmark, or green CI status is claimed here without a verified run.
+## Code navigation for reviewers
 
-## Security and operational considerations
+| If you want to review... | Start here |
+| --- | --- |
+| Recurrence and cost calculations | [`app/models/subscription.rb`](app/models/subscription.rb) |
+| Expense accumulation | [`app/models/monthly_expense.rb`](app/models/monthly_expense.rb) |
+| External FX integration | [`app/services/currency_converter.rb`](app/services/currency_converter.rb) |
+| Authentication and permissions foundation | [`app/models/user.rb`](app/models/user.rb), [`app/controllers/concerns/authentication.rb`](app/controllers/concerns/authentication.rb) |
+| Routes and exposed actions | [`config/routes.rb`](config/routes.rb) |
+| CI checks | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| Automated specifications | [`spec/`](spec/) and [`test/`](test/) |
 
-- Passwords are managed using Rails' `has_secure_password` mechanism.
-- Role checks are used for privileged management workflows.
-- Active Record validations constrain required fields and numeric values.
-- Brakeman and dependency auditing are configured in CI.
-- Rails credentials/environment variables are used as configuration sources for the exchange-rate API key.
+## Future improvements
 
-**Current boundaries:** This repository should not be interpreted as a completed security audit or evidence of production readiness. Authorization consistency, background-job scheduling, data retention, secrets management, and deployment behavior warrant verification before public production use.
-
-## Challenges and lessons represented by the project
-
-This project brings together several concerns that become important as applications grow:
-
-1. **Domain modeling:** representing users, subscriptions, subscriber relationships, expenses, and price changes as connected records.
-2. **Financial consistency:** reconciling monthly/yearly billing and multiple currencies for meaningful reporting.
-3. **Lifecycle logic:** distinguishing active/suspended subscriptions and fixed/variable renewal behavior.
-4. **External dependencies:** handling exchange-rate API calls, caching, timeouts, and missing rates.
-5. **Maintainability:** separating HTTP handling, models, and service objects while using automated checks.
-6. **Traceability:** recording historical changes and exposing historical financial data.
-
-These are the engineering decisions worth discussing in a technical interview, beyond the framework and library names.
-
-## Future directions
-
-Potential improvements—not claims of existing features:
-
-- Add focused tests for currency conversion failures, renewal boundaries, and role permissions.
-- Validate and enable production scheduling for renewal/expiry routines.
-- Improve observability for external API failures and asynchronous jobs.
-- Document authorization rules and data ownership more formally.
-- Measure query performance and optimize reporting as data volume grows.
-- Publish a reproducible demo environment and automated deployment instructions.
-- Add coverage reporting and performance benchmarks after collecting real results.
+1. **Production-ready renewal automation:** validate scheduling, retries, failure reporting, and notification delivery end-to-end before enabling recurring jobs.
+2. **Stronger verification:** expand tests around FX API failures, date boundaries, role permissions, and financial calculations; publish coverage and CI status only after measuring them.
+3. **Operational scalability:** profile reporting queries as data grows, document backup/restore procedures, and publish a reproducible demo deployment with monitoring.
 
 ## Author
 
-**SebyChi** · [GitHub profile](https://github.com/SebyChi)
-
-Built as a substantial full-stack software engineering and learning project, with an emphasis on backend logic, data modeling, financial workflows, and maintainable Rails development.
+**SebyChi** — [GitHub](https://github.com/SebyChi)  
+Project repository: [Subscription_tracker](https://github.com/SebyChi/Subscription_tracker)
 
 ---
 
-<div align="center">
-
-**Explore the source:** [Subscription Tracker on GitHub](https://github.com/SebyChi/Subscription_tracker)
-
-</div>
+<div align="center"><sub>Built to practice full-stack engineering through real financial workflows, data modeling, external integrations, and maintainable Rails architecture.</sub></div>
